@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  armey-erp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: armey-custom-erp
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/.data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+
+  # Layanan Cloudflare Tunnel Permanen Resmi
+  # Jika Anda membuat Named Tunnel di dashboard Cloudflare Zero Trust (gratis),
+  # cukup isi TUNNEL_TOKEN Anda di file .env lalu uncomment blok di bawah ini:
+  #
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: armey-cloudflared
+  #   restart: always
+  #   command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+  #   depends_on:
+  #     - armey-erp

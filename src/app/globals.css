@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ARMEY Brand Tokens (Royal Purple Discipline) */
+  --brand-primary: #7e22ce;
+  --brand-primary-hover: #6b21a8;
+  --brand-dark: #3b0764;
+  --brand-surface: #faf5ff;
+
+  /* Semantic Functional Tokens */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --border-subtle: #e2e8f0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #0f172a;
+  background-color: #f8fafc;
+  overflow-x: hidden;
+  touch-action: pan-x pan-y;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   ARMEY CUSTOM ERP - TABULAR NUMBERS (CLEAN FINANCIAL FIGURES)
+   Menggunakan Plus Jakarta Sans Tabular Figures (Rapi, Bersih, Nol Tanpa Titik/Coret)
+   ========================================================================== */
+.tabular-nums,
+.financial-num,
+[data-numeric] {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1;
+  letter-spacing: -0.015em;
+}
+
+/* Khusus Kode Teknis / SPK ID / Barcode Monospace */
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   ARMEY CUSTOM ERP - UNIFIED DESIGN SYSTEM CLASSES (CLEAN & PROFESSIONAL)
+   ========================================================================== */
+@layer components {
+  /* Unified Modern Cards */
+  .erp-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-xs transition-all duration-200 hover:border-slate-300;
+  }
+  .erp-card-elevated {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  /* Semantic Status Badges (Strict Functional Meaning) */
+  .erp-badge-neutral {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200/80;
+  }
+  .erp-badge-brand {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200/80;
+  }
+  .erp-badge-success {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80;
+  }
+  .erp-badge-warning {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80;
+  }
+  .erp-badge-danger {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/80;
+  }
+
+  /* Unified Buttons (12px rounded-xl, 0 lag, smooth feedback) */
+  .erp-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 active:scale-[0.99] text-white font-bold text-xs tracking-wide shadow-xs transition-all cursor-pointer;
+  }
+  .erp-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 hover:text-slate-900 border border-slate-200 font-bold text-xs shadow-2xs transition-all cursor-pointer;
+  }
+
+  /* Unified Form Inputs */
+  .erp-input {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 transition-all;
+  }
+
+  /* Data Table Headers & Cells */
+  .erp-table-th {
+    @apply px-4 py-3 text-left text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80 border-b border-slate-200/80;
+  }
+  .erp-table-td {
+    @apply px-4 py-3 text-xs text-slate-700 border-b border-slate-100;
+  }
+}
+
+/* Hilangkan tap highlight biru/abu-abu pada mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cegah auto-zoom Safari/Chrome iOS saat tap kolom input, select, atau textarea */
+@media screen and (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Crisp SVG & Image Rendering for Retina & 4K */
+img, svg {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Ultra-sleek custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print CSS Optimization - Presisi Ukuran Kertas A4 & Isolasi Dokumen Cetak */
+@page {
+  size: A4 portrait;
+  margin: 0mm;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0mm;
+  }
+
+  /* 1. Reset Total Layout Kertas Cetak */
+  html, body {
+    width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 2. Sembunyikan Navigasi, Sidebar, Tombol & Elemen Non-Cetak */
+  nav,
+  aside,
+  header:not(.print-include),
+  footer,
+  button,
+  .print\:hidden,
+  [class*="print:hidden"],
+  .fixed.bottom-0,
+  .fixed.top-0:not(.print-include) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* 3. Unroll Modal Dialog agar mengambil layout cetak utuh (Mencegah Blank Putih) */
+  .fixed.inset-0 {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .fixed.inset-0 > div {
+    position: static !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* 4. Target Dokumen Cetak Resmi (Invoice, SPK, Slip Gaji, Label Resi, Laba Rugi, Rekap Absen, Buku Kas) */
+  #printable-quotation, 
+  #printable-quotation *,
+  #printable-spk, 
+  #printable-spk *,
+  #printable-payslip, 
+  #printable-payslip *,
+  #shipping-label-printable,
+  #shipping-label-printable *,
+  #printable-profit-loss,
+  #printable-profit-loss *,
+  #printable-attendance,
+  #printable-attendance *,
+  #printable-finance,
+  #printable-finance * {
+    visibility: visible !important;
+  }
+
+  #printable-quotation,
+  #printable-spk,
+  #printable-payslip,
+  #shipping-label-printable,
+  #printable-profit-loss,
+  #printable-attendance,
+  #printable-finance {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    display: block !important;
+    page-break-after: auto;
+    page-break-inside: avoid;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Animated Moving Gradient Text - ARMEY CUSTOM Brand
+   ========================================================================== */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.brand-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #4338ca 0%,
+    #6366f1 20%,
+    #8b5cf6 40%,
+    #a855f7 60%,
+    #3b82f6 80%,
+    #4338ca 100%
+  );
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 6s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Animated Moving Gradient App Icon - ARMEY CUSTOM (Letter 'A' & Glowing Aura)
+   ========================================================================== */
+@keyframes armey-gradient-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.armey-icon-glow {
+  background: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #4f46e5 25%,
+    #7c3aed 50%,
+    #c026d3 75%,
+    #3b82f6 100%
+  );
+  background-size: 300% 300%;
+  animation: armey-gradient-shimmer 4s ease infinite;
+}
+
+.armey-icon-border {
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #6366f1,
+    #3b82f6
+  );
+  background-size: 300% 300%;
+  animation: armey-gradient-shimmer 3.5s ease infinite;
+}
+
+/* ==========================================================================
+   Tier Card Shimmer Beam & Ambient Pulse
+   ========================================================================== */
+@keyframes tier-shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  25%, 100% {
+    transform: translateX(300%) skewX(-20deg);
+  }
+}
+
+.animate-tier-shimmer {
+  animation: tier-shimmer-sweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+

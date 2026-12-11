@@ -1,34 +1,27 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, 
-  Wallet, 
-  DollarSign, 
-  Clock, 
-  Users, 
-  ShieldCheck, 
-  CheckCircle2, 
-  AlertCircle, 
-  Save, 
-  RotateCcw, 
-  Plus, 
-  Trash2, 
-  Edit2, 
-  Sparkles, 
-  ExternalLink, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Globe, 
-  Lock, 
-  Check, 
-  X, 
+import {
+  Building2,
+  Wallet,
+  DollarSign,
+  Clock,
+  Users,
+  ShieldCheck,
+  CheckCircle2,
+  AlertCircle,
+  Save,
+  RotateCcw,
+  Plus,
+  Trash2,
+  Edit2,
+  Sparkles,
+  Lock,
+  Check,
+  X,
   KeyRound,
   Percent,
-  Layers,
   Settings,
-  HelpCircle,
   Eye,
   EyeOff,
   Database,
@@ -39,17 +32,15 @@ import {
   UploadCloud,
   HardDrive,
   CheckCircle,
-  ArrowRight
 } from 'lucide-react';
-import { 
-  SystemSettingsConfig, 
-  DEFAULT_SYSTEM_SETTINGS, 
-  getSystemSettingsClient, 
+import {
+  SystemSettingsConfig,
+  DEFAULT_SYSTEM_SETTINGS,
+  getSystemSettingsClient,
   saveSystemSettingsClient,
-  BankAccountConfig 
+  BankAccountConfig
 } from '@/lib/systemSettings';
 import { UserRole } from '@/lib/types';
-import { formatRupiah } from '@/lib/utils';
 import { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
 import { UserRoleManagementView } from './UserRoleManagementView';
 
@@ -125,7 +116,7 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
           if (sessionRole) role = sessionRole.toLowerCase();
         }
 
-        const res = await fetch('/api/settings?t=' + Date.now(), { 
+        const res = await fetch('/api/settings?t=' + Date.now(), {
           cache: 'no-store',
           headers: {
             'x-armey-client': 'andhara-erp-web',
@@ -162,7 +153,7 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
       const fetchEmployees = async () => {
         setIsLoadingEmployees(true);
         try {
-          const res = await fetch('/api/employees?t=' + Date.now(), { 
+          const res = await fetch('/api/employees?t=' + Date.now(), {
             cache: 'no-store',
             headers: {
               'x-armey-client': 'armey-erp-web',
@@ -270,7 +261,7 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
           'x-armey-client': 'armey-erp-web',
           'x-armey-auth-role': currentRole || 'owner',
         },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           action: 'RESET_CLEAN_SLATE',
           confirmationCode: resetConfirmationInput.trim()
         }),
@@ -476,7 +467,7 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
 
       const res = await fetch('/api/employees', {
         method: 'PUT',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'x-armey-client': 'armey-erp-web',
           'x-armey-auth-role': 'owner',
@@ -489,12 +480,12 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
           prev.map((emp) =>
             emp.id === editingEmployee.id
               ? {
-                  ...emp,
-                  status: editingEmployee.status,
-                  division: editingEmployee.division,
-                  position: editingEmployee.position,
-                  password: newPasswordInput.trim() ? newPasswordInput.trim() : emp.password,
-                }
+                ...emp,
+                status: editingEmployee.status,
+                division: editingEmployee.division,
+                position: editingEmployee.position,
+                password: newPasswordInput.trim() ? newPasswordInput.trim() : emp.password,
+              }
               : emp
           )
         );
@@ -525,8 +516,8 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
   }
 
   return (
-    <div className="space-y-6 animate-fade-in pb-12">
-      
+    <div className="space-y-6 animate-fade-in">
+
       {/* Header Pengaturan Sistem */}
       <div className="rounded-3xl border border-slate-200 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-7 shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 w-80 h-full bg-gradient-to-l from-indigo-500/10 via-purple-500/10 to-transparent pointer-events-none" />
@@ -592,11 +583,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('company')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'company'
-              ? 'bg-indigo-600 text-white shadow-sm font-black'
-              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'company'
+            ? 'bg-indigo-600 text-white shadow-sm font-black'
+            : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <Building2 className="h-4 w-4" />
           <span>1. Profil & Identitas Perusahaan</span>
@@ -605,11 +595,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('banks')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'banks'
-              ? 'bg-indigo-600 text-white shadow-sm font-black'
-              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'banks'
+            ? 'bg-indigo-600 text-white shadow-sm font-black'
+            : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <Wallet className="h-4 w-4" />
           <span>2. Rekening Bank & Pembayaran ({settings.banks.length})</span>
@@ -618,11 +607,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('finance')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'finance'
-              ? 'bg-indigo-600 text-white shadow-sm font-black'
-              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'finance'
+            ? 'bg-indigo-600 text-white shadow-sm font-black'
+            : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <DollarSign className="h-4 w-4" />
           <span>3. Parameter Keuangan & SPK</span>
@@ -631,11 +619,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('hrd')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'hrd'
-              ? 'bg-indigo-600 text-white shadow-sm font-black'
-              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'hrd'
+            ? 'bg-indigo-600 text-white shadow-sm font-black'
+            : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <Clock className="h-4 w-4" />
           <span>4. Kebijakan HRD, Presensi & Gaji</span>
@@ -644,11 +631,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('employees')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'employees'
-              ? 'bg-indigo-600 text-white shadow-sm font-black'
-              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'employees'
+            ? 'bg-indigo-600 text-white shadow-sm font-black'
+            : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <Users className="h-4 w-4" />
           <span>5. Manajemen Pengguna & Hak Akses Role (RBAC)</span>
@@ -657,11 +643,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <button
           type="button"
           onClick={() => setActiveTab('database')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'database'
-              ? 'bg-slate-900 text-white shadow-sm font-black'
-              : 'bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
-          }`}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'database'
+            ? 'bg-slate-900 text-white shadow-sm font-black'
+            : 'bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+            }`}
         >
           <Database className="h-4 w-4 text-indigo-500" />
           <span>6. Manajemen Basis Data & Cadangan</span>
@@ -838,10 +823,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
                   <div className="flex items-center gap-3">
                     <div className="w-14 h-14 rounded-xl border border-slate-300 bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                       {settings.company.logoUrl ? (
-                        <img 
-                          src={settings.company.logoUrl} 
-                          alt="Logo Preview" 
-                          className="w-full h-full object-contain p-1" 
+                        <img
+                          src={settings.company.logoUrl}
+                          alt="Logo Preview"
+                          className="w-full h-full object-contain p-1"
                         />
                       ) : (
                         <Building2 className="w-6 h-6 text-slate-300" />
@@ -902,10 +887,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
                   <div className="flex items-center gap-3">
                     <div className="w-14 h-14 rounded-xl border border-slate-300 bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-2xs relative">
                       {settings.company.stampUrl ? (
-                        <img 
-                          src={settings.company.stampUrl} 
-                          alt="Stempel Preview" 
-                          className="w-full h-full object-contain p-1" 
+                        <img
+                          src={settings.company.stampUrl}
+                          alt="Stempel Preview"
+                          className="w-full h-full object-contain p-1"
                         />
                       ) : (
                         <ShieldCheck className="w-6 h-6 text-slate-300" />
@@ -994,10 +979,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
                   <span className="block text-[8px] text-slate-400">{settings.company.city || 'Bandung'}</span>
                   <div className="relative mt-1 inline-block text-center">
                     {settings.company.stampUrl && (
-                      <img 
-                        src={settings.company.stampUrl} 
-                        alt="Stempel Digital" 
-                        className="absolute -top-4 -left-4 h-12 w-12 object-contain opacity-85 pointer-events-none" 
+                      <img
+                        src={settings.company.stampUrl}
+                        alt="Stempel Digital"
+                        className="absolute -top-4 -left-4 h-12 w-12 object-contain opacity-85 pointer-events-none"
                       />
                     )}
                     <span className="block text-[8px] font-bold text-slate-700 uppercase mt-5 underline decoration-slate-400">
@@ -1007,7 +992,7 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
                 </div>
               </div>
             </div>
-            
+
             <p className="text-[11px] text-slate-500 leading-relaxed">
               Kop surat dan stempel di atas otomatis terpasang saat mencetak invoice, kwitansi, surat jalan, dan SPK kerja di seluruh divisi konveksi.
             </p>
@@ -1044,11 +1029,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
             {settings.banks.map((bank) => (
               <div
                 key={bank.id}
-                className={`p-5 rounded-3xl border transition-all ${
-                  bank.isDefaultInvoice
-                    ? 'bg-gradient-to-br from-indigo-50/90 via-white to-indigo-50/40 border-indigo-300 shadow-sm'
-                    : 'bg-white border-slate-200 shadow-2xs'
-                }`}
+                className={`p-5 rounded-3xl border transition-all ${bank.isDefaultInvoice
+                  ? 'bg-gradient-to-br from-indigo-50/90 via-white to-indigo-50/40 border-indigo-300 shadow-sm'
+                  : 'bg-white border-slate-200 shadow-2xs'
+                  }`}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2">
@@ -1364,11 +1348,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
         <div className="space-y-6">
           {/* Pesan Notifikasi Aksi Basis Data */}
           {dbActionMessage && (
-            <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center justify-between animate-fade-in ${
-              dbActionMessage.type === 'success'
-                ? 'bg-emerald-500/10 border-emerald-400 text-emerald-800'
-                : 'bg-rose-500/10 border-rose-400 text-rose-800'
-            }`}>
+            <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center justify-between animate-fade-in ${dbActionMessage.type === 'success'
+              ? 'bg-emerald-500/10 border-emerald-400 text-emerald-800'
+              : 'bg-rose-500/10 border-rose-400 text-rose-800'
+              }`}>
               <div className="flex items-center gap-2">
                 {dbActionMessage.type === 'success' ? (
                   <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -1407,17 +1390,15 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
               </div>
 
               <div className="flex items-center gap-2">
-                <span className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 ${
-                  dbStats?.ordersCount === 0
-                    ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                    : 'bg-indigo-100 text-indigo-900 border border-indigo-300'
-                }`}>
-                  <span className={`w-2 h-2 rounded-full ${
-                    dbStats?.ordersCount === 0 ? 'bg-emerald-500' : 'bg-indigo-500'
-                  }`} />
+                <span className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 ${dbStats?.ordersCount === 0
+                  ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                  : 'bg-indigo-100 text-indigo-900 border border-indigo-300'
+                  }`}>
+                  <span className={`w-2 h-2 rounded-full ${dbStats?.ordersCount === 0 ? 'bg-emerald-500' : 'bg-indigo-500'
+                    }`} />
                   <span>
-                    {dbStats?.ordersCount === 0 
-                      ? 'Mode Clean Slate (Siap Pakai)' 
+                    {dbStats?.ordersCount === 0
+                      ? 'Mode Clean Slate (Siap Pakai)'
                       : 'Mode Operasional Aktif'}
                   </span>
                 </span>

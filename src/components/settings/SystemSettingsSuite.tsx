@@ -448,6 +448,10 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
     await persistUpdatedSettings({ ...settings, banks: updatedBanks });
   };
 
+  // Rekening aktif yang dipakai di Live Preview Kop Surat (konsisten dengan Invoice, Tracking & WA)
+  const activeBanks = settings.banks.filter((b) => b.isActive !== false);
+  const primaryBank = activeBanks.find((b) => b.isDefaultInvoice) || activeBanks[0] || settings.banks[0];
+
   // Handler Simpan Perubahan Password / Status Karyawan
   const handleSaveEmployeeChanges = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -972,8 +976,14 @@ export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ curren
               <div className="border-t border-slate-200 pt-3 flex justify-between items-end text-[9px] text-slate-600 relative">
                 <div>
                   <span className="font-semibold block text-slate-700">Rekening Resmi Pembayaran:</span>
-                  <span>{settings.banks[0]?.bankName || 'BCA'} {settings.banks[0]?.accountNumber || '-'}</span>
-                  <span className="block text-[8px] text-slate-400">a/n {settings.banks[0]?.accountHolder || settings.company.legalName}</span>
+                  {primaryBank ? (
+                    <>
+                      <span>{primaryBank.bankName || 'BCA'} {primaryBank.accountNumber || '-'}</span>
+                      <span className="block text-[8px] text-slate-400">a/n {primaryBank.accountHolder || settings.company.legalName}</span>
+                    </>
+                  ) : (
+                    <span className="block text-[8px] text-slate-400 italic">Belum ada rekening aktif</span>
+                  )}
                 </div>
                 <div className="text-right relative pr-1">
                   <span className="block text-[8px] text-slate-400">{settings.company.city || 'Bandung'}</span>

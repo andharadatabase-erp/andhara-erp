@@ -849,22 +849,31 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
             setIsOpen(!isOpen);
             if (!isOpen) setUnreadCount(0);
           }}
-          className="relative flex items-center gap-1.5 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r from-armey-900 via-indigo-900 to-slate-900 hover:from-armey-800 hover:to-indigo-800 text-white font-bold text-xs shadow-xl border border-indigo-400/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="group relative flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 md:h-14 md:w-14 md:p-0 md:gap-0 rounded-full bg-gradient-to-r from-armey-900 via-indigo-900 to-slate-900 hover:from-armey-800 hover:to-indigo-800 text-white font-bold text-xs shadow-xl border border-indigo-400/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          aria-label={`Buka Chat Tim Workshop (${onlineCount} online)`}
           title="Buka Chat Real-time Antar Divisi"
         >
           <div className="relative">
-            <MessageSquare className="h-4 w-4 text-amber-300" />
+            <MessageSquare className="h-4 w-4 md:h-5 md:w-5 text-amber-300" />
             <span className="absolute -top-1 -right-1 flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
           </div>
-          <span className="hidden sm:inline">Chat Tim Workshop</span>
-          <span className="inline-flex items-center gap-1 bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-mono">
+          <span className="hidden sm:inline md:hidden">Chat Tim Workshop</span>
+          <span className="inline-flex items-center gap-1 bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-mono md:hidden">
             🟢 {onlineCount} <span className="hidden sm:inline">Online</span>
           </span>
-          <span className="hidden sm:inline text-[11px]" title={isSoundEnabled ? 'Suara Notifikasi Aktif' : 'Suara Notifikasi Senyap'}>
+          <span className="hidden sm:inline text-[11px] md:hidden" title={isSoundEnabled ? 'Suara Notifikasi Aktif' : 'Suara Notifikasi Senyap'}>
             {isSoundEnabled ? '🔔' : '🔕'}
+          </span>
+
+          {/* Tooltip Hover Khusus Desktop (FAB Bulat agar Tidak Menutupi Konten) */}
+          <span className="pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2 hidden md:flex items-center whitespace-nowrap rounded-xl bg-slate-900/95 px-3 py-2 text-[11px] font-bold text-white shadow-xl border border-indigo-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+            Chat Tim Workshop
+            <span className="ml-2 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-mono text-emerald-300 border border-emerald-500/40">
+              🟢 {onlineCount} Online
+            </span>
           </span>
 
           {unreadCount > 0 && (

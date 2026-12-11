@@ -4,9 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   X,
   Database,
-  Layers,
   Shirt,
-  Printer,
   Palette,
   Scissors,
   CheckCircle2,
@@ -14,29 +12,12 @@ import {
   Pencil,
   Trash2,
   Search,
-  Save,
   RefreshCw,
-  TrendingUp,
-  Tag,
-  DollarSign,
   Package,
   ShieldCheck,
-  AlertCircle,
-  Clock,
-  Sparkles,
-  Sliders,
-  Percent,
   FileSpreadsheet,
   Users,
-  Building2,
-  Phone,
   MessageCircle,
-  MapPin,
-  Briefcase,
-  ChevronRight,
-  Eye,
-  SlidersHorizontal,
-  ExternalLink,
   Info
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
@@ -50,8 +31,6 @@ import {
   MasterCustomer,
   MasterEmployeeLabor,
   MasterLaborRate,
-  ProductBomItem,
-  SizeChartItem,
   MasterDataArchitectureState
 } from '@/lib/masterDataTypes';
 import {
@@ -78,7 +57,7 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
 
   // 5 Menu Utama sesuai spesifikasi sistem konveksi
   const [activeTab, setActiveTab] = useState<'PRODUCTS' | 'MATERIALS_SUPPLIERS' | 'SERVICES' | 'CUSTOMERS' | 'LABOR'>('PRODUCTS');
-  
+
   // Sub-tabs
   const [productCategoryFilter, setProductCategoryFilter] = useState<'ALL' | BusinessCategory>('ALL');
   const [materialSubTab, setMaterialSubTab] = useState<'FABRIC' | 'ACCESSORY' | 'SUPPLIER'>('FABRIC');
@@ -259,7 +238,7 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-2 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-7xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[95vh]">
-        
+
         {/* HEADER MODAL */}
         <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 px-6 py-5 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -281,7 +260,7 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
               </p>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-2">
             {isOwner && (
               <button
@@ -310,11 +289,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
             <button
               type="button"
               onClick={() => { setActiveTab('PRODUCTS'); setSearchQuery(''); }}
-              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${
-                activeTab === 'PRODUCTS'
-                  ? 'bg-white text-indigo-900 border-indigo-600 shadow-2xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
-              }`}
+              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${activeTab === 'PRODUCTS'
+                ? 'bg-white text-indigo-900 border-indigo-600 shadow-2xs font-extrabold'
+                : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                }`}
             >
               <Shirt className="h-4 w-4 text-indigo-600" />
               <span>1. Produk & BOM (Size Chart)</span>
@@ -326,11 +304,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
             <button
               type="button"
               onClick={() => { setActiveTab('MATERIALS_SUPPLIERS'); setSearchQuery(''); }}
-              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${
-                activeTab === 'MATERIALS_SUPPLIERS'
-                  ? 'bg-white text-teal-900 border-teal-600 shadow-2xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
-              }`}
+              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${activeTab === 'MATERIALS_SUPPLIERS'
+                ? 'bg-white text-teal-900 border-teal-600 shadow-2xs font-extrabold'
+                : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                }`}
             >
               <Package className="h-4 w-4 text-teal-600" />
               <span>2. Bahan, Aksesoris & Supplier</span>
@@ -342,11 +319,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
             <button
               type="button"
               onClick={() => { setActiveTab('SERVICES'); setSearchQuery(''); }}
-              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${
-                activeTab === 'SERVICES'
-                  ? 'bg-white text-purple-900 border-purple-600 shadow-2xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
-              }`}
+              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${activeTab === 'SERVICES'
+                ? 'bg-white text-purple-900 border-purple-600 shadow-2xs font-extrabold'
+                : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                }`}
             >
               <Palette className="h-4 w-4 text-purple-600" />
               <span>3. Jasa Sablon, Bordir & Maklon</span>
@@ -358,11 +334,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
             <button
               type="button"
               onClick={() => { setActiveTab('CUSTOMERS'); setSearchQuery(''); }}
-              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${
-                activeTab === 'CUSTOMERS'
-                  ? 'bg-white text-blue-900 border-blue-600 shadow-2xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
-              }`}
+              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${activeTab === 'CUSTOMERS'
+                ? 'bg-white text-blue-900 border-blue-600 shadow-2xs font-extrabold'
+                : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                }`}
             >
               <Users className="h-4 w-4 text-blue-600" />
               <span>4. Pelanggan CRM & Piutang</span>
@@ -374,11 +349,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
             <button
               type="button"
               onClick={() => { setActiveTab('LABOR'); setSearchQuery(''); }}
-              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${
-                activeTab === 'LABOR'
-                  ? 'bg-white text-amber-900 border-amber-600 shadow-2xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
-              }`}
+              className={`px-4 py-2.5 text-xs font-black rounded-t-xl transition-all flex items-center gap-2 border-t-2 ${activeTab === 'LABOR'
+                ? 'bg-white text-amber-900 border-amber-600 shadow-2xs font-extrabold'
+                : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                }`}
             >
               <Scissors className="h-4 w-4 text-amber-600" />
               <span>5. SDM & Upah Borongan</span>
@@ -389,15 +363,17 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
           </div>
 
           {/* SEARCH BAR */}
-          <div className="relative pb-2 sm:pb-0">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Cari data master..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 w-52 sm:w-64"
-            />
+          <div className="pb-2">
+            <div className="relative">
+              <Search className="pointer-events-none h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Cari data master..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 w-52 sm:w-64"
+              />
+            </div>
           </div>
         </div>
 
@@ -426,11 +402,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
                         key={cat}
                         type="button"
                         onClick={() => setProductCategoryFilter(cat)}
-                        className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                          productCategoryFilter === cat
-                            ? 'bg-white text-indigo-900 shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${productCategoryFilter === cat
+                          ? 'bg-white text-indigo-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                          }`}
                       >
                         {cat === 'ALL' ? 'Semua Kategori' : cat}
                       </button>
@@ -580,33 +555,30 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
                     <button
                       type="button"
                       onClick={() => setMaterialSubTab('FABRIC')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                        materialSubTab === 'FABRIC'
-                          ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${materialSubTab === 'FABRIC'
+                        ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       Kain & Bahan Baku ({masterState.materials?.filter(m => m.materialType === 'FABRIC').length || 0})
                     </button>
                     <button
                       type="button"
                       onClick={() => setMaterialSubTab('ACCESSORY')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                        materialSubTab === 'ACCESSORY'
-                          ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${materialSubTab === 'ACCESSORY'
+                        ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       Aksesoris & Penolong ({masterState.materials?.filter(m => m.materialType === 'ACCESSORY').length || 0})
                     </button>
                     <button
                       type="button"
                       onClick={() => setMaterialSubTab('SUPPLIER')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                        materialSubTab === 'SUPPLIER'
-                          ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${materialSubTab === 'SUPPLIER'
+                        ? 'bg-white text-teal-900 shadow-2xs font-extrabold'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       Daftar Toko / Supplier ({masterState.suppliers?.length || 0})
                     </button>
@@ -813,11 +785,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
                         key={cat}
                         type="button"
                         onClick={() => setServiceCategoryFilter(cat)}
-                        className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                          serviceCategoryFilter === cat
-                            ? 'bg-white text-purple-900 shadow-2xs font-extrabold'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${serviceCategoryFilter === cat
+                          ? 'bg-white text-purple-900 shadow-2xs font-extrabold'
+                          : 'text-slate-600 hover:text-slate-900'
+                          }`}
                       >
                         {cat === 'ALL' ? 'Semua Jasa' : cat.replace('_', ' ')}
                       </button>
@@ -1043,22 +1014,20 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
                     <button
                       type="button"
                       onClick={() => setLaborSubTab('RATES')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                        laborSubTab === 'RATES'
-                          ? 'bg-white text-amber-900 shadow-2xs font-extrabold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${laborSubTab === 'RATES'
+                        ? 'bg-white text-amber-900 shadow-2xs font-extrabold'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       Tarif Upah Borongan per Proses ({masterState.laborRates?.length || 0})
                     </button>
                     <button
                       type="button"
                       onClick={() => setLaborSubTab('OPERATORS')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                        laborSubTab === 'OPERATORS'
-                          ? 'bg-white text-amber-900 shadow-2xs font-extrabold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${laborSubTab === 'OPERATORS'
+                        ? 'bg-white text-amber-900 shadow-2xs font-extrabold'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       Daftar Operator & Skema Gaji ({masterState.laborEmployees?.length || 0})
                     </button>
@@ -1186,11 +1155,10 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
                           <td className="py-3 px-4 font-bold text-slate-900">{op.fullName}</td>
                           <td className="py-3 px-4 font-bold text-slate-600">{op.division}</td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                              op.wageType === 'BORONGAN'
-                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                : 'bg-blue-100 text-blue-900 border border-blue-300'
-                            }`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${op.wageType === 'BORONGAN'
+                              ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                              : 'bg-blue-100 text-blue-900 border border-blue-300'
+                              }`}>
                               {op.wageType === 'BORONGAN' ? 'Borongan per Potong' : 'Gaji Pokok Bulanan'}
                             </span>
                           </td>

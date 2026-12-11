@@ -342,6 +342,11 @@ export const broadcastRelaySync = (payload: any) => {
   }
 };
 
+// Class dasar tombol aksi mini pada kartu antrean meja divisi.
+// Dipakai bersama agar tinggi, padding, ikon, dan gap seluruh tombol selalu seragam.
+const RELAY_ACTION_BTN_CLASS =
+  'inline-flex items-center justify-center gap-1.5 px-3 min-h-[30px] rounded-lg font-semibold text-[11px] shadow-2xs whitespace-nowrap cursor-pointer active:scale-95 transition-all';
+
 export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = ({
   orders,
   currentRole,
@@ -2822,7 +2827,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                                         handleSendSpkAccNotification(order);
                                       }
                                     }}
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] shadow-2xs cursor-pointer active:scale-95 transition-all"
+                                    className={`${RELAY_ACTION_BTN_CLASS} bg-emerald-600 hover:bg-emerald-700 text-white`}
                                     title="Kirim dokumen desain & SPK ke WhatsApp konsumen"
                                   >
                                     <Send className="h-3 w-3" />
@@ -2834,7 +2839,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                                   <button
                                     type="button"
                                     onClick={() => handleCustomerAccSpk(order)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[11px] shadow-2xs cursor-pointer active:scale-95 transition-all"
+                                    className={`${RELAY_ACTION_BTN_CLASS} bg-teal-600 hover:bg-teal-700 text-white`}
                                     title="Bypass ACC manual khusus Owner & Admin jika konsumen konfirmasi via telepon"
                                   >
                                     <CheckCircle2 className="h-3 w-3" />
@@ -2846,7 +2851,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                                   <button
                                     type="button"
                                     onClick={() => handleCustomerRequestRevision(order)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px] shadow-2xs cursor-pointer active:scale-95 transition-all"
+                                    className={`${RELAY_ACTION_BTN_CLASS} bg-rose-600 hover:bg-rose-700 text-white`}
                                     title="Catat revisi & kembalikan ke tim desain"
                                   >
                                     <RotateCcw className="h-3 w-3" />

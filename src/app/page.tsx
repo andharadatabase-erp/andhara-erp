@@ -1,31 +1,31 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { 
-  DollarSign, 
-  TrendingUp, 
-  ShoppingBag, 
-  AlertTriangle, 
-  Clock, 
-  Layers, 
-  Boxes, 
-  Wallet, 
-  Users, 
-  Share2, 
-  FileText, 
-  Plus, 
-  Search, 
-  Scan, 
-  UserCheck, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowUpRight, 
-  ArrowDownRight, 
-  Eye, 
-  Send, 
-  GitMerge, 
-  ArrowRight, 
-  BellRing, 
+import {
+  DollarSign,
+  TrendingUp,
+  ShoppingBag,
+  AlertTriangle,
+  Clock,
+  Layers,
+  Boxes,
+  Wallet,
+  Users,
+  Share2,
+  FileText,
+  Plus,
+  Search,
+  Scan,
+  UserCheck,
+  CheckCircle2,
+  Sparkles,
+  ArrowUpRight,
+  ArrowDownRight,
+  Eye,
+  Send,
+  GitMerge,
+  ArrowRight,
+  BellRing,
   Lock,
   Target,
   Filter,
@@ -49,11 +49,11 @@ import { Sidebar, ActiveTab } from '@/components/layout/Sidebar';
 import { KanbanBoard } from '@/components/production/KanbanBoard';
 import { DepartmentRelayPipeline, RELAY_STAGE_ORDER_MAP } from '@/components/workflow/DepartmentRelayPipeline';
 import { DepartmentActionCommandCenter } from '@/components/workflow/DepartmentActionCommandCenter';
-import { 
-  calculateEmployeeCommissionForOrders, 
-  getHppForProductType, 
-  calculateMarginAndCommission, 
-  getStoredHppConfigs 
+import {
+  calculateEmployeeCommissionForOrders,
+  getHppForProductType,
+  calculateMarginAndCommission,
+  getStoredHppConfigs
 } from '@/lib/hppService';
 import { calculateDesignerBonus } from '@/lib/designBonusService';
 import { calculatePurchasingBonusSummary } from '@/lib/pressBonusService';
@@ -143,10 +143,10 @@ import { ContentCreatorDedicatedDashboard } from '@/components/dashboard/Content
 import { DigitalMarketingDedicatedDashboard } from '@/components/dashboard/DigitalMarketingDedicatedDashboard';
 import { WebsiteVisitorAnalyticsSuite } from '@/components/analytics/WebsiteVisitorAnalyticsSuite';
 import { WhatsAppBlastMarketingSuite } from '@/components/whatsapp/WhatsAppBlastMarketingSuite';
-import { 
-  ArmeyOfficialEmployee, 
-  getCurrentLoggedInEmployee, 
-  setCurrentLoggedInEmployee, 
+import {
+  ArmeyOfficialEmployee,
+  getCurrentLoggedInEmployee,
+  setCurrentLoggedInEmployee,
   clearCurrentLoggedInEmployee,
   getOfficialEmployees,
   INITIAL_OFFICIAL_EMPLOYEES,
@@ -154,47 +154,47 @@ import {
   syncOfficialEmployeesFromServer,
   getEmployeeApiHeaders
 } from '@/lib/officialEmployeesData';
-import { 
-  getBoronganWorkRecords, 
-  saveBoronganWorkRecord, 
-  deleteBoronganWorkRecord, 
-  calculateWeeklyBoronganSummary, 
-  getRecentSaturdayOptions, 
-  getSaturdayOfWeek, 
-  formatSaturdayDisplay, 
-  MODEL_PIECE_RATE_PRESETS, 
-  BoronganWorkRecord 
+import {
+  getBoronganWorkRecords,
+  saveBoronganWorkRecord,
+  deleteBoronganWorkRecord,
+  calculateWeeklyBoronganSummary,
+  getRecentSaturdayOptions,
+  getSaturdayOfWeek,
+  formatSaturdayDisplay,
+  MODEL_PIECE_RATE_PRESETS,
+  BoronganWorkRecord
 } from '@/lib/boronganPieceRateService';
 import { syncProductionFloorFromServer } from '@/lib/productionFloorService';
 import { MandatoryLoginGate } from '@/components/auth/MandatoryLoginGate';
 import { ProductCatalogTable } from '@/components/products/ProductCatalogTable';
 
-import { 
-  initialOrders, 
-  initialInventory, 
-  initialTransactions, 
-  initialEmployees, 
-  MockOrder 
+import {
+  initialOrders,
+  initialInventory,
+  initialTransactions,
+  initialEmployees,
+  MockOrder
 } from '@/lib/mockData';
 import { UserRole, WorkflowStage, ProductionPhotoProof } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
-import { 
-  fetchOrders, 
-  updateOrderStatus, 
-  createNewOrder, 
-  updateFullOrder, 
+import {
+  fetchOrders,
+  updateOrderStatus,
+  createNewOrder,
+  updateFullOrder,
   saveOrderProgressPhotos,
   deleteOrderAction,
   clearAllOrdersAction,
   deleteCustomerOrdersAction
 } from '@/actions/orders';
 import { fetchInventory, recordStockMutation } from '@/actions/inventory';
-import { 
-  fetchFinancialRecords, 
-  createFinancialTransaction, 
-  updateFinancialTransaction, 
-  deleteFinancialTransaction, 
-  syncMultipleFinancialTransactions 
+import {
+  fetchFinancialRecords,
+  createFinancialTransaction,
+  updateFinancialTransaction,
+  deleteFinancialTransaction,
+  syncMultipleFinancialTransactions
 } from '@/actions/finance';
 import { reconcileOrderTransactions, extractImageSignature, normalizeExpenseText } from '@/lib/orderFinanceReconciler';
 import { useRealtimeSync } from '@/lib/useRealtimeSync';
@@ -232,11 +232,10 @@ const renderStageBadge = (stage: string, category?: string) => {
     };
     const info = percetakanStageMap[stage] || { label: stage || 'Proses Produksi', dot: 'bg-indigo-600' };
     return (
-      <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-[11px] font-semibold border ${
-        info.isCompleted
-          ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200/80'
-          : 'bg-slate-50 text-slate-700 border-slate-200/80'
-      }`}>
+      <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-[11px] font-semibold border ${info.isCompleted
+        ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200/80'
+        : 'bg-slate-50 text-slate-700 border-slate-200/80'
+        }`}>
         <span className={`w-1.5 h-1.5 rounded-full ${info.dot} ${stage === 'COMPLETED' ? '' : 'animate-pulse'}`} />
         <span>{info.label}</span>
       </span>
@@ -258,11 +257,10 @@ const renderStageBadge = (stage: string, category?: string) => {
   };
   const info = stageMap[stage] || { label: stage || 'Dalam Pengerjaan', dot: 'bg-slate-400' };
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-[11px] font-semibold border ${
-      info.isCompleted
-        ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200/80'
-        : 'bg-slate-50 text-slate-700 border-slate-200/80'
-    }`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-[11px] font-semibold border ${info.isCompleted
+      ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200/80'
+      : 'bg-slate-50 text-slate-700 border-slate-200/80'
+      }`}>
       <span className={`w-1.5 h-1.5 rounded-full ${info.dot} ${stage === 'COMPLETED' ? '' : 'animate-pulse'}`} />
       <span>{info.label}</span>
     </span>
@@ -275,7 +273,7 @@ export default function ArmeyErpMainPage() {
   const [currentRole, setCurrentRole] = useState<UserRole>('owner');
   const [currentEmployee, setCurrentEmployee] = useState<ArmeyOfficialEmployee>(INITIAL_OFFICIAL_EMPLOYEES[0]);
   const [payrollSelectedMonth, setPayrollSelectedMonth] = useState<string>(() => new Date().toISOString().slice(0, 7));
-  
+
   // Ref pelacak order & status untuk notifikasi suara + banner mengambang realtime
   const knownOrdersMapRef = useRef<Map<string, { status: string; spk: string; name: string }>>(new Map());
   const isInitialLoadDoneRef = useRef<boolean>(false);
@@ -312,8 +310,8 @@ export default function ArmeyErpMainPage() {
       try {
         localStorage.setItem('armey_user_role', effectiveRole);
         localStorage.setItem('armey_current_user_name', emp.fullName);
-        import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => {}));
-      } catch (e) {}
+        import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => { }));
+      } catch (e) { }
     }
     if (effectiveRole !== 'owner' && !hasMenuAccess(effectiveRole, activeTab)) {
       setActiveTab('dashboard');
@@ -331,8 +329,8 @@ export default function ArmeyErpMainPage() {
       try {
         localStorage.setItem('armey_user_role', effectiveRole);
         localStorage.setItem('armey_current_user_name', emp.fullName);
-        import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => {}));
-      } catch (e) {}
+        import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => { }));
+      } catch (e) { }
     }
     const roleKey = effectiveRole.toLowerCase();
     if (roleKey === 'desain') {
@@ -435,7 +433,7 @@ export default function ArmeyErpMainPage() {
           setCurrentRole(effectiveRole);
           localStorage.setItem('armey_user_role', effectiveRole);
           localStorage.setItem('armey_current_user_name', found.fullName);
-          import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => {}));
+          import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => { }));
         } else {
           setIsAuthenticated(false);
           sessionStorage.removeItem('armey_authenticated_employee_id');
@@ -525,7 +523,7 @@ export default function ArmeyErpMainPage() {
           if (e.newValue) {
             setRecentAttendances(JSON.parse(e.newValue));
           }
-        } catch {}
+        } catch { }
       }
     };
 
@@ -726,8 +724,8 @@ export default function ArmeyErpMainPage() {
     }
 
     const boronganKeywords = [
-      'borongan', 'jahit', 'sewing', 'cutting', 'potong', 
-      'lobang kancing', 'lobang', 'steam', 'packing', 
+      'borongan', 'jahit', 'sewing', 'cutting', 'potong',
+      'lobang kancing', 'lobang', 'steam', 'packing',
       'buang benang', 'buang_benang'
     ];
     return boronganKeywords.some((kw) => div.includes(kw) || pos.includes(kw));
@@ -849,7 +847,7 @@ export default function ArmeyErpMainPage() {
                 timestamp: Date.now(),
               })
             );
-          } catch (e) {}
+          } catch (e) { }
         },
         (err) => {
           console.warn('[GPS Init] Lokasi awal aplikasi:', err?.message);
@@ -883,662 +881,662 @@ export default function ArmeyErpMainPage() {
     lastLoadTimeRef.current = now;
 
     try {
-        void syncOfficialEmployeesFromServer()
-          .then(() => syncProductionFloorFromServer())
-          .catch(() => false);
+      void syncOfficialEmployeesFromServer()
+        .then(() => syncProductionFloorFromServer())
+        .catch(() => false);
 
-        const apiHeaders = getEmployeeApiHeaders(false);
-        const fetchPromises: Promise<any>[] = [
-          fetch(`/api/orders?t=${Date.now()}`, { 
-            cache: 'no-store',
-            headers: { ...apiHeaders, 'Cache-Control': 'no-cache' }
-          }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch(`/api/transactions?t=${Date.now()}`, { 
-            cache: 'no-store',
-            headers: { ...apiHeaders, 'Cache-Control': 'no-cache' }
-          })
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-            .then(async (resJson) => {
-              if (resJson && resJson.success) return resJson;
-              const fallbackRows = await fetchFinancialRecords().catch(() => null);
-              return Array.isArray(fallbackRows) ? { success: true, data: fallbackRows } : resJson;
-            }),
-        ];
-        if (includeAuxiliary || activeTab === 'inventory') {
-          fetchPromises.push(fetchInventory().catch(() => []));
+      const apiHeaders = getEmployeeApiHeaders(false);
+      const fetchPromises: Promise<any>[] = [
+        fetch(`/api/orders?t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { ...apiHeaders, 'Cache-Control': 'no-cache' }
+        }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(`/api/transactions?t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { ...apiHeaders, 'Cache-Control': 'no-cache' }
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null)
+          .then(async (resJson) => {
+            if (resJson && resJson.success) return resJson;
+            const fallbackRows = await fetchFinancialRecords().catch(() => null);
+            return Array.isArray(fallbackRows) ? { success: true, data: fallbackRows } : resJson;
+          }),
+      ];
+      if (includeAuxiliary || activeTab === 'inventory') {
+        fetchPromises.push(fetchInventory().catch(() => []));
+      }
+
+      const [ordersRes, txsRes, dbInventory] = await Promise.all(fetchPromises);
+
+      let dbOrders: MockOrder[] = [];
+      let serverDeletedIds: string[] = [];
+
+      if (ordersRes && ordersRes.success && Array.isArray(ordersRes.data)) {
+        dbOrders = ordersRes.data;
+        if (Array.isArray(ordersRes.deletedOrderIds)) {
+          serverDeletedIds = ordersRes.deletedOrderIds;
+        }
+      } else {
+        dbOrders = await fetchOrders();
+      }
+
+      let cleanDbOrders: MockOrder[] = [];
+
+      if (Array.isArray(dbOrders)) {
+        // Ambil daftar hitam pesanan yang telah dihapus permanen (Tombstone List)
+        const deletedIdsRaw = typeof window !== 'undefined' ? localStorage.getItem('armey_deleted_order_ids') : null;
+        let parsedDeleted: string[] = [];
+        if (deletedIdsRaw) {
+          try {
+            parsedDeleted = JSON.parse(deletedIdsRaw);
+          } catch (e) { }
         }
 
-        const [ordersRes, txsRes, dbInventory] = await Promise.all(fetchPromises);
+        // Gabungkan blacklist server dan lokal, pastikan ord-1791452212439 a.n. Mr Dedi Cobuzer selalu terhapus
+        const combinedDeleted = Array.from(new Set([
+          ...parsedDeleted,
+          ...serverDeletedIds,
+          'ord-1791452212439',
+          'ord-1793672243619',
+          'ord-1793672520296',
+          'spk-202611-038-sc8b',
+          'spk-202611-038-bm5y',
+        ].map((s) => String(s).toLowerCase().trim()))).filter(Boolean);
 
-        let dbOrders: MockOrder[] = [];
-        let serverDeletedIds: string[] = [];
+        // PENTING: Jangan masukkan ID atau SPK pesanan aktif dari database ke dalam deletedIds
+        const activeDbIds = new Set(dbOrders.map((o) => (o.id || '').toLowerCase().trim()));
+        const activeDbSpks = new Set(dbOrders.map((o) => (o.spkNumber || '').toLowerCase().trim()));
+        const cleanDeleted = combinedDeleted.filter((d) => !activeDbIds.has(d) && !activeDbSpks.has(d));
 
-        if (ordersRes && ordersRes.success && Array.isArray(ordersRes.data)) {
-          dbOrders = ordersRes.data;
-          if (Array.isArray(ordersRes.deletedOrderIds)) {
-            serverDeletedIds = ordersRes.deletedOrderIds;
-          }
-        } else {
-          dbOrders = await fetchOrders();
+        if (typeof window !== 'undefined') {
+          try {
+            localStorage.setItem('armey_deleted_order_ids', JSON.stringify(cleanDeleted));
+          } catch { }
         }
+        const deletedIdsSet = new Set<string>(cleanDeleted);
 
-        let cleanDbOrders: MockOrder[] = [];
+        // Filter dbOrders agar pesanan yang telah dihapus atau dummy tidak pernah muncul lagi
+        cleanDbOrders = dbOrders.filter((o) => {
+          const oId = (o.id || '').toLowerCase().trim();
+          const oSpk = (o.spkNumber || '').toLowerCase().trim();
+          const cn = (o.customerName || '').toLowerCase();
+          if (cn.includes('dedi cobuzer')) return false;
+          return !deletedIdsSet.has(oId) && (!oSpk || !deletedIdsSet.has(oSpk));
+        });
 
-        if (Array.isArray(dbOrders)) {
-          // Ambil daftar hitam pesanan yang telah dihapus permanen (Tombstone List)
-          const deletedIdsRaw = typeof window !== 'undefined' ? localStorage.getItem('armey_deleted_order_ids') : null;
-          let parsedDeleted: string[] = [];
-          if (deletedIdsRaw) {
-            try {
-              parsedDeleted = JSON.parse(deletedIdsRaw);
-            } catch (e) {}
-          }
+        // Bersihkan status override di localStorage yang sudah tersinkron penuh dengan server
+        if (typeof window !== 'undefined') {
+          try {
+            const overridesRaw = localStorage.getItem('armey_orders_status_override');
+            if (overridesRaw) {
+              const ovMap = JSON.parse(overridesRaw);
+              let changed = false;
+              cleanDbOrders.forEach((so) => {
+                const serverStageIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+                const ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
+                if (ovEntry) {
+                  const ovStageIdx = ovEntry.productionStatus ? (RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1) : -1;
 
-          // Gabungkan blacklist server dan lokal, pastikan ord-1791452212439 a.n. Mr Dedi Cobuzer selalu terhapus
-          const combinedDeleted = Array.from(new Set([
-            ...parsedDeleted,
-            ...serverDeletedIds,
-            'ord-1791452212439',
-            'ord-1793672243619',
-            'ord-1793672520296',
-            'spk-202611-038-sc8b',
-            'spk-202611-038-bm5y',
-          ].map((s) => String(s).toLowerCase().trim()))).filter(Boolean);
-
-          // PENTING: Jangan masukkan ID atau SPK pesanan aktif dari database ke dalam deletedIds
-          const activeDbIds = new Set(dbOrders.map((o) => (o.id || '').toLowerCase().trim()));
-          const activeDbSpks = new Set(dbOrders.map((o) => (o.spkNumber || '').toLowerCase().trim()));
-          const cleanDeleted = combinedDeleted.filter((d) => !activeDbIds.has(d) && !activeDbSpks.has(d));
-
-          if (typeof window !== 'undefined') {
-            try {
-              localStorage.setItem('armey_deleted_order_ids', JSON.stringify(cleanDeleted));
-            } catch {}
-          }
-          const deletedIdsSet = new Set<string>(cleanDeleted);
-
-          // Filter dbOrders agar pesanan yang telah dihapus atau dummy tidak pernah muncul lagi
-          cleanDbOrders = dbOrders.filter((o) => {
-            const oId = (o.id || '').toLowerCase().trim();
-            const oSpk = (o.spkNumber || '').toLowerCase().trim();
-            const cn = (o.customerName || '').toLowerCase();
-            if (cn.includes('dedi cobuzer')) return false;
-            return !deletedIdsSet.has(oId) && (!oSpk || !deletedIdsSet.has(oSpk));
-          });
-
-          // Bersihkan status override di localStorage yang sudah tersinkron penuh dengan server
-          if (typeof window !== 'undefined') {
-            try {
-              const overridesRaw = localStorage.getItem('armey_orders_status_override');
-              if (overridesRaw) {
-                const ovMap = JSON.parse(overridesRaw);
-                let changed = false;
-                cleanDbOrders.forEach((so) => {
-                  const serverStageIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
-                  const ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
-                  if (ovEntry) {
-                    const ovStageIdx = ovEntry.productionStatus ? (RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1) : -1;
-                    
-                    // Bersihkan override jika pesanan sudah di-ACC konsumen tetapi override masih tertinggal di WAITING_APPROVAL
-                    const isAcc = Boolean(so.isCustomerAcc || ovEntry.isCustomerAcc || so.spkApprovedAt || ovEntry.spkApprovedAt);
-                    const isRevision = so.designStatus === 'REVISION' || so.spkApprovalStatus === 'REVISION_REQUESTED' || ovEntry.designStatus === 'REVISION' || ovEntry.spkApprovalStatus === 'REVISION_REQUESTED';
-                    if (isAcc && !isRevision && (ovEntry.productionStatus === 'WAITING_APPROVAL' || ovEntry.productionStatus === 'WAITING_DESIGN')) {
-                      if (ovMap[so.id]) { delete ovMap[so.id]; changed = true; }
-                      if (so.spkNumber && ovMap[so.spkNumber]) { delete ovMap[so.spkNumber]; changed = true; }
-                      return;
-                    }
-
-                    // Hapus override jika server sudah sama atau LEBIH MAJU dari override lokal
-                    if (serverStageIdx >= ovStageIdx) {
-                      if (ovMap[so.id]) { delete ovMap[so.id]; changed = true; }
-                      if (so.spkNumber && ovMap[so.spkNumber]) { delete ovMap[so.spkNumber]; changed = true; }
-                    }
+                  // Bersihkan override jika pesanan sudah di-ACC konsumen tetapi override masih tertinggal di WAITING_APPROVAL
+                  const isAcc = Boolean(so.isCustomerAcc || ovEntry.isCustomerAcc || so.spkApprovedAt || ovEntry.spkApprovedAt);
+                  const isRevision = so.designStatus === 'REVISION' || so.spkApprovalStatus === 'REVISION_REQUESTED' || ovEntry.designStatus === 'REVISION' || ovEntry.spkApprovalStatus === 'REVISION_REQUESTED';
+                  if (isAcc && !isRevision && (ovEntry.productionStatus === 'WAITING_APPROVAL' || ovEntry.productionStatus === 'WAITING_DESIGN')) {
+                    if (ovMap[so.id]) { delete ovMap[so.id]; changed = true; }
+                    if (so.spkNumber && ovMap[so.spkNumber]) { delete ovMap[so.spkNumber]; changed = true; }
+                    return;
                   }
-                });
-                if (changed) {
-                  localStorage.setItem('armey_orders_status_override', JSON.stringify(ovMap));
-                }
-              }
-            } catch (e) {}
-          }
 
-          // Single Source of Truth: Gabungkan data server dengan pesanan lokal tanpa menghapus pesanan atau foto yang ada
-          setOrders((prev) => {
-            const orderMap = new Map<string, MockOrder>();
-            cleanDbOrders.forEach((so) => {
-              const prevOrder = prev.find((p) => p.id === so.id || (p.spkNumber && p.spkNumber === so.spkNumber));
-
-              // Baca override lokal jika ada untuk pesanan ini
-              let ovEntry: any = null;
-              if (typeof window !== 'undefined') {
-                try {
-                  const ovRaw = localStorage.getItem('armey_orders_status_override');
-                  if (ovRaw) {
-                    const ovMap = JSON.parse(ovRaw);
-                    ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
+                  // Hapus override jika server sudah sama atau LEBIH MAJU dari override lokal
+                  if (serverStageIdx >= ovStageIdx) {
+                    if (ovMap[so.id]) { delete ovMap[so.id]; changed = true; }
+                    if (so.spkNumber && ovMap[so.spkNumber]) { delete ovMap[so.spkNumber]; changed = true; }
                   }
-                } catch {}
-              }
-
-              // GABUNGKAN FOTO SECARA MUTLAK: Foto dari Server, State Sebelumnya, dan LocalStorage Overrides
-              const combinedPhotos = mergeOrderPhotoProofs(
-                ovEntry?.progressPhotos,
-                ovEntry?.productionPhotos,
-                prevOrder?.progressPhotos,
-                prevOrder?.productionPhotos,
-                so.progressPhotos,
-                so.productionPhotos,
-                so.deletedPhotoUrls,
-                ovEntry?.deletedPhotoUrls
-              );
-
-              const combinedTimestamps = {
-                ...(so.stageTimestamps || {}),
-                ...(prevOrder?.stageTimestamps || {}),
-                ...(ovEntry?.stageTimestamps || {}),
-              };
-
-              if (prevOrder) {
-                const prevIdx = RELAY_STAGE_ORDER_MAP[prevOrder.productionStatus] ?? 0;
-                const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
-                const isExplicitRevision = prevOrder.designStatus === 'REVISION' || prevOrder.spkApprovalStatus === 'REVISION_REQUESTED';
-                const prevAdvanceTime = (prevOrder as any)._localAdvanceTime || 0;
-
-                // KUNCI PENCEGAHAN REGRESI STATUS (PRINSIP MONOTONIK ESTAFET):
-                // Hanya pertahankan jika ada pemajuan lokal TERBARU (< 15 detik) yang sedang menunggu konfirmasi server
-                const isRecentLocalAdvance = prevAdvanceTime > 0 && (Date.now() - prevAdvanceTime < 15000);
-                if (prevIdx > serverIdx && !isExplicitRevision && isRecentLocalAdvance) {
-                  let prevNotice = prevOrder.currentDepartmentNotice || so.currentDepartmentNotice;
-                  const isPastOrAcc = prevIdx >= 3 || prevOrder.isCustomerAcc || so.isCustomerAcc || prevOrder.spkApprovalStatus === 'APPROVED';
-                  if (isPastOrAcc && !isExplicitRevision && prevNotice && /menunggu.*acc|belum.*acc|konfirmasi acc|siap dikirimkan.*acc|terkunci.*acc/i.test(prevNotice)) {
-                    prevNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan dalam proses produksi.';
-                  }
-                  orderMap.set(so.id, {
-                    ...so,
-                    productionStatus: prevOrder.productionStatus,
-                    currentDepartmentNotice: prevNotice,
-                    stageTimestamps: combinedTimestamps,
-                    progressPhotos: combinedPhotos,
-                    productionPhotos: combinedPhotos,
-                    paymentStatus: prevOrder.paymentStatus || so.paymentStatus,
-                    remainingAmount: prevOrder.remainingAmount ?? so.remainingAmount,
-                    _localAdvanceTime: prevAdvanceTime,
-                    isCustomerAcc: prevOrder.isCustomerAcc || so.isCustomerAcc,
-                    spkApprovalStatus: prevOrder.spkApprovalStatus || so.spkApprovalStatus,
-                  } as any);
-                  return;
                 }
-              }
-
-              // Cek juga apakah localStorage armey_orders_status_override memiliki tahapan yang lebih maju
-              // HANYA jika baru saja disimpan (< 15 detik) untuk mencegah looping maju-mundur status
-              if (ovEntry && ovEntry.productionStatus) {
-                const ovIdx = RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1;
-                const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
-                const ovSavedAt = ovEntry._savedAt || 0;
-                const isRecentOverride = ovSavedAt > 0 && (Date.now() - ovSavedAt < 15000);
-                if (ovIdx > serverIdx && ovEntry.designStatus !== 'REVISION' && isRecentOverride) {
-                  orderMap.set(so.id, {
-                    ...so,
-                    ...ovEntry,
-                    stageTimestamps: combinedTimestamps,
-                    progressPhotos: combinedPhotos,
-                    productionPhotos: combinedPhotos,
-                  });
-                  return;
-                }
-              }
-
-              // Pertahankan foto dan timestamps gabungan agar tidak pernah ter-reset oleh server polling
-              // Auto-Healing: Hanya anggap pesanan di-ACC jika diverifikasi oleh server atau sudah berada di tahap workshop
-              const isOrderAcc = Boolean(
-                so.isCustomerAcc === true || 
-                so.spkApprovalStatus === 'APPROVED' || 
-                Boolean(so.spkApprovedAt) ||
-                (RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0) >= 3
-              );
-              const isOrderRev = so.designStatus === 'REVISION' || so.spkApprovalStatus === 'REVISION_REQUESTED';
-              let effectiveProductionStatus = so.productionStatus;
-              if (isOrderAcc && !isOrderRev && (effectiveProductionStatus === 'WAITING_APPROVAL' || effectiveProductionStatus === 'WAITING_DESIGN')) {
-                effectiveProductionStatus = 'WAITING_PURCHASING';
-              }
-
-              let effectiveNotice = so.currentDepartmentNotice || prevOrder?.currentDepartmentNotice;
-              if (isOrderAcc && !isOrderRev && effectiveNotice && /menunggu.*acc|belum.*acc|konfirmasi acc|siap dikirimkan.*acc|terkunci.*acc/i.test(effectiveNotice)) {
-                if (effectiveProductionStatus === 'WAITING_PURCHASING') {
-                  effectiveNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan masuk antrean Tim Purchasing & Bahan.';
-                } else if (effectiveProductionStatus === 'CUTTING') {
-                  effectiveNotice = '✂️ Bahan kain siap dihamparkan dan dipotong di Meja Cutting Workshop.';
-                } else if (effectiveProductionStatus === 'APPLICATION') {
-                  effectiveNotice = '🎨 Proses cetak grafis sablon / bordir pakaian sedang dikerjakan.';
-                } else if (effectiveProductionStatus === 'SEWING') {
-                  effectiveNotice = '🧵 Pengerjaan jahit rakit potongan pakaian sedang berlangsung.';
-                } else if (effectiveProductionStatus === 'QC_PACKING') {
-                  effectiveNotice = '🔍 Quality control & packaging akhir produk.';
-                } else {
-                  effectiveNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan dalam proses produksi bengkel ARMEY.';
-                }
-              }
-
-              orderMap.set(so.id, {
-                ...so,
-                productionStatus: effectiveProductionStatus,
-                currentDepartmentNotice: effectiveNotice,
-                isCustomerAcc: isOrderAcc || so.isCustomerAcc,
-                spkApprovalStatus: (isOrderAcc && !isOrderRev) ? 'APPROVED' : so.spkApprovalStatus,
-                designStatus: (isOrderAcc && !isOrderRev) ? 'APPROVED' : so.designStatus,
-                stageTimestamps: combinedTimestamps,
-                progressPhotos: combinedPhotos,
-                productionPhotos: combinedPhotos,
               });
-            });
+              if (changed) {
+                localStorage.setItem('armey_orders_status_override', JSON.stringify(ovMap));
+              }
+            }
+          } catch (e) { }
+        }
 
-            // PENTING: Baca order yang baru disubmit dari localStorage (armey_client_submitted_orders)
-            // agar SPK yang baru dibuat TIDAK PERNAH HILANG saat refresh, reload, atau server delay!
+        // Single Source of Truth: Gabungkan data server dengan pesanan lokal tanpa menghapus pesanan atau foto yang ada
+        setOrders((prev) => {
+          const orderMap = new Map<string, MockOrder>();
+          cleanDbOrders.forEach((so) => {
+            const prevOrder = prev.find((p) => p.id === so.id || (p.spkNumber && p.spkNumber === so.spkNumber));
+
+            // Baca override lokal jika ada untuk pesanan ini
+            let ovEntry: any = null;
             if (typeof window !== 'undefined') {
               try {
-                const clientOrdersRaw = localStorage.getItem('armey_client_submitted_orders');
-                if (clientOrdersRaw) {
-                  const clientOrders: MockOrder[] = JSON.parse(clientOrdersRaw);
-                  const stillUnsynced: MockOrder[] = [];
-
-                  clientOrders.forEach((co) => {
-                    const coId = (co.id || '').toLowerCase().trim();
-                    const coSpk = (co.spkNumber || '').toLowerCase().trim();
-                    if (deletedIdsSet.has(coId) || (coSpk && deletedIdsSet.has(coSpk))) {
-                      return; // Pesanan memang telah dihapus oleh pengguna
-                    }
-
-                    // 1. FILTER ORDER KEDALUWARSA / DRAF LAMA (> 24 JAM):
-                    // Pesanan lokal yang sudah lebih dari 24 jam dan belum pernah ada di server
-                    // adalah draf lama / percobaan input yang sudah ditinggalkan. Jangan dibangkitkan!
-                    const createdTime = co.createdAt ? new Date(co.createdAt).getTime() : 0;
-                    const isStaleDraft = createdTime > 0 && (Date.now() - createdTime > 24 * 60 * 60 * 1000);
-                    if (isStaleDraft) {
-                      return;
-                    }
-
-                    // 2. FILTER DUPLIKASI TERHADAP SPK AKTIF:
-                    // Jika pesanan dengan nomor SPK serupa (misal SPK-202611-038) atau konsumen + qty yang sama
-                    // sudah ada di server dan tahapannya sudah maju (misal di SEWING, CUTTING, dsb),
-                    // maka draf lokal ini adalah duplikat lama yang tidak boleh di-sync!
-                    const coSpkPrefix = coSpk.replace(/-[a-z0-9]{4}$/i, '');
-                    const duplicateActive = Array.from(orderMap.values()).some((existing) => {
-                      const exSpk = (existing.spkNumber || '').toLowerCase().trim();
-                      const exPrefix = exSpk.replace(/-[a-z0-9]{4}$/i, '');
-                      const samePrefix = Boolean(coSpkPrefix && coSpkPrefix.length > 10 && coSpkPrefix === exPrefix);
-                      const sameCustomerAndQty = (existing.customerName || '').toLowerCase().trim() === (co.customerName || '').toLowerCase().trim() &&
-                        Number(existing.totalQty || 0) === Number(co.totalQty || 0) &&
-                        Number(existing.totalQty || 0) > 0;
-                      return samePrefix || sameCustomerAndQty;
-                    });
-                    if (duplicateActive) {
-                      return;
-                    }
-
-                    const inServer = orderMap.has(co.id) || (co.spkNumber && Array.from(orderMap.values()).some((o) => o.spkNumber === co.spkNumber));
-                    if (!inServer) {
-                      // Masukkan ke orderMap secara permanen tanpa batas waktu
-                      orderMap.set(co.id, co);
-                      stillUnsynced.push(co);
-                    }
-                  });
-
-                  // Perbarui list unsynced di localStorage (hanya simpan yang benar-benar belum di server)
-                  if (stillUnsynced.length !== clientOrders.length) {
-                    localStorage.setItem('armey_client_submitted_orders', JSON.stringify(stillUnsynced));
-                  }
-
-                  // Auto-retry sync di background untuk pesanan yang belum tersimpan di server
-                  if (stillUnsynced.length > 0) {
-                    stillUnsynced.forEach((unOrder) => {
-                      fetch('/api/orders', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(unOrder),
-                      }).catch((e) => console.warn('[AutoSync] Retry sync order gagal:', e));
-                    });
-                  }
+                const ovRaw = localStorage.getItem('armey_orders_status_override');
+                if (ovRaw) {
+                  const ovMap = JSON.parse(ovRaw);
+                  ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
                 }
-              } catch (storageErr) {
-                console.warn('[loadDataFromDb] Gagal sinkron armey_client_submitted_orders:', storageErr);
+              } catch { }
+            }
+
+            // GABUNGKAN FOTO SECARA MUTLAK: Foto dari Server, State Sebelumnya, dan LocalStorage Overrides
+            const combinedPhotos = mergeOrderPhotoProofs(
+              ovEntry?.progressPhotos,
+              ovEntry?.productionPhotos,
+              prevOrder?.progressPhotos,
+              prevOrder?.productionPhotos,
+              so.progressPhotos,
+              so.productionPhotos,
+              so.deletedPhotoUrls,
+              ovEntry?.deletedPhotoUrls
+            );
+
+            const combinedTimestamps = {
+              ...(so.stageTimestamps || {}),
+              ...(prevOrder?.stageTimestamps || {}),
+              ...(ovEntry?.stageTimestamps || {}),
+            };
+
+            if (prevOrder) {
+              const prevIdx = RELAY_STAGE_ORDER_MAP[prevOrder.productionStatus] ?? 0;
+              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const isExplicitRevision = prevOrder.designStatus === 'REVISION' || prevOrder.spkApprovalStatus === 'REVISION_REQUESTED';
+              const prevAdvanceTime = (prevOrder as any)._localAdvanceTime || 0;
+
+              // KUNCI PENCEGAHAN REGRESI STATUS (PRINSIP MONOTONIK ESTAFET):
+              // Hanya pertahankan jika ada pemajuan lokal TERBARU (< 15 detik) yang sedang menunggu konfirmasi server
+              const isRecentLocalAdvance = prevAdvanceTime > 0 && (Date.now() - prevAdvanceTime < 15000);
+              if (prevIdx > serverIdx && !isExplicitRevision && isRecentLocalAdvance) {
+                let prevNotice = prevOrder.currentDepartmentNotice || so.currentDepartmentNotice;
+                const isPastOrAcc = prevIdx >= 3 || prevOrder.isCustomerAcc || so.isCustomerAcc || prevOrder.spkApprovalStatus === 'APPROVED';
+                if (isPastOrAcc && !isExplicitRevision && prevNotice && /menunggu.*acc|belum.*acc|konfirmasi acc|siap dikirimkan.*acc|terkunci.*acc/i.test(prevNotice)) {
+                  prevNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan dalam proses produksi.';
+                }
+                orderMap.set(so.id, {
+                  ...so,
+                  productionStatus: prevOrder.productionStatus,
+                  currentDepartmentNotice: prevNotice,
+                  stageTimestamps: combinedTimestamps,
+                  progressPhotos: combinedPhotos,
+                  productionPhotos: combinedPhotos,
+                  paymentStatus: prevOrder.paymentStatus || so.paymentStatus,
+                  remainingAmount: prevOrder.remainingAmount ?? so.remainingAmount,
+                  _localAdvanceTime: prevAdvanceTime,
+                  isCustomerAcc: prevOrder.isCustomerAcc || so.isCustomerAcc,
+                  spkApprovalStatus: prevOrder.spkApprovalStatus || so.spkApprovalStatus,
+                } as any);
+                return;
               }
             }
 
-            // Pertahankan order lokal dari state sebelumnya jika belum ada di server dan belum terhapus
-            prev.forEach((po) => {
-              if (po.id && !orderMap.has(po.id)) {
-                const poId = (po.id || '').toLowerCase().trim();
-                const poSpk = (po.spkNumber || '').toLowerCase().trim();
-                if (!deletedIdsSet.has(poId) && (!poSpk || !deletedIdsSet.has(poSpk))) {
-                  const createdTime = po.createdAt ? new Date(po.createdAt).getTime() : 0;
+            // Cek juga apakah localStorage armey_orders_status_override memiliki tahapan yang lebih maju
+            // HANYA jika baru saja disimpan (< 15 detik) untuk mencegah looping maju-mundur status
+            if (ovEntry && ovEntry.productionStatus) {
+              const ovIdx = RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1;
+              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const ovSavedAt = ovEntry._savedAt || 0;
+              const isRecentOverride = ovSavedAt > 0 && (Date.now() - ovSavedAt < 15000);
+              if (ovIdx > serverIdx && ovEntry.designStatus !== 'REVISION' && isRecentOverride) {
+                orderMap.set(so.id, {
+                  ...so,
+                  ...ovEntry,
+                  stageTimestamps: combinedTimestamps,
+                  progressPhotos: combinedPhotos,
+                  productionPhotos: combinedPhotos,
+                });
+                return;
+              }
+            }
+
+            // Pertahankan foto dan timestamps gabungan agar tidak pernah ter-reset oleh server polling
+            // Auto-Healing: Hanya anggap pesanan di-ACC jika diverifikasi oleh server atau sudah berada di tahap workshop
+            const isOrderAcc = Boolean(
+              so.isCustomerAcc === true ||
+              so.spkApprovalStatus === 'APPROVED' ||
+              Boolean(so.spkApprovedAt) ||
+              (RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0) >= 3
+            );
+            const isOrderRev = so.designStatus === 'REVISION' || so.spkApprovalStatus === 'REVISION_REQUESTED';
+            let effectiveProductionStatus = so.productionStatus;
+            if (isOrderAcc && !isOrderRev && (effectiveProductionStatus === 'WAITING_APPROVAL' || effectiveProductionStatus === 'WAITING_DESIGN')) {
+              effectiveProductionStatus = 'WAITING_PURCHASING';
+            }
+
+            let effectiveNotice = so.currentDepartmentNotice || prevOrder?.currentDepartmentNotice;
+            if (isOrderAcc && !isOrderRev && effectiveNotice && /menunggu.*acc|belum.*acc|konfirmasi acc|siap dikirimkan.*acc|terkunci.*acc/i.test(effectiveNotice)) {
+              if (effectiveProductionStatus === 'WAITING_PURCHASING') {
+                effectiveNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan masuk antrean Tim Purchasing & Bahan.';
+              } else if (effectiveProductionStatus === 'CUTTING') {
+                effectiveNotice = '✂️ Bahan kain siap dihamparkan dan dipotong di Meja Cutting Workshop.';
+              } else if (effectiveProductionStatus === 'APPLICATION') {
+                effectiveNotice = '🎨 Proses cetak grafis sablon / bordir pakaian sedang dikerjakan.';
+              } else if (effectiveProductionStatus === 'SEWING') {
+                effectiveNotice = '🧵 Pengerjaan jahit rakit potongan pakaian sedang berlangsung.';
+              } else if (effectiveProductionStatus === 'QC_PACKING') {
+                effectiveNotice = '🔍 Quality control & packaging akhir produk.';
+              } else {
+                effectiveNotice = '✅ SPK & Desain telah di-ACC resmi. Pesanan dalam proses produksi bengkel ARMEY.';
+              }
+            }
+
+            orderMap.set(so.id, {
+              ...so,
+              productionStatus: effectiveProductionStatus,
+              currentDepartmentNotice: effectiveNotice,
+              isCustomerAcc: isOrderAcc || so.isCustomerAcc,
+              spkApprovalStatus: (isOrderAcc && !isOrderRev) ? 'APPROVED' : so.spkApprovalStatus,
+              designStatus: (isOrderAcc && !isOrderRev) ? 'APPROVED' : so.designStatus,
+              stageTimestamps: combinedTimestamps,
+              progressPhotos: combinedPhotos,
+              productionPhotos: combinedPhotos,
+            });
+          });
+
+          // PENTING: Baca order yang baru disubmit dari localStorage (armey_client_submitted_orders)
+          // agar SPK yang baru dibuat TIDAK PERNAH HILANG saat refresh, reload, atau server delay!
+          if (typeof window !== 'undefined') {
+            try {
+              const clientOrdersRaw = localStorage.getItem('armey_client_submitted_orders');
+              if (clientOrdersRaw) {
+                const clientOrders: MockOrder[] = JSON.parse(clientOrdersRaw);
+                const stillUnsynced: MockOrder[] = [];
+
+                clientOrders.forEach((co) => {
+                  const coId = (co.id || '').toLowerCase().trim();
+                  const coSpk = (co.spkNumber || '').toLowerCase().trim();
+                  if (deletedIdsSet.has(coId) || (coSpk && deletedIdsSet.has(coSpk))) {
+                    return; // Pesanan memang telah dihapus oleh pengguna
+                  }
+
+                  // 1. FILTER ORDER KEDALUWARSA / DRAF LAMA (> 24 JAM):
+                  // Pesanan lokal yang sudah lebih dari 24 jam dan belum pernah ada di server
+                  // adalah draf lama / percobaan input yang sudah ditinggalkan. Jangan dibangkitkan!
+                  const createdTime = co.createdAt ? new Date(co.createdAt).getTime() : 0;
                   const isStaleDraft = createdTime > 0 && (Date.now() - createdTime > 24 * 60 * 60 * 1000);
-                  if (!isStaleDraft) {
-                    orderMap.set(po.id, po);
+                  if (isStaleDraft) {
+                    return;
                   }
-                }
-              }
-            });
 
-            return Array.from(orderMap.values());
-          });
-
-          // Pantau Perubahan Real-Time Lintas Perangkat untuk Notifikasi Suara & Melayang
-          if (typeof window !== 'undefined' && Array.isArray(cleanDbOrders)) {
-            if (!isInitialLoadDoneRef.current) {
-              cleanDbOrders.forEach((o) => {
-                const entry = {
-                  status: o.productionStatus,
-                  spk: o.spkNumber,
-                  name: o.customerName,
-                };
-                knownOrdersMapRef.current.set(o.id, entry);
-                if (o.spkNumber) {
-                  knownOrdersMapRef.current.set(o.spkNumber, entry);
-                }
-              });
-              isInitialLoadDoneRef.current = true;
-            } else {
-              cleanDbOrders.forEach((so) => {
-                const prevKnown = knownOrdersMapRef.current.get(so.id) || (so.spkNumber ? knownOrdersMapRef.current.get(so.spkNumber) : undefined);
-                if (!prevKnown) {
-                  // ORDER BARU MASUK DARI REMOTE / CLIENT FORM (Hanya jika belum tercatat di snapshot)
-                  window.dispatchEvent(new CustomEvent('armey_mobile_order_notification', {
-                    detail: {
-                      title: `Order Baru: ${so.spkNumber}! 🎉`,
-                      message: `${so.customerName} - ${so.productType || 'Pakaian Custom'} (${so.totalQty || 1} Pcs)`,
-                      badge: 'ORDER BARU',
-                      orderId: so.id,
-                    }
-                  }));
-                } else if (prevKnown.status !== so.productionStatus) {
-                  // PERPINDAHAN ESTAFET DARI REMOTE
-                  const fromLbl = WORKFLOW_STAGE_SHORT_LABELS[prevKnown.status] || prevKnown.status;
-                  const toLbl = WORKFLOW_STAGE_SHORT_LABELS[so.productionStatus] || so.productionStatus;
-                  window.dispatchEvent(new CustomEvent('armey_mobile_relay_notification', {
-                    detail: {
-                      orderId: so.id,
-                      spkNumber: so.spkNumber,
-                      customerName: so.customerName,
-                      fromStage: prevKnown.status,
-                      fromStageLabel: fromLbl,
-                      toStage: so.productionStatus,
-                      toStageLabel: toLbl,
-                      notice: so.currentDepartmentNotice,
-                    }
-                  }));
-                }
-              });
-
-              // Perbarui snapshot cache untuk ID dan SPK Number
-              cleanDbOrders.forEach((o) => {
-                const entry = {
-                  status: o.productionStatus,
-                  spk: o.spkNumber,
-                  name: o.customerName,
-                };
-                knownOrdersMapRef.current.set(o.id, entry);
-                if (o.spkNumber) {
-                  knownOrdersMapRef.current.set(o.spkNumber, entry);
-                }
-              });
-            }
-          }
-        }
-
-        if (Array.isArray(dbInventory) && dbInventory.length > 0) {
-          const deletedSpkSet = new Set<string>();
-          if (typeof window !== 'undefined') {
-            try {
-              const rawDel = localStorage.getItem('armey_deleted_order_ids');
-              if (rawDel) {
-                JSON.parse(rawDel).forEach((x: string) => {
-                  const c = String(x).toLowerCase().trim();
-                  if (c) {
-                    deletedSpkSet.add(c);
-                    deletedSpkSet.add(c.replace(/[^a-z0-9]/g, ''));
-                  }
-                });
-              }
-            } catch {}
-          }
-          if (Array.isArray(ordersRes?.deletedOrderIds)) {
-            ordersRes.deletedOrderIds.forEach((x: string) => {
-              const c = String(x).toLowerCase().trim();
-              if (c) {
-                deletedSpkSet.add(c);
-                deletedSpkSet.add(c.replace(/[^a-z0-9]/g, ''));
-              }
-            });
-          }
-
-          setInventory(
-            dbInventory
-              .filter((i: any) => {
-                const s = (i.spkNumber || '').toLowerCase().trim();
-                const sNorm = s.replace(/[^a-z0-9]/g, '');
-                const o = (i.orderId || '').toLowerCase().trim();
-                const oNorm = o.replace(/[^a-z0-9]/g, '');
-                if (s && (deletedSpkSet.has(s) || deletedSpkSet.has(sNorm))) return false;
-                if (o && (deletedSpkSet.has(o) || deletedSpkSet.has(oNorm))) return false;
-                return true;
-              })
-              .map((i: any) => ({ ...i, unitCost: i.unitCost || 0, isReal: true }))
-          );
-        }
-
-        // Ambil data transaksi dari API
-        let dbTransactions: any[] = [];
-        let serverDeletedTxIds: string[] = [];
-        if (txsRes && txsRes.success && Array.isArray(txsRes.data)) {
-          dbTransactions = txsRes.data;
-          if (Array.isArray(txsRes.deletedIds)) {
-            serverDeletedTxIds = txsRes.deletedIds;
-          }
-        } else if (Array.isArray(txsRes)) {
-          dbTransactions = txsRes;
-        }
-
-        // Ambil daftar hitam transaksi yang telah dihapus permanen (Tombstone List)
-        let localDeletedTxIds: string[] = [];
-        if (typeof window !== 'undefined') {
-          try {
-            const raw = localStorage.getItem('armey_deleted_transaction_ids');
-            if (raw) localDeletedTxIds = JSON.parse(raw);
-          } catch (e) {}
-        }
-
-        const combinedDeletedTxIds = Array.from(new Set([
-          ...localDeletedTxIds,
-          ...serverDeletedTxIds,
-        ].map((s: any) => String(s).trim()))).filter(Boolean);
-
-        if (typeof window !== 'undefined') {
-          try {
-            localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(combinedDeletedTxIds));
-          } catch (e) {}
-        }
-        const allDeletedTxSet = new Set<string>(combinedDeletedTxIds);
-
-        // Filter dbTransactions agar transaksi yang telah dihapus tidak pernah masuk
-        let effectiveTxs: any[] = (Array.isArray(dbTransactions) ? dbTransactions : [])
-          .filter((t: any) => t && t.id && !allDeletedTxSet.has(String(t.id).trim()));
-
-        if (typeof window !== 'undefined') {
-          const cachedTxsRaw = localStorage.getItem('armey_finance_transactions');
-          if (cachedTxsRaw) {
-            try {
-              const cachedTxs = JSON.parse(cachedTxsRaw);
-              if (Array.isArray(cachedTxs)) {
-                // Bersihkan cache lokal dari transaksi yang telah dihapus atau invalid/phantom
-                const purgedCachedTxs = cachedTxs.filter((t: any) => {
-                  if (!t || !t.id) return false;
-                  if (allDeletedTxSet.has(String(t.id).trim())) return false;
-                  const amt = Number(t.amount || 0);
-                  if (amt < 1000) return false;
-                  if (!t.category || String(t.category).trim() === '') return false;
-                  if (!t.description || String(t.description).trim() === '' || String(t.description).trim() === '-') return false;
-                  return true;
-                });
-                if (purgedCachedTxs.length !== cachedTxs.length) {
-                  localStorage.setItem('armey_finance_transactions', JSON.stringify(purgedCachedTxs));
-                }
-
-                const existingTxIds = new Set(effectiveTxs.map((t: any) => String(t.id).trim()));
-                // Saring transaksi lokal offline: tolak transaksi yang merupakan duplikasi semantik dari effectiveTxs
-                const missingFromDb: any[] = [];
-                const localDuplicateIdsToPrune: string[] = [];
-
-                purgedCachedTxs.forEach((t: any) => {
-                  if (!t || !t.id) return;
-                  const tid = String(t.id).trim();
-                  if (existingTxIds.has(tid) || allDeletedTxSet.has(tid)) return;
-                  const amt = Number(t.amount || 0);
-                  if (amt < 1000 || !t.category || !t.description || t.description === '-') return;
-
-                  // Cek apakah transaksi ini sudah terwakili di effectiveTxs secara semantik
-                  const isSemanticDup = effectiveTxs.some((et: any) => {
-                    if (t.type === 'INCOME') {
-                      const tOrd = (t.orderId || '').toLowerCase().trim();
-                      const etOrd = (et.orderId || '').toLowerCase().trim();
-                      const tSpk = (t.spkNumber || '').toLowerCase().trim();
-                      const etSpk = (et.spkNumber || '').toLowerCase().trim();
-                      const sameOrd = (tOrd && etOrd && tOrd === etOrd) || (tSpk && etSpk && tSpk === etSpk);
-                      if (sameOrd && et.type === 'INCOME') {
-                        const tIsDp = (t.category || '').includes('DP') || (t.category || '').includes('Uang Muka') || (t.id || '').startsWith('tx-dp-');
-                        const etIsDp = (et.category || '').includes('DP') || (et.category || '').includes('Uang Muka') || (et.id || '').startsWith('tx-dp-');
-                        if (tIsDp && etIsDp) return true;
-                        const tIsPel = (t.category || '').includes('Pelunasan') || (t.id || '').startsWith('tx-pelunasan-');
-                        const etIsPel = (et.category || '').includes('Pelunasan') || (et.id || '').startsWith('tx-pelunasan-');
-                        if (tIsPel && etIsPel) return true;
-                      }
-                    } else if (t.type === 'EXPENSE') {
-                      const sameAmt = Number(et.amount) === amt;
-                      const sameOrd = t.orderId && et.orderId && t.orderId === et.orderId;
-                      if (sameOrd && sameAmt) {
-                        const tSig = extractImageSignature(t.receiptUrl);
-                        const etSig = extractImageSignature(et.receiptUrl);
-                        if (tSig && etSig && tSig === etSig) return true;
-                        if (normalizeExpenseText(t.description) === normalizeExpenseText(et.description)) return true;
-                      }
-                    }
-                    return false;
+                  // 2. FILTER DUPLIKASI TERHADAP SPK AKTIF:
+                  // Jika pesanan dengan nomor SPK serupa (misal SPK-202611-038) atau konsumen + qty yang sama
+                  // sudah ada di server dan tahapannya sudah maju (misal di SEWING, CUTTING, dsb),
+                  // maka draf lokal ini adalah duplikat lama yang tidak boleh di-sync!
+                  const coSpkPrefix = coSpk.replace(/-[a-z0-9]{4}$/i, '');
+                  const duplicateActive = Array.from(orderMap.values()).some((existing) => {
+                    const exSpk = (existing.spkNumber || '').toLowerCase().trim();
+                    const exPrefix = exSpk.replace(/-[a-z0-9]{4}$/i, '');
+                    const samePrefix = Boolean(coSpkPrefix && coSpkPrefix.length > 10 && coSpkPrefix === exPrefix);
+                    const sameCustomerAndQty = (existing.customerName || '').toLowerCase().trim() === (co.customerName || '').toLowerCase().trim() &&
+                      Number(existing.totalQty || 0) === Number(co.totalQty || 0) &&
+                      Number(existing.totalQty || 0) > 0;
+                    return samePrefix || sameCustomerAndQty;
                   });
+                  if (duplicateActive) {
+                    return;
+                  }
 
-                  if (isSemanticDup) {
-                    localDuplicateIdsToPrune.push(tid);
-                    allDeletedTxSet.add(tid);
-                  } else {
-                    missingFromDb.push(t);
+                  const inServer = orderMap.has(co.id) || (co.spkNumber && Array.from(orderMap.values()).some((o) => o.spkNumber === co.spkNumber));
+                  if (!inServer) {
+                    // Masukkan ke orderMap secara permanen tanpa batas waktu
+                    orderMap.set(co.id, co);
+                    stillUnsynced.push(co);
                   }
                 });
 
-                if (localDuplicateIdsToPrune.length > 0) {
-                  const cleanedLocalCache = purgedCachedTxs.filter((t: any) => !allDeletedTxSet.has(String(t.id).trim()));
-                  localStorage.setItem('armey_finance_transactions', JSON.stringify(cleanedLocalCache));
-                  const curDelRaw = localStorage.getItem('armey_deleted_transaction_ids');
-                  const curDel = curDelRaw ? JSON.parse(curDelRaw) : [];
-                  const merged = Array.from(new Set([...curDel, ...localDuplicateIdsToPrune]));
-                  localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
+                // Perbarui list unsynced di localStorage (hanya simpan yang benar-benar belum di server)
+                if (stillUnsynced.length !== clientOrders.length) {
+                  localStorage.setItem('armey_client_submitted_orders', JSON.stringify(stillUnsynced));
                 }
 
-                if (missingFromDb.length > 0) {
-                  effectiveTxs = [...effectiveTxs, ...missingFromDb];
+                // Auto-retry sync di background untuk pesanan yang belum tersimpan di server
+                if (stillUnsynced.length > 0) {
+                  stillUnsynced.forEach((unOrder) => {
+                    fetch('/api/orders', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(unOrder),
+                    }).catch((e) => console.warn('[AutoSync] Retry sync order gagal:', e));
+                  });
                 }
               }
-            } catch (e) {}
+            } catch (storageErr) {
+              console.warn('[loadDataFromDb] Gagal sinkron armey_client_submitted_orders:', storageErr);
+            }
           }
 
-          // Pastikan transaksi baru yang sedang dalam antrean POST belum hilang oleh fetch bersaing
-          const effectiveIdSet = new Set(effectiveTxs.map((t: any) => String(t?.id || '').trim()));
-          const pendingToUpload: any[] = [];
-          pendingLocalTransactionsRef.current.forEach((pTx, pId) => {
-            if (!allDeletedTxSet.has(pId) && !effectiveIdSet.has(pId)) {
-              effectiveTxs = [pTx, ...effectiveTxs];
-              pendingToUpload.push(pTx);
-            } else if (effectiveIdSet.has(pId)) {
-              pendingLocalTransactionsRef.current.delete(pId);
+          // Pertahankan order lokal dari state sebelumnya jika belum ada di server dan belum terhapus
+          prev.forEach((po) => {
+            if (po.id && !orderMap.has(po.id)) {
+              const poId = (po.id || '').toLowerCase().trim();
+              const poSpk = (po.spkNumber || '').toLowerCase().trim();
+              if (!deletedIdsSet.has(poId) && (!poSpk || !deletedIdsSet.has(poSpk))) {
+                const createdTime = po.createdAt ? new Date(po.createdAt).getTime() : 0;
+                const isStaleDraft = createdTime > 0 && (Date.now() - createdTime > 24 * 60 * 60 * 1000);
+                if (!isStaleDraft) {
+                  orderMap.set(po.id, po);
+                }
+              }
             }
           });
 
-          const toUploadSet = new Map<string, any>();
-          const missingCached = effectiveTxs.filter((t: any) => {
-            const tid = String(t?.id || '').trim();
-            return tid && !dbTransactions.some((dt: any) => String(dt?.id || '').trim() === tid);
-          });
-          [...missingCached, ...pendingToUpload].forEach((t) => {
-            if (t?.id) toUploadSet.set(String(t.id).trim(), t);
-          });
-          const uploadBatch = Array.from(toUploadSet.values());
-          if (uploadBatch.length > 0) {
-            fetch('/api/transactions', {
-              method: 'POST',
-              headers: getEmployeeApiHeaders(true),
-              body: JSON.stringify({ transactions: uploadBatch }),
-            })
-              .then(async (res) => {
-                if (!res.ok) {
-                  await syncMultipleFinancialTransactions(uploadBatch);
-                }
-              })
-              .catch(() => {
-                syncMultipleFinancialTransactions(uploadBatch).catch((syncErr) => {
-                  console.warn('Gagal sinkronisasi transaksi offline ke database server:', syncErr);
-                });
-              });
-          }
-        }
+          return Array.from(orderMap.values());
+        });
 
-        // Jalankan rekonsiliasi otomatis order & kas DP / pelunasan dengan tombstone & deduplikasi semantik
-        const activeOrdersForReconciliation = cleanDbOrders.length > 0 ? cleanDbOrders : dbOrders;
-        const { reconciledTransactions, newTransactions, prunedDuplicateIds } = reconcileOrderTransactions(
-          activeOrdersForReconciliation,
-          effectiveTxs,
-          allDeletedTxSet
-        );
-        if (Array.isArray(prunedDuplicateIds) && prunedDuplicateIds.length > 0) {
-          prunedDuplicateIds.forEach((pid) => allDeletedTxSet.add(pid));
-          if (typeof window !== 'undefined') {
-            try {
-              const curDelRaw = localStorage.getItem('armey_deleted_transaction_ids');
-              const curDel = curDelRaw ? JSON.parse(curDelRaw) : [];
-              const merged = Array.from(new Set([...curDel, ...prunedDuplicateIds]));
-              localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
-            } catch (e) {}
-          }
-        }
-        const finalTxs = reconciledTransactions.filter((t: any) => t && t.id && !allDeletedTxSet.has(String(t.id).trim()));
-        setTransactions(finalTxs);
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('armey_finance_transactions', JSON.stringify(finalTxs));
-        }
-        if (newTransactions.length > 0) {
-          const reallyNew = newTransactions.filter((t) => t && t.id && !syncedTransactionIdsRef.current.has(String(t.id).trim()));
-          if (reallyNew.length > 0) {
-            reallyNew.forEach((t) => syncedTransactionIdsRef.current.add(String(t.id).trim()));
-            syncMultipleFinancialTransactions(reallyNew).catch((err) => {
-              console.warn('Gagal sync transaksi baru ke server:', err);
+        // Pantau Perubahan Real-Time Lintas Perangkat untuk Notifikasi Suara & Melayang
+        if (typeof window !== 'undefined' && Array.isArray(cleanDbOrders)) {
+          if (!isInitialLoadDoneRef.current) {
+            cleanDbOrders.forEach((o) => {
+              const entry = {
+                status: o.productionStatus,
+                spk: o.spkNumber,
+                name: o.customerName,
+              };
+              knownOrdersMapRef.current.set(o.id, entry);
+              if (o.spkNumber) {
+                knownOrdersMapRef.current.set(o.spkNumber, entry);
+              }
+            });
+            isInitialLoadDoneRef.current = true;
+          } else {
+            cleanDbOrders.forEach((so) => {
+              const prevKnown = knownOrdersMapRef.current.get(so.id) || (so.spkNumber ? knownOrdersMapRef.current.get(so.spkNumber) : undefined);
+              if (!prevKnown) {
+                // ORDER BARU MASUK DARI REMOTE / CLIENT FORM (Hanya jika belum tercatat di snapshot)
+                window.dispatchEvent(new CustomEvent('armey_mobile_order_notification', {
+                  detail: {
+                    title: `Order Baru: ${so.spkNumber}! 🎉`,
+                    message: `${so.customerName} - ${so.productType || 'Pakaian Custom'} (${so.totalQty || 1} Pcs)`,
+                    badge: 'ORDER BARU',
+                    orderId: so.id,
+                  }
+                }));
+              } else if (prevKnown.status !== so.productionStatus) {
+                // PERPINDAHAN ESTAFET DARI REMOTE
+                const fromLbl = WORKFLOW_STAGE_SHORT_LABELS[prevKnown.status] || prevKnown.status;
+                const toLbl = WORKFLOW_STAGE_SHORT_LABELS[so.productionStatus] || so.productionStatus;
+                window.dispatchEvent(new CustomEvent('armey_mobile_relay_notification', {
+                  detail: {
+                    orderId: so.id,
+                    spkNumber: so.spkNumber,
+                    customerName: so.customerName,
+                    fromStage: prevKnown.status,
+                    fromStageLabel: fromLbl,
+                    toStage: so.productionStatus,
+                    toStageLabel: toLbl,
+                    notice: so.currentDepartmentNotice,
+                  }
+                }));
+              }
+            });
+
+            // Perbarui snapshot cache untuk ID dan SPK Number
+            cleanDbOrders.forEach((o) => {
+              const entry = {
+                status: o.productionStatus,
+                spk: o.spkNumber,
+                name: o.customerName,
+              };
+              knownOrdersMapRef.current.set(o.id, entry);
+              if (o.spkNumber) {
+                knownOrdersMapRef.current.set(o.spkNumber, entry);
+              }
             });
           }
         }
-      } catch (err) {
-        console.warn('Gagal memuat data dari database server, menggunakan data cache lokal:', err);
       }
-    }, [isAuthenticated]);
 
-    // 0. SINKRONISASI REAL-TIME ZERO-DELAY (<100ms) VIA SERVER-SENT EVENTS & MOBILE AUTO-WAKEUP
-    const { status: realtimeStatus, isManualSyncing, forceFastSync } = useRealtimeSync({
-      onSyncTrigger: (isFull?: boolean) => {
-        if (!isAuthenticated) return;
-        loadDataFromDb(isFull);
-      },
-      enabled: isAuthenticated,
-    });
+      if (Array.isArray(dbInventory) && dbInventory.length > 0) {
+        const deletedSpkSet = new Set<string>();
+        if (typeof window !== 'undefined') {
+          try {
+            const rawDel = localStorage.getItem('armey_deleted_order_ids');
+            if (rawDel) {
+              JSON.parse(rawDel).forEach((x: string) => {
+                const c = String(x).toLowerCase().trim();
+                if (c) {
+                  deletedSpkSet.add(c);
+                  deletedSpkSet.add(c.replace(/[^a-z0-9]/g, ''));
+                }
+              });
+            }
+          } catch { }
+        }
+        if (Array.isArray(ordersRes?.deletedOrderIds)) {
+          ordersRes.deletedOrderIds.forEach((x: string) => {
+            const c = String(x).toLowerCase().trim();
+            if (c) {
+              deletedSpkSet.add(c);
+              deletedSpkSet.add(c.replace(/[^a-z0-9]/g, ''));
+            }
+          });
+        }
 
-    useEffect(() => {
+        setInventory(
+          dbInventory
+            .filter((i: any) => {
+              const s = (i.spkNumber || '').toLowerCase().trim();
+              const sNorm = s.replace(/[^a-z0-9]/g, '');
+              const o = (i.orderId || '').toLowerCase().trim();
+              const oNorm = o.replace(/[^a-z0-9]/g, '');
+              if (s && (deletedSpkSet.has(s) || deletedSpkSet.has(sNorm))) return false;
+              if (o && (deletedSpkSet.has(o) || deletedSpkSet.has(oNorm))) return false;
+              return true;
+            })
+            .map((i: any) => ({ ...i, unitCost: i.unitCost || 0, isReal: true }))
+        );
+      }
+
+      // Ambil data transaksi dari API
+      let dbTransactions: any[] = [];
+      let serverDeletedTxIds: string[] = [];
+      if (txsRes && txsRes.success && Array.isArray(txsRes.data)) {
+        dbTransactions = txsRes.data;
+        if (Array.isArray(txsRes.deletedIds)) {
+          serverDeletedTxIds = txsRes.deletedIds;
+        }
+      } else if (Array.isArray(txsRes)) {
+        dbTransactions = txsRes;
+      }
+
+      // Ambil daftar hitam transaksi yang telah dihapus permanen (Tombstone List)
+      let localDeletedTxIds: string[] = [];
+      if (typeof window !== 'undefined') {
+        try {
+          const raw = localStorage.getItem('armey_deleted_transaction_ids');
+          if (raw) localDeletedTxIds = JSON.parse(raw);
+        } catch (e) { }
+      }
+
+      const combinedDeletedTxIds = Array.from(new Set([
+        ...localDeletedTxIds,
+        ...serverDeletedTxIds,
+      ].map((s: any) => String(s).trim()))).filter(Boolean);
+
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(combinedDeletedTxIds));
+        } catch (e) { }
+      }
+      const allDeletedTxSet = new Set<string>(combinedDeletedTxIds);
+
+      // Filter dbTransactions agar transaksi yang telah dihapus tidak pernah masuk
+      let effectiveTxs: any[] = (Array.isArray(dbTransactions) ? dbTransactions : [])
+        .filter((t: any) => t && t.id && !allDeletedTxSet.has(String(t.id).trim()));
+
+      if (typeof window !== 'undefined') {
+        const cachedTxsRaw = localStorage.getItem('armey_finance_transactions');
+        if (cachedTxsRaw) {
+          try {
+            const cachedTxs = JSON.parse(cachedTxsRaw);
+            if (Array.isArray(cachedTxs)) {
+              // Bersihkan cache lokal dari transaksi yang telah dihapus atau invalid/phantom
+              const purgedCachedTxs = cachedTxs.filter((t: any) => {
+                if (!t || !t.id) return false;
+                if (allDeletedTxSet.has(String(t.id).trim())) return false;
+                const amt = Number(t.amount || 0);
+                if (amt < 1000) return false;
+                if (!t.category || String(t.category).trim() === '') return false;
+                if (!t.description || String(t.description).trim() === '' || String(t.description).trim() === '-') return false;
+                return true;
+              });
+              if (purgedCachedTxs.length !== cachedTxs.length) {
+                localStorage.setItem('armey_finance_transactions', JSON.stringify(purgedCachedTxs));
+              }
+
+              const existingTxIds = new Set(effectiveTxs.map((t: any) => String(t.id).trim()));
+              // Saring transaksi lokal offline: tolak transaksi yang merupakan duplikasi semantik dari effectiveTxs
+              const missingFromDb: any[] = [];
+              const localDuplicateIdsToPrune: string[] = [];
+
+              purgedCachedTxs.forEach((t: any) => {
+                if (!t || !t.id) return;
+                const tid = String(t.id).trim();
+                if (existingTxIds.has(tid) || allDeletedTxSet.has(tid)) return;
+                const amt = Number(t.amount || 0);
+                if (amt < 1000 || !t.category || !t.description || t.description === '-') return;
+
+                // Cek apakah transaksi ini sudah terwakili di effectiveTxs secara semantik
+                const isSemanticDup = effectiveTxs.some((et: any) => {
+                  if (t.type === 'INCOME') {
+                    const tOrd = (t.orderId || '').toLowerCase().trim();
+                    const etOrd = (et.orderId || '').toLowerCase().trim();
+                    const tSpk = (t.spkNumber || '').toLowerCase().trim();
+                    const etSpk = (et.spkNumber || '').toLowerCase().trim();
+                    const sameOrd = (tOrd && etOrd && tOrd === etOrd) || (tSpk && etSpk && tSpk === etSpk);
+                    if (sameOrd && et.type === 'INCOME') {
+                      const tIsDp = (t.category || '').includes('DP') || (t.category || '').includes('Uang Muka') || (t.id || '').startsWith('tx-dp-');
+                      const etIsDp = (et.category || '').includes('DP') || (et.category || '').includes('Uang Muka') || (et.id || '').startsWith('tx-dp-');
+                      if (tIsDp && etIsDp) return true;
+                      const tIsPel = (t.category || '').includes('Pelunasan') || (t.id || '').startsWith('tx-pelunasan-');
+                      const etIsPel = (et.category || '').includes('Pelunasan') || (et.id || '').startsWith('tx-pelunasan-');
+                      if (tIsPel && etIsPel) return true;
+                    }
+                  } else if (t.type === 'EXPENSE') {
+                    const sameAmt = Number(et.amount) === amt;
+                    const sameOrd = t.orderId && et.orderId && t.orderId === et.orderId;
+                    if (sameOrd && sameAmt) {
+                      const tSig = extractImageSignature(t.receiptUrl);
+                      const etSig = extractImageSignature(et.receiptUrl);
+                      if (tSig && etSig && tSig === etSig) return true;
+                      if (normalizeExpenseText(t.description) === normalizeExpenseText(et.description)) return true;
+                    }
+                  }
+                  return false;
+                });
+
+                if (isSemanticDup) {
+                  localDuplicateIdsToPrune.push(tid);
+                  allDeletedTxSet.add(tid);
+                } else {
+                  missingFromDb.push(t);
+                }
+              });
+
+              if (localDuplicateIdsToPrune.length > 0) {
+                const cleanedLocalCache = purgedCachedTxs.filter((t: any) => !allDeletedTxSet.has(String(t.id).trim()));
+                localStorage.setItem('armey_finance_transactions', JSON.stringify(cleanedLocalCache));
+                const curDelRaw = localStorage.getItem('armey_deleted_transaction_ids');
+                const curDel = curDelRaw ? JSON.parse(curDelRaw) : [];
+                const merged = Array.from(new Set([...curDel, ...localDuplicateIdsToPrune]));
+                localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
+              }
+
+              if (missingFromDb.length > 0) {
+                effectiveTxs = [...effectiveTxs, ...missingFromDb];
+              }
+            }
+          } catch (e) { }
+        }
+
+        // Pastikan transaksi baru yang sedang dalam antrean POST belum hilang oleh fetch bersaing
+        const effectiveIdSet = new Set(effectiveTxs.map((t: any) => String(t?.id || '').trim()));
+        const pendingToUpload: any[] = [];
+        pendingLocalTransactionsRef.current.forEach((pTx, pId) => {
+          if (!allDeletedTxSet.has(pId) && !effectiveIdSet.has(pId)) {
+            effectiveTxs = [pTx, ...effectiveTxs];
+            pendingToUpload.push(pTx);
+          } else if (effectiveIdSet.has(pId)) {
+            pendingLocalTransactionsRef.current.delete(pId);
+          }
+        });
+
+        const toUploadSet = new Map<string, any>();
+        const missingCached = effectiveTxs.filter((t: any) => {
+          const tid = String(t?.id || '').trim();
+          return tid && !dbTransactions.some((dt: any) => String(dt?.id || '').trim() === tid);
+        });
+        [...missingCached, ...pendingToUpload].forEach((t) => {
+          if (t?.id) toUploadSet.set(String(t.id).trim(), t);
+        });
+        const uploadBatch = Array.from(toUploadSet.values());
+        if (uploadBatch.length > 0) {
+          fetch('/api/transactions', {
+            method: 'POST',
+            headers: getEmployeeApiHeaders(true),
+            body: JSON.stringify({ transactions: uploadBatch }),
+          })
+            .then(async (res) => {
+              if (!res.ok) {
+                await syncMultipleFinancialTransactions(uploadBatch);
+              }
+            })
+            .catch(() => {
+              syncMultipleFinancialTransactions(uploadBatch).catch((syncErr) => {
+                console.warn('Gagal sinkronisasi transaksi offline ke database server:', syncErr);
+              });
+            });
+        }
+      }
+
+      // Jalankan rekonsiliasi otomatis order & kas DP / pelunasan dengan tombstone & deduplikasi semantik
+      const activeOrdersForReconciliation = cleanDbOrders.length > 0 ? cleanDbOrders : dbOrders;
+      const { reconciledTransactions, newTransactions, prunedDuplicateIds } = reconcileOrderTransactions(
+        activeOrdersForReconciliation,
+        effectiveTxs,
+        allDeletedTxSet
+      );
+      if (Array.isArray(prunedDuplicateIds) && prunedDuplicateIds.length > 0) {
+        prunedDuplicateIds.forEach((pid) => allDeletedTxSet.add(pid));
+        if (typeof window !== 'undefined') {
+          try {
+            const curDelRaw = localStorage.getItem('armey_deleted_transaction_ids');
+            const curDel = curDelRaw ? JSON.parse(curDelRaw) : [];
+            const merged = Array.from(new Set([...curDel, ...prunedDuplicateIds]));
+            localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
+          } catch (e) { }
+        }
+      }
+      const finalTxs = reconciledTransactions.filter((t: any) => t && t.id && !allDeletedTxSet.has(String(t.id).trim()));
+      setTransactions(finalTxs);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('armey_finance_transactions', JSON.stringify(finalTxs));
+      }
+      if (newTransactions.length > 0) {
+        const reallyNew = newTransactions.filter((t) => t && t.id && !syncedTransactionIdsRef.current.has(String(t.id).trim()));
+        if (reallyNew.length > 0) {
+          reallyNew.forEach((t) => syncedTransactionIdsRef.current.add(String(t.id).trim()));
+          syncMultipleFinancialTransactions(reallyNew).catch((err) => {
+            console.warn('Gagal sync transaksi baru ke server:', err);
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('Gagal memuat data dari database server, menggunakan data cache lokal:', err);
+    }
+  }, [isAuthenticated]);
+
+  // 0. SINKRONISASI REAL-TIME ZERO-DELAY (<100ms) VIA SERVER-SENT EVENTS & MOBILE AUTO-WAKEUP
+  const { status: realtimeStatus, isManualSyncing, forceFastSync } = useRealtimeSync({
+    onSyncTrigger: (isFull?: boolean) => {
       if (!isAuthenticated) return;
-      loadDataFromDb(true);
+      loadDataFromDb(isFull);
+    },
+    enabled: isAuthenticated,
+  });
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    loadDataFromDb(true);
 
     const syncOrdersFromStorage = () => {
       if (typeof window === 'undefined') return;
@@ -1548,7 +1546,7 @@ export default function ArmeyErpMainPage() {
         if (deletedIdsRaw) {
           try {
             parsedDeleted = JSON.parse(deletedIdsRaw);
-          } catch (e) {}
+          } catch (e) { }
         }
         const combined = Array.from(new Set([
           ...parsedDeleted,
@@ -1711,13 +1709,13 @@ export default function ArmeyErpMainPage() {
                     localStorage.setItem('armey_finance_transactions', JSON.stringify(txs.filter((t: any) => String(t.id).trim() !== delTxId)));
                   }
                 }
-              } catch (e) {}
+              } catch (e) { }
             }
           }
           syncOrdersFromStorage();
           loadDataFromDb();
         };
-      } catch {}
+      } catch { }
     }
 
     const handleOrdersForceSync = () => {
@@ -1788,7 +1786,7 @@ export default function ArmeyErpMainPage() {
                   }
                 });
               }
-            } catch {}
+            } catch { }
           }
           setInventory(
             items
@@ -1804,7 +1802,7 @@ export default function ArmeyErpMainPage() {
               .map((i: any) => ({ ...i, unitCost: Number(i.unitCost || 0), isReal: true }))
           );
         }
-      } catch (e) {}
+      } catch (e) { }
     };
     window.addEventListener('armey_inventory_updated', handleInventoryUpdated);
     window.addEventListener('armey-employees-updated', handleEmployeeUpdated);
@@ -1962,7 +1960,7 @@ export default function ArmeyErpMainPage() {
     }
   }, [marketingTimeFilter, revenueConfig]);
 
-  const marketingTargetPercent = marketingPeriodTarget > 0 
+  const marketingTargetPercent = marketingPeriodTarget > 0
     ? Math.round((marketingPeriodOmzet / marketingPeriodTarget) * 100)
     : 0;
 
@@ -2023,8 +2021,8 @@ export default function ArmeyErpMainPage() {
 
   // Handler: Advance Relay Pipeline (Estafet Antar-Divisi) & Rekam Waktu Serah Terima + Foto Bukti
   const handleAdvanceRelay = (
-    orderId: string, 
-    nextStage: WorkflowStage, 
+    orderId: string,
+    nextStage: WorkflowStage,
     notice: string = '',
     photos?: ProductionPhotoProof[],
     additionalUpdates?: Partial<MockOrder>
@@ -2040,10 +2038,10 @@ export default function ArmeyErpMainPage() {
 
     // GATE CHECK KETAT: Oper ke Purchasing atau Produksi hanya boleh jika konsumen sudah ACC atau SPK disetujui resmi
     if (nextStage === 'WAITING_PURCHASING' || (isPercetakanTarget && nextStage === 'APPLICATION' && (targetOrder?.productionStatus === 'WAITING_DESIGN' || targetOrder?.productionStatus === 'WAITING_APPROVAL'))) {
-      const isAcc = 
-        targetOrder?.isCustomerAcc === true || 
-        targetOrder?.spkApprovalStatus === 'APPROVED' || 
-        additionalUpdates?.isCustomerAcc === true || 
+      const isAcc =
+        targetOrder?.isCustomerAcc === true ||
+        targetOrder?.spkApprovalStatus === 'APPROVED' ||
+        additionalUpdates?.isCustomerAcc === true ||
         additionalUpdates?.spkApprovalStatus === 'APPROVED';
       if (!isAcc) {
         alert(
@@ -2128,7 +2126,7 @@ export default function ArmeyErpMainPage() {
           if (typeof window !== 'undefined') {
             localStorage.setItem('armey_finance_transactions', JSON.stringify(reconciledTransactions));
           }
-          syncMultipleFinancialTransactions(newTransactions).catch(() => {});
+          syncMultipleFinancialTransactions(newTransactions).catch(() => { });
         }
         return reconciledTransactions;
       });
@@ -2229,7 +2227,7 @@ export default function ArmeyErpMainPage() {
               timestamp: Date.now(),
             });
             ch.close();
-          } catch {}
+          } catch { }
         }
       } catch (err) {
         console.warn('LocalStorage sync error:', err);
@@ -2296,8 +2294,8 @@ export default function ArmeyErpMainPage() {
 
       // JIKA DITOLAK EKSPLISIT OLEH VALIDATION GUARD SERVER (Misal: Ditolak Guard Validasi ACC Konsumen):
       const isExplicitGuardRejection = lastErrorMessage && (
-        lastErrorMessage.includes('BELUM DI-ACC') || 
-        lastErrorMessage.includes('REVISI DESAIN') || 
+        lastErrorMessage.includes('BELUM DI-ACC') ||
+        lastErrorMessage.includes('REVISI DESAIN') ||
         lastErrorMessage.includes('VALIDATION GUARD')
       );
 
@@ -2325,7 +2323,7 @@ export default function ArmeyErpMainPage() {
           localStorage.setItem('armey_orders_status_override', JSON.stringify(ov));
           window.dispatchEvent(new Event('storage'));
           window.dispatchEvent(new Event('armey_order_updated'));
-        } catch {}
+        } catch { }
 
         alert(lastErrorMessage);
       }
@@ -2456,7 +2454,7 @@ export default function ArmeyErpMainPage() {
               timestamp: Date.now(),
             });
             ch.close();
-          } catch {}
+          } catch { }
         }
       } catch (err) {
         console.warn('LocalStorage save photo error:', err);
@@ -2480,7 +2478,7 @@ export default function ArmeyErpMainPage() {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ photos: updatedPhotosList }),
             });
-          } catch {}
+          } catch { }
         }
       };
       persistAdd();
@@ -2517,7 +2515,7 @@ export default function ArmeyErpMainPage() {
           });
           localStorage.setItem('armey_deleted_order_ids', JSON.stringify(cleanDel));
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     setOrders((prev) => [initializedOrder, ...prev]);
@@ -2685,7 +2683,7 @@ export default function ArmeyErpMainPage() {
             timestamp: Date.now(),
           });
           ch.close();
-        } catch {}
+        } catch { }
       }
     } catch (e) {
       console.error('Failed saving override to localStorage:', e);
@@ -2708,7 +2706,7 @@ export default function ArmeyErpMainPage() {
         if (typeof window !== 'undefined') {
           localStorage.setItem('armey_finance_transactions', JSON.stringify(reconciledTransactions));
         }
-        syncMultipleFinancialTransactions(newTransactions).catch(() => {});
+        syncMultipleFinancialTransactions(newTransactions).catch(() => { });
       }
       return reconciledTransactions;
     });
@@ -2720,8 +2718,8 @@ export default function ArmeyErpMainPage() {
     const cleanSpk = (spkNumber || '').trim();
 
     // 1. Temukan data pesanan di unifiedOrders untuk mendapatkan semua rujukan (ID, SPK, Quotation)
-    const targetOrder = unifiedOrders.find((o) => 
-      o.id === cleanId || 
+    const targetOrder = unifiedOrders.find((o) =>
+      o.id === cleanId ||
       (cleanSpk && o.spkNumber === cleanSpk) ||
       o.spkNumber === cleanId ||
       o.quotationNumber === cleanId
@@ -2780,7 +2778,7 @@ export default function ArmeyErpMainPage() {
             const merged = Array.from(new Set([...curList, ...purgedTxIds]));
             localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
           }
-        } catch {}
+        } catch { }
       }
 
       if (purgedTxIds.length > 0) {
@@ -2788,8 +2786,8 @@ export default function ArmeyErpMainPage() {
           fetch(`/api/transactions?id=${encodeURIComponent(pId)}`, {
             method: 'DELETE',
             headers: getEmployeeApiHeaders(false),
-          }).catch(() => {});
-          deleteFinancialTransaction(pId).catch(() => {});
+          }).catch(() => { });
+          deleteFinancialTransaction(pId).catch(() => { });
         });
       }
 
@@ -2875,7 +2873,7 @@ export default function ArmeyErpMainPage() {
             timestamp: Date.now(),
           });
           bc.close();
-        } catch {}
+        } catch { }
 
         window.dispatchEvent(new Event('storage'));
         window.dispatchEvent(new Event('armey_order_updated'));
@@ -2886,13 +2884,13 @@ export default function ArmeyErpMainPage() {
     }
 
     // 6. Eksekusi penghapusan di database server (Orders + Transactions)
-    fetch(`/api/orders?id=${encodeURIComponent(actualId)}`, { method: 'DELETE' }).catch(() => {});
+    fetch(`/api/orders?id=${encodeURIComponent(actualId)}`, { method: 'DELETE' }).catch(() => { });
     if (actualSpk && actualSpk !== actualId) {
-      fetch(`/api/orders?id=${encodeURIComponent(actualSpk)}`, { method: 'DELETE' }).catch(() => {});
+      fetch(`/api/orders?id=${encodeURIComponent(actualSpk)}`, { method: 'DELETE' }).catch(() => { });
     }
-    deleteOrderAction(actualId).catch(() => {});
+    deleteOrderAction(actualId).catch(() => { });
     if (actualSpk && actualSpk !== actualId) {
-      deleteOrderAction(actualSpk).catch(() => {});
+      deleteOrderAction(actualSpk).catch(() => { });
     }
   };
 
@@ -2942,15 +2940,15 @@ export default function ArmeyErpMainPage() {
             const merged = Array.from(new Set([...curList, ...purgedTxIds]));
             localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(merged));
           }
-        } catch {}
+        } catch { }
       }
       if (purgedTxIds.length > 0) {
         purgedTxIds.forEach((pId) => {
           fetch(`/api/transactions?id=${encodeURIComponent(pId)}`, {
             method: 'DELETE',
             headers: getEmployeeApiHeaders(false),
-          }).catch(() => {});
-          deleteFinancialTransaction(pId).catch(() => {});
+          }).catch(() => { });
+          deleteFinancialTransaction(pId).catch(() => { });
         });
       }
       return filtered;
@@ -2999,7 +2997,7 @@ export default function ArmeyErpMainPage() {
             timestamp: Date.now(),
           });
           bc.close();
-        } catch {}
+        } catch { }
 
         window.dispatchEvent(new Event('storage'));
         window.dispatchEvent(new Event('armey_order_updated'));
@@ -3010,7 +3008,7 @@ export default function ArmeyErpMainPage() {
     }
 
     // Eksekusi penghapusan di database server
-    deleteCustomerOrdersAction(customerKey).catch(() => {});
+    deleteCustomerOrdersAction(customerKey).catch(() => { });
   };
 
   // Handler: Update Identitas Konsumen (Nama, No WA, Instansi) di Seluruh Riwayat Pesanan
@@ -3210,7 +3208,7 @@ export default function ArmeyErpMainPage() {
           list.push(cleanId);
           localStorage.setItem('armey_deleted_transaction_ids', JSON.stringify(list));
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // 2. Bersihkan seketika dari state transaksi & localStorage
@@ -3241,7 +3239,7 @@ export default function ArmeyErpMainPage() {
         channel.postMessage({ type: 'TRANSACTION_DELETED', id: cleanId });
         channel.close();
       }
-    } catch (e) {}
+    } catch (e) { }
   };
 
   // Handler: Mark Payroll as Paid
@@ -3277,10 +3275,10 @@ export default function ArmeyErpMainPage() {
     const curStored = typeof window !== 'undefined' ? localStorage.getItem('armey_finance_transactions') : null;
     let curList: any[] = [];
     if (curStored) {
-      try { curList = JSON.parse(curStored); } catch (e) {}
+      try { curList = JSON.parse(curStored); } catch (e) { }
     }
-    const alreadyRecorded = curList.some((t: any) => 
-      t.id === txId || 
+    const alreadyRecorded = curList.some((t: any) =>
+      t.id === txId ||
       (t.category?.toLowerCase().includes('gaji') && (t.description || '').toLowerCase().includes((emp?.name || '').toLowerCase()) && t.date?.slice(0, 7) === txDate.slice(0, 7))
     );
 
@@ -3305,10 +3303,10 @@ export default function ArmeyErpMainPage() {
         description: isCutting
           ? `Upah Borongan Cutting (Meja Potong) ${emp?.name || 'Pekerja'} - Periode ${periodLabel || txDate.slice(0, 7)}`
           : isFinishing
-          ? `Upah Borongan Finishing & Packing ${emp?.name || 'Pekerja'} - Periode ${periodLabel || txDate.slice(0, 7)}`
-          : isJahit || isBorongan
-          ? `Upah Borongan Jahit & CMT ${emp?.name || 'Penjahit'} - Periode ${periodLabel || txDate.slice(0, 7)}`
-          : `Gaji Staf & Manajemen - ${emp?.name || 'Karyawan'} (${emp?.role || 'Staff'}) - Periode ${periodLabel || txDate.slice(0, 7)} (Ref: ARM-PAY/${periodKey}/${cleanEmpId})`,
+            ? `Upah Borongan Finishing & Packing ${emp?.name || 'Pekerja'} - Periode ${periodLabel || txDate.slice(0, 7)}`
+            : isJahit || isBorongan
+              ? `Upah Borongan Jahit & CMT ${emp?.name || 'Penjahit'} - Periode ${periodLabel || txDate.slice(0, 7)}`
+              : `Gaji Staf & Manajemen - ${emp?.name || 'Karyawan'} (${emp?.role || 'Staff'}) - Periode ${periodLabel || txDate.slice(0, 7)} (Ref: ARM-PAY/${periodKey}/${cleanEmpId})`,
         date: txDate,
         bankAccount: 'BCA' as const,
       };
@@ -3329,7 +3327,7 @@ export default function ArmeyErpMainPage() {
         method: 'POST',
         headers: getEmployeeApiHeaders(true),
         body: JSON.stringify(payrollTx),
-      }).catch(() => {});
+      }).catch(() => { });
     } else {
       if (curList.length > 0) {
         setTransactions(curList);
@@ -3399,7 +3397,7 @@ export default function ArmeyErpMainPage() {
 
     const msg = enhancedRecord.type === 'OUT'
       ? `✅ Presensi Pulang ${enhancedRecord.employeeName} berhasil dicatat (${enhancedRecord.time} WIB). Hati-hati di jalan!`
-      : evalResult.isLate 
+      : evalResult.isLate
         ? `⚠️ ${evalResult.voiceText}\n\nPresensi ${enhancedRecord.employeeName} tercatat TERLAMBAT ${evalResult.lateMinutes} menit (Denda: ${formatRupiah(evalResult.latePenalty)}).`
         : `🎉 ${evalResult.voiceText}\n\nPresensi Masuk ${enhancedRecord.employeeName} tepat waktu (${enhancedRecord.time} WIB - Bebas Denda).`;
     alert(msg);
@@ -3434,7 +3432,7 @@ export default function ArmeyErpMainPage() {
             });
           }
         }
-      } catch {}
+      } catch { }
     }
 
     monthlyEmployeesList.forEach((emp) => {
@@ -3699,169 +3697,626 @@ export default function ArmeyErpMainPage() {
         />
 
         {/* Main Content Area (Fluid Full-Width Modern ERP Canvas) */}
-        <main className="flex-1 min-w-0 p-3.5 sm:p-5 md:p-6 lg:p-7 pb-36 md:pb-8 transition-all duration-300 overflow-x-hidden">
+        <main className="mb-16 flex-1 min-w-0 p-3.5 sm:p-5 md:p-6 lg:p-7 pb-36 md:pb-24 transition-all duration-300 overflow-x-hidden">
           <div className="w-full max-w-full space-y-5 md:space-y-6">
-          {/* Strict RBAC Guard: Jika Tab Tidak Diizinkan untuk Role Ini */}
-          {!isAllowedTab && (
-            <div className="rounded-3xl border border-amber-300 bg-amber-50/80 p-8 text-center space-y-4 max-w-xl mx-auto my-8 shadow-md">
-              <div className="mx-auto w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-800 shadow-xs">
-                <Lock className="h-7 w-7" />
+            {/* Strict RBAC Guard: Jika Tab Tidak Diizinkan untuk Role Ini */}
+            {!isAllowedTab && (
+              <div className="rounded-3xl border border-amber-300 bg-amber-50/80 p-8 text-center space-y-4 max-w-xl mx-auto my-8 shadow-md">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-800 shadow-xs">
+                  <Lock className="h-7 w-7" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-black text-slate-900">
+                    Akses Terisolasi: Khusus Manajemen Admin & Pak CEO
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+                    Anda saat ini aktif sebagai <b>{currentEmployee?.fullName || currentRole}</b> dari <b>Divisi {currentRole.toUpperCase()}</b>.
+                    Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional PT ARMEY DIGITAMA NUSANTARA.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('dashboard')}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs cursor-pointer transition-all"
+                  >
+                    Ke Dashboard Divisi Saya
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('relay')}
+                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-all"
+                  >
+                    Ke Rantai Estafet Antrean
+                  </button>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-black text-slate-900">
-                  Akses Terisolasi: Khusus Manajemen Admin & Pak CEO
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
-                  Anda saat ini aktif sebagai <b>{currentEmployee?.fullName || currentRole}</b> dari <b>Divisi {currentRole.toUpperCase()}</b>.
-                  Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional PT ARMEY DIGITAMA NUSANTARA.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('dashboard')}
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs cursor-pointer transition-all"
-                >
-                  Ke Dashboard Divisi Saya
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('relay')}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-all"
-                >
-                  Ke Rantai Estafet Antrean
-                </button>
-              </div>
-            </div>
-          )}
+            )}
 
-          {/* Radar Antrean & Bottleneck Heatmap Workshop (Untuk Admin & Produksi di atas) */}
-          {['admin', 'produksi'].includes(currentRole) && isAllowedTab && (
-            <ProductionBottleneckRadar
-              orders={unifiedOrders}
-              onSelectStage={() => setActiveTab('production_calendar')}
-            />
-          )}
+            {/* Radar Antrean & Bottleneck Heatmap Workshop (Untuk Admin & Produksi di atas) */}
+            {['admin', 'produksi'].includes(currentRole) && isAllowedTab && (
+              <ProductionBottleneckRadar
+                orders={unifiedOrders}
+                onSelectStage={() => setActiveTab('production_calendar')}
+              />
+            )}
 
-          {/* TAB: CCTV BARDI WORKSHOP & PABRIK (HANYA KHUSUS OWNER SAJA) */}
-          {activeTab === 'bardi_cctv' && (
-            <BardiCctvWorkshopView currentRole={currentRole} />
-          )}
+            {/* TAB: CCTV BARDI WORKSHOP & PABRIK (HANYA KHUSUS OWNER SAJA) */}
+            {activeTab === 'bardi_cctv' && (
+              <BardiCctvWorkshopView currentRole={currentRole} />
+            )}
 
-          {/* TAB: ARMEY AI (KHUSUS OWNER) */}
-          {activeTab === 'armey_ai' && isAllowedTab && (
-            <ArmeyAiExecutiveAssistant
-              orders={unifiedOrders}
-              transactions={transactions}
-              inventory={inventory}
-              employees={employees}
-              recentAttendances={recentAttendances}
-              currentRole={currentRole}
-            />
-          )}
-
-          {/* TAB: DATABASE KONSUMEN (OWNER SEMUA, MARKETING KHUSUS CLOSING SENDIRI) */}
-          {activeTab === 'customer_database' && isAllowedTab && (
-            <CustomerDatabaseView
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              currentEmployee={currentEmployee}
-              onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
-              onDeleteCustomer={handleDeleteCustomer}
-              onUpdateCustomerIdentity={handleUpdateCustomerIdentity}
-            />
-          )}
-
-          {/* TAB: PUSAT PENGATURAN SISTEM MASTER ERP (DYNAMIC RBAC GUARD) */}
-          {activeTab === 'system_settings' && isAllowedTab && (
-            <SystemSettingsSuite currentRole={currentRole} />
-          )}
-
-          {/* TAB: PENGAJUAN SPONSORSHIP & KEMITRAAN EVENT */}
-          {activeTab === 'sponsorship_proposals' && isAllowedTab && (
-            <SponsorshipManagementSuite />
-          )}
-
-          {/* TAB: TRAFIK WEB LIVE (100% REALTIME DARI www.armeycustom.com) */}
-          {activeTab === 'web_analytics' && (
-            <div className="space-y-4">
-              <WebsiteVisitorAnalyticsSuite roleScope={currentRole === 'owner' ? 'OWNER' : currentRole === 'admin' ? 'ADMIN' : 'MARKETING'} />
-            </div>
-          )}
-
-          {/* TAB: WHATSAPP MARKETING & BROADCAST SUITE (ANTI-BANNED) */}
-          {activeTab === 'wa_blast' && (
-            <div className="space-y-4">
-              <WhatsAppBlastMarketingSuite />
-            </div>
-          )}
-
-          {/* TAB 1: DASHBOARD OVERVIEW */}
-          {(activeTab === 'dashboard' || activeTab === 'owner_commission') && (
-            currentRole === 'admin' ? (
-              <AdminFinanceDashboard
+            {/* TAB: ARMEY AI (KHUSUS OWNER) */}
+            {activeTab === 'armey_ai' && isAllowedTab && (
+              <ArmeyAiExecutiveAssistant
                 orders={unifiedOrders}
                 transactions={transactions}
-                currentRole={currentRole}
+                inventory={inventory}
                 employees={employees}
                 recentAttendances={recentAttendances}
-                onAdvanceRelay={handleAdvanceRelay}
-                onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-                onOpenBarcodeScanner={(orderId) => {
-                  setBarcodeTargetOrderId(orderId);
-                  setIsBarcodeModalOpen(true);
-                }}
-                onOpenNewOrder={() => setIsOrderModalOpen(true)}
-                onOpenRelayPipeline={() => setActiveTab('relay')}
-                onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
-                onOpenAttendance={() => setIsAttendanceModalOpen(true)}
-                onOpenSuratJalan={(ord) => {
-                  setSelectedSuratJalanOrder(ord || null);
-                  setIsSuratJalanModalOpen(true);
-                }}
-                onEditOrder={(ord) => setEditingOrder(ord)}
-                onNavigateTab={(tab: string) => setActiveTab(tab as any)}
-                onRefreshFinance={() => loadDataFromDb(true)}
-              />
-            ) : currentRole === 'owner' ? (
-              <OwnerExecutiveDashboard
-                orders={unifiedOrders}
-                transactions={transactions}
                 currentRole={currentRole}
-                initialTab={(activeTab as string) === 'owner_commission' ? 'COMMISSION' : undefined}
+              />
+            )}
+
+            {/* TAB: DATABASE KONSUMEN (OWNER SEMUA, MARKETING KHUSUS CLOSING SENDIRI) */}
+            {activeTab === 'customer_database' && isAllowedTab && (
+              <CustomerDatabaseView
+                orders={unifiedOrders}
+                currentRole={currentRole}
+                currentEmployee={currentEmployee}
+                onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
+                onDeleteCustomer={handleDeleteCustomer}
+                onUpdateCustomerIdentity={handleUpdateCustomerIdentity}
+              />
+            )}
+
+            {/* TAB: PUSAT PENGATURAN SISTEM MASTER ERP (DYNAMIC RBAC GUARD) */}
+            {activeTab === 'system_settings' && isAllowedTab && (
+              <SystemSettingsSuite currentRole={currentRole} />
+            )}
+
+            {/* TAB: PENGAJUAN SPONSORSHIP & KEMITRAAN EVENT */}
+            {activeTab === 'sponsorship_proposals' && isAllowedTab && (
+              <SponsorshipManagementSuite />
+            )}
+
+            {/* TAB: TRAFIK WEB LIVE (100% REALTIME DARI www.armeycustom.com) */}
+            {activeTab === 'web_analytics' && (
+              <div className="space-y-4">
+                <WebsiteVisitorAnalyticsSuite roleScope={currentRole === 'owner' ? 'OWNER' : currentRole === 'admin' ? 'ADMIN' : 'MARKETING'} />
+              </div>
+            )}
+
+            {/* TAB: WHATSAPP MARKETING & BROADCAST SUITE (ANTI-BANNED) */}
+            {activeTab === 'wa_blast' && (
+              <div className="space-y-4">
+                <WhatsAppBlastMarketingSuite />
+              </div>
+            )}
+
+            {/* TAB 1: DASHBOARD OVERVIEW */}
+            {(activeTab === 'dashboard' || activeTab === 'owner_commission') && (
+              currentRole === 'admin' ? (
+                <AdminFinanceDashboard
+                  orders={unifiedOrders}
+                  transactions={transactions}
+                  currentRole={currentRole}
+                  employees={employees}
+                  recentAttendances={recentAttendances}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                  onOpenAttendance={() => setIsAttendanceModalOpen(true)}
+                  onOpenSuratJalan={(ord) => {
+                    setSelectedSuratJalanOrder(ord || null);
+                    setIsSuratJalanModalOpen(true);
+                  }}
+                  onEditOrder={(ord) => setEditingOrder(ord)}
+                  onNavigateTab={(tab: string) => setActiveTab(tab as any)}
+                  onRefreshFinance={() => loadDataFromDb(true)}
+                />
+              ) : currentRole === 'owner' ? (
+                <OwnerExecutiveDashboard
+                  orders={unifiedOrders}
+                  transactions={transactions}
+                  currentRole={currentRole}
+                  initialTab={(activeTab as string) === 'owner_commission' ? 'COMMISSION' : undefined}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                  onOpenAttendance={() => setIsAttendanceModalOpen(true)}
+                  onOpenSuratJalan={(ord) => {
+                    setSelectedSuratJalanOrder(ord || null);
+                    setIsSuratJalanModalOpen(true);
+                  }}
+                  onEditOrder={(ord) => setEditingOrder(ord)}
+                  onSelectStage={() => setActiveTab('production_calendar')}
+                  onOpenHppPricing={() => setIsHppModalOpen(true)}
+                  onOpenMasterData={() => setIsMasterDataModalOpen(true)}
+                  onNavigateTab={(tab: string) => setActiveTab(tab as any)}
+                  onRefreshFinance={() => loadDataFromDb(true)}
+                />
+              ) : currentRole === 'produksi' ? (
+                <HeadOfProductionDashboard
+                  orders={unifiedOrders}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onUpdateResi={(orderId, courier, tracking) => {
+                    const target = unifiedOrders.find((o) => o.id === orderId);
+                    if (target) {
+                      handleUpdateOrder({
+                        ...target,
+                        courier,
+                        shippingCourier: courier as any,
+                        trackingNumber: tracking,
+                        shippingTrackingNumber: tracking,
+                        productionStatus: tracking ? 'COMPLETED' : target.productionStatus,
+                      });
+                    }
+                  }}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onOpenCalendar={() => setActiveTab('production_calendar')}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                />
+              ) : currentRole === 'marketing' ? (
+                <MarketingDedicatedDashboard
+                  orders={unifiedOrders}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                  onEditOrder={(ord) => setEditingOrder(ord)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenProductionTable={() => setActiveTab('production')}
+                  onOpenTracking={() => setActiveTab('tracking')}
+                  onOpenCalendar={() => setActiveTab('production_calendar')}
+                  onOpenContentCreator={() => setActiveTab('content_creator')}
+                />
+              ) : currentRole === 'desain' ? (
+                <DesignDedicatedDashboard
+                  orders={unifiedOrders}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenDesignStudio={() => setActiveTab('design_studio')}
+                  onOpenContentCreator={() => setActiveTab('content_creator')}
+                  onOpenProductCatalog={() => setActiveTab('tabel_produk')}
+                  onOpenInformationBoard={() => setActiveTab('vision_mission')}
+                />
+              ) : ['purchasing', 'shipping'].includes(currentRole) ? (
+                <PurchasingShippingDedicatedDashboard
+                  orders={unifiedOrders}
+                  transactions={transactions}
+                  onAddTransaction={handleAddExpense}
+                  onUpdateTransaction={handleUpdateTransaction}
+                  onDeleteTransaction={handleDeleteTransaction}
+                  initialMainTab="OPERASIONAL"
+                  activeDashboardTab={activeTab}
+                  currentRole={currentRole}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenFabricCalc={() => setIsFabricCalcModalOpen(true)}
+                  onOpenShippingLabel={['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) ? (order) => {
+                    if (order) setSelectedShippingOrder(order);
+                    else if (unifiedOrders.length > 0) setSelectedShippingOrder(unifiedOrders[0]);
+                  } : undefined}
+                  onOpenSuratJalan={(order) => {
+                    setSelectedSuratJalanOrder(order || null);
+                    setIsSuratJalanModalOpen(true);
+                  }}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenReceiptOcr={(prefill) => {
+                    if (prefill) {
+                      setOcrPrefillOrder(prefill);
+                    } else {
+                      setOcrPrefillOrder(null);
+                    }
+                    setIsReceiptOcrModalOpen(true);
+                  }}
+                  onTabChange={setActiveTab}
+                />
+              ) : currentRole === 'content' ? (
+                <ContentCreatorDedicatedDashboard />
+              ) : currentRole === 'digital_marketing' ? (
+                <DigitalMarketingDedicatedDashboard />
+              ) : ['potong', 'sablon', 'bordir', 'jahit', 'finishing'].includes(currentRole) ? (
+                <DepartmentDedicatedDashboards
+                  currentRole={currentRole}
+                  orders={unifiedOrders}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                />
+              ) : (
+                <div className="space-y-6">
+
+                  {/* BILAH FILTER WAKTU KHUSUS ROLE MARKETING: HARIAN / MINGGUAN / BULANAN / TAHUNAN */}
+                  {(currentRole as string) === 'marketing' && (
+                    <div className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xs space-y-3">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                          <div className="p-1.5 rounded-lg bg-purple-700 text-white shadow-xs">
+                            <Filter className="h-4 w-4" />
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-bold text-slate-900">
+                              Filter Periode Penjualan Marketing
+                            </h4>
+                            <p className="text-[11px] text-slate-500">
+                              Periode Aktif: <b className="text-purple-900">{marketingPeriodLabel}</b>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                          <button
+                            onClick={() => setMarketingTimeFilter('DAILY')}
+                            className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${marketingTimeFilter === 'DAILY'
+                              ? 'bg-purple-700 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <span>Harian</span>
+                          </button>
+
+                          <button
+                            onClick={() => setMarketingTimeFilter('WEEKLY')}
+                            className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${marketingTimeFilter === 'WEEKLY'
+                              ? 'bg-purple-700 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <span>Mingguan</span>
+                          </button>
+
+                          <button
+                            onClick={() => setMarketingTimeFilter('MONTHLY')}
+                            className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${marketingTimeFilter === 'MONTHLY'
+                              ? 'bg-purple-700 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <span>Bulan Ini</span>
+                          </button>
+
+                          <button
+                            onClick={() => setMarketingTimeFilter('LAST_MONTH')}
+                            className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${marketingTimeFilter === 'LAST_MONTH'
+                              ? 'bg-purple-700 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <span>Bulan Lalu</span>
+                          </button>
+
+                          <button
+                            onClick={() => setMarketingTimeFilter('YEARLY')}
+                            className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${marketingTimeFilter === 'YEARLY'
+                              ? 'bg-purple-700 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                              }`}
+                          >
+                            <span>Tahunan</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Target Pacing Progress Bar */}
+                      <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-white space-y-2 shadow-xs">
+                        <div className="flex items-center justify-between text-xs">
+                          <div>
+                            <span className="text-[11px] font-bold text-purple-300 uppercase tracking-wider block">
+                              Target Kuota Sales ({marketingTimeFilter})
+                            </span>
+                            <div className="flex items-baseline gap-2 mt-0.5">
+                              <span className="text-xl font-bold text-white font-mono">{formatRupiah(marketingPeriodOmzet)}</span>
+                              <span className="text-xs text-slate-400 font-mono">dari {formatRupiah(marketingPeriodTarget)}</span>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[10px] text-slate-400 block">Capaian</span>
+                            <span className="text-lg font-bold text-emerald-400 font-mono">{marketingTargetPercent}%</span>
+                          </div>
+                        </div>
+                        <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                          <div
+                            className="bg-purple-500 h-full rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, marketingTargetPercent)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* KPI Cards Grid (HANYA DITAMPILKAN JIKA MEMILIKI HAK AKSES KEUANGAN) */}
+                  {canSeeInvoice ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {/* 1. Total Pemasukan / Omset Sesuai Filter */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            {(currentRole as string) === 'marketing' ? `Omset (${marketingTimeFilter})` : 'Total Pemasukan (Omset)'}
+                          </span>
+                          <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 border border-emerald-100">
+                            <ArrowUpRight className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 tabular-nums tracking-tight">
+                          {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodOmzet : totalIncome)}
+                        </h3>
+                        <p className="text-[11px] text-emerald-700 font-semibold mt-1 flex items-center gap-1">
+                          <span>•</span>
+                          <span>{(currentRole as string) === 'marketing' ? `${marketingFilteredOrders.length} Pesanan Closing` : 'DP & Pelunasan Pesanan Aktif'}</span>
+                        </p>
+                      </div>
+
+                      {/* 2. Kas Masuk / DP Terverifikasi (Laba Bersih Dirahasiakan untuk Non-Owner) */}
+                      <div className="rounded-2xl border border-purple-200/80 bg-purple-50/30 p-5 shadow-xs transition-all hover:border-purple-300">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-purple-900 uppercase tracking-wider">
+                            Kas Masuk (DP & Pelunasan)
+                          </span>
+                          <div className="rounded-xl bg-purple-100/80 p-2 text-purple-700 border border-purple-200">
+                            <Sparkles className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-purple-950 mt-1.5 tabular-nums tracking-tight">
+                          {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodCashIncome : totalIncome)}
+                        </h3>
+                        <p className="text-[11px] text-purple-800 font-semibold mt-1 flex items-center gap-1">
+                          <span>•</span>
+                          <span>Pembayaran masuk tervalidasi</span>
+                        </p>
+                      </div>
+
+                      {/* 3. Piutang Pelanggan */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            Piutang Pelanggan (Sisa DP)
+                          </span>
+                          <div className="rounded-xl bg-amber-50 p-2 text-amber-600 border border-amber-100">
+                            <Clock className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-amber-950 mt-1.5 tabular-nums tracking-tight">
+                          {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodPiutang : totalPiutang)}
+                        </h3>
+                        <p className="text-[11px] text-amber-700 font-semibold mt-1 flex items-center gap-1">
+                          <span>•</span>
+                          <span>Wajib lunas sebelum pengiriman</span>
+                        </p>
+                      </div>
+
+                      {/* 4. SPK Produksi Aktif */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            {(currentRole as string) === 'marketing' ? 'Order Periode Ini' : 'Total Pesanan Aktif'}
+                          </span>
+                          <div className="rounded-xl bg-slate-100 p-2 text-slate-700 border border-slate-200">
+                            <Layers className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 tabular-nums tracking-tight">
+                          {(currentRole as string) === 'marketing' ? `${marketingFilteredOrders.length} Order` : `${activeOrdersCount} Order`}
+                        </h3>
+                        <p className="text-[11px] text-slate-600 font-medium mt-1 flex items-center gap-1">
+                          <span>•</span>
+                          <span>{(currentRole as string) === 'marketing' ? `Aktif pada periode ${marketingTimeFilter.toLowerCase()}` : 'Sedang berjalan di alur estafet'}</span>
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-slate-600">
+                        <Lock className="h-4 w-4 text-slate-400" />
+                        <span>Metrik Finansial (Omset & Piutang) hanya ditampilkan untuk <b>Owner, Keuangan & Marketing</b>. Data Laba Bersih dirahasiakan khusus <b>Owner</b>.</span>
+                      </div>
+                      <span className="font-bold text-indigo-700">SPK Aktif: {activeOrdersCount} Pesanan</span>
+                    </div>
+                  )}
+
+                  {/* PUSAT PERINTAH & NOTIFIKASI TUGAS OTOMATIS SESUAI ROLE */}
+                  <DepartmentActionCommandCenter
+                    orders={unifiedOrders}
+                    currentRole={currentRole}
+                    onAdvanceRelay={handleAdvanceRelay}
+                    onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                    onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                    onOpenBarcodeScanner={(orderId) => {
+                      setBarcodeTargetOrderId(orderId);
+                      setIsBarcodeModalOpen(true);
+                    }}
+                  />
+
+                  {/* Recent Orders List Table */}
+                  <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-slate-900">Pesanan Masuk Terbaru</h3>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {canSeeInvoice && (
+                          <button
+                            onClick={() => setIsOrderModalOpen(true)}
+                            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 px-3 py-1.5 rounded-xl shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+                          >
+                            <Plus className="h-4 w-4" />
+                            <span>Buat Order Baru</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
+                          <tr>
+                            <th className="p-3">No. SPK</th>
+                            <th className="p-3">Klien / Brand</th>
+                            <th className="p-3">Item Produk</th>
+                            <th className="p-3 text-center">Qty</th>
+                            {canSeeInvoice && <th className="p-3 text-right">Nilai Order</th>}
+                            <th className="p-3 text-center">Posisi Estafet</th>
+                            <th className="p-3 text-right">Dokumen A4</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {unifiedOrders.slice(0, 6).map((ord) => (
+                            <tr key={ord.id} className="hover:bg-slate-50/60">
+                              <td className="p-3 font-mono font-bold text-armey-900">{ord.spkNumber}</td>
+                              <td className="p-3 font-semibold text-slate-800">
+                                {ord.customerName}
+                                <span className="block text-[11px] text-slate-400 font-normal">
+                                  {ord.organization || 'Pribadi'}
+                                </span>
+                              </td>
+                              <td className="p-3 text-slate-600">
+                                {ord.productType}
+                                <span className="block text-[10px] text-slate-400">
+                                  {ord.fabricType} ({ord.fabricColor})
+                                </span>
+                              </td>
+                              <td className="p-3 text-center font-bold">{ord.totalQty} pcs</td>
+                              {canSeeInvoice && (
+                                <td className="p-3 text-right font-mono font-bold text-slate-900">
+                                  {formatRupiah(ord.totalPrice)}
+                                </td>
+                              )}
+                              <td className="p-3 text-center">
+                                {renderStageBadge(ord.productionStatus, getProductionCategory(ord))}
+                              </td>
+                              <td className="p-3 text-right">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  <button
+                                    onClick={() => setSelectedSpkOrder(ord)}
+                                    className="rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
+                                    title="Download / Print SPK Workshop Format A4"
+                                  >
+                                    <FileText className="h-3 w-3" />
+                                    <span>SPK A4</span>
+                                  </button>
+                                  {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
+                                    <button
+                                      onClick={() => setSelectedShippingOrder(ord)}
+                                      className="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 px-2 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
+                                      title="Cetak Label Resi Thermal 10x15cm"
+                                    >
+                                      <Truck className="h-3 w-3" />
+                                      <span>Resi</span>
+                                    </button>
+                                  )}
+                                  {canSeeInvoice && (
+                                    <button
+                                      onClick={() => setSelectedInvoiceOrder(ord)}
+                                      className="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 px-2 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
+                                    >
+                                      Invoice
+                                    </button>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )
+            )}
+
+            {/* TAB 2: RANTAI ESTAFET DIVISI (THE PIPELINE) */}
+            {activeTab === 'relay' && (
+              <DepartmentRelayPipeline
+                orders={unifiedOrders}
+                currentRole={currentRole}
+                inventory={inventory as any}
                 onAdvanceRelay={handleAdvanceRelay}
+                onSaveProgressPhotos={handleSaveProgressPhotos}
                 onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
                 onViewSpk={(ord) => setSelectedSpkOrder(ord)}
                 onOpenBarcodeScanner={(orderId) => {
                   setBarcodeTargetOrderId(orderId);
                   setIsBarcodeModalOpen(true);
                 }}
-                onOpenNewOrder={() => setIsOrderModalOpen(true)}
-                onOpenRelayPipeline={() => setActiveTab('relay')}
-                onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
-                onOpenAttendance={() => setIsAttendanceModalOpen(true)}
-                onOpenSuratJalan={(ord) => {
-                  setSelectedSuratJalanOrder(ord || null);
-                  setIsSuratJalanModalOpen(true);
-                }}
-                onEditOrder={(ord) => setEditingOrder(ord)}
-                onSelectStage={() => setActiveTab('production_calendar')}
-                onOpenHppPricing={() => setIsHppModalOpen(true)}
-                onOpenMasterData={() => setIsMasterDataModalOpen(true)}
-                onNavigateTab={(tab: string) => setActiveTab(tab as any)}
-                onRefreshFinance={() => loadDataFromDb(true)}
+                onOpenEditOrder={(ord) => setEditingOrder(ord)}
               />
-            ) : currentRole === 'produksi' ? (
-              <HeadOfProductionDashboard
+            )}
+
+            {/* TAB RUANG PRODUKSI (ALOKASI SPK, TUKANG, TARGET HARI & ONGKOS SINKRON SABTUAN) */}
+            {activeTab === 'ruang_produksi' && (
+              <ProductionFloorCommandView
                 orders={unifiedOrders}
-                onAdvanceRelay={handleAdvanceRelay}
-                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-                onOpenBarcodeScanner={(orderId) => {
-                  setBarcodeTargetOrderId(orderId);
-                  setIsBarcodeModalOpen(true);
+                currentRole={currentRole}
+                onNavigateToPayroll={() => {
+                  setActiveTab('hr_payroll');
+                  setPayrollSubTab('BORONGAN_WEEKLY');
                 }}
-                onOpenRelayPipeline={() => setActiveTab('relay')}
+                onOpenWorkerPayslip={(workerName, saturdayDate) => {
+                  const satDate = saturdayDate || selectedSaturdayDate;
+                  const summary = calculateWeeklyBoronganSummary(workerName, satDate);
+                  const officialList = getOfficialEmployees();
+                  const matchedEmp = officialList.find(e => e.fullName.toLowerCase() === workerName.toLowerCase());
+
+                  setSelectedPayslipEmp({
+                    id: matchedEmp?.id || `ARM-BOR-${Date.now()}`,
+                    name: workerName,
+                    role: matchedEmp?.position || 'Penjahit & Meja Potong Borongan',
+                    division: matchedEmp?.division || 'produksi',
+                    phone: matchedEmp?.phone || '-',
+                    address: matchedEmp?.address || 'Bandung, Jawa Barat',
+                    nik: matchedEmp?.nik || '-',
+                    bankName: matchedEmp?.bankName || 'BCA',
+                    bankAccount: matchedEmp?.bankAccount || '-',
+                    bankHolder: matchedEmp?.bankHolder || workerName,
+                    contractDuration: matchedEmp?.contractDuration || 'Tenaga Borongan Sabtuan',
+                    baseSalary: 0,
+                    salaryType: 'BORONGAN',
+                    isBorongan: true,
+                    saturdayPeriodDate: satDate,
+                    workDays: summary.records.length > 0 ? 6 : 0,
+                    mealAllowancePerDay: 0,
+                    overtimeHours: 0,
+                    overtimePay: 0,
+                    cashbon: summary.totalKasbonDeduction,
+                    notes: `Upah Borongan Sabtuan Periode ${formatSaturdayDisplay(satDate)}. Total: ${summary.totalPcs} Pcs dari ${summary.totalSpkCount} SPK.`,
+                  });
+                }}
+                onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
+              />
+            )}
+
+            {/* TAB: TABEL PROGRES PRODUKSI (NOTION SPREADSHEET STYLE - BACKGROUND PUTIH) */}
+            {activeTab === 'production' && (
+              <ProductionSpreadsheetTable
+                orders={unifiedOrders}
+                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                onAdvanceRelay={handleAdvanceRelay}
                 onUpdateResi={(orderId, courier, tracking) => {
                   const target = unifiedOrders.find((o) => o.id === orderId);
                   if (target) {
@@ -3876,41 +4331,424 @@ export default function ArmeyErpMainPage() {
                   }
                 }}
                 onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                onOpenRelay={() => setActiveTab('relay')}
                 onOpenCalendar={() => setActiveTab('production_calendar')}
-                onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
               />
-            ) : currentRole === 'marketing' ? (
-              <MarketingDedicatedDashboard
+            )}
+
+            {/* TAB: KANBAN JADWAL & ANTREAN PRODUKSI */}
+            {activeTab === 'production_schedule' && (
+              <ProductionScheduleKanban
                 orders={unifiedOrders}
+                currentRole={currentRole}
+                onUpdateOrder={handleUpdateOrder}
+                onDeleteOrder={handleDeleteOrder}
+                onSaveNewOrder={handleSaveNewOrder}
                 onOpenNewOrder={() => setIsOrderModalOpen(true)}
                 onViewSpk={(ord) => setSelectedSpkOrder(ord)}
                 onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-                onEditOrder={(ord) => setEditingOrder(ord)}
-                onOpenRelayPipeline={() => setActiveTab('relay')}
-                onOpenProductionTable={() => setActiveTab('production')}
-                onOpenTracking={() => setActiveTab('tracking')}
+                onOpenRelay={() => setActiveTab('relay')}
                 onOpenCalendar={() => setActiveTab('production_calendar')}
-                onOpenContentCreator={() => setActiveTab('content_creator')}
+                onOpenCommandFloor={() => setActiveTab('ruang_produksi')}
               />
-            ) : currentRole === 'desain' ? (
-              <DesignDedicatedDashboard
+            )}
+
+            {/* TAB 3: KALENDER DEADLINE PRODUKSI */}
+            {activeTab === 'production_calendar' && (
+              <ProductionCalendarView
                 orders={unifiedOrders}
-                onAdvanceRelay={handleAdvanceRelay}
+                currentRole={currentRole}
                 onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-                onOpenRelayPipeline={() => setActiveTab('relay')}
-                onOpenDesignStudio={() => setActiveTab('design_studio')}
-                onOpenContentCreator={() => setActiveTab('content_creator')}
-                onOpenProductCatalog={() => setActiveTab('tabel_produk')}
-                onOpenInformationBoard={() => setActiveTab('vision_mission')}
+                onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                onOpenRelay={() => setActiveTab('relay')}
               />
-            ) : ['purchasing', 'shipping'].includes(currentRole) ? (
+            )}
+
+            {/* TAB: STUDIO TIM DESAIN (PANTAU KERJAAN & TASK NON-MOCKUP) */}
+            {activeTab === 'design_studio' && (
+              <DesignWorkspaceView
+                orders={unifiedOrders}
+                currentRole={currentRole}
+                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                onOpenRelay={() => setActiveTab('relay')}
+              />
+            )}
+
+            {/* TAB 4: LIVE TRACKING KONSUMEN & FOTO BUKTI PRODUKSI */}
+            {activeTab === 'tracking' && (
+              <OrderTrackingInspector
+                orders={unifiedOrders}
+                onAddProgressPhoto={handleAddProgressPhoto}
+              />
+            )}
+
+            {/* TAB 5: PESANAN & INVOICE */}
+            {activeTab === 'orders' && (
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-black tracking-tight text-slate-900">
+                      Daftar Pesanan & Dokumen A4 (SPK & Invoice)
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      {canSeeInvoice
+                        ? 'Kelola pemesanan, unduh Invoice DP dan SPK produksi dalam format cetak standar A4'
+                        : 'Data Surat Perintah Kerja (SPK) teknis untuk kebutuhan lantai workshop konveksi'}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {/* Salin Link Form Order Mandiri Konsumen */}
+                    <button
+                      onClick={handleCopyClientLink}
+                      className="flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-2 text-xs font-bold shadow-xs transition-all"
+                      title="Salin tautan formulir pemesanan mandiri untuk diberikan kepada klien"
+                    >
+                      {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-indigo-600" />}
+                      <span>{copiedLink ? 'Link Tersalin!' : 'Salin Link Konsumen'}</span>
+                    </button>
+
+                    {/* Share Link via WhatsApp (Hanya Owner, Admin, Marketing) */}
+                    {['owner', 'admin', 'marketing'].includes(currentRole) && (
+                      <button
+                        onClick={handleShareClientLinkWa}
+                        className="flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
+                        title="Buka WhatsApp & bagikan link form order ke pelanggan"
+                      >
+                        <Share2 className="h-4 w-4 text-emerald-600" />
+                        <span>Kirim Link WA</span>
+                      </button>
+                    )}
+
+                    {/* Tombol Unduh Backup Database (Hanya Owner & Admin) */}
+                    {['owner', 'admin'].includes(currentRole) && (
+                      <a
+                        href="/api/backup?token=ARMEY_OWNER_SECURE_KEY_2026"
+                        download
+                        className="flex items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
+                        title="Unduh seluruh data cadangan database (JSON snapshot) ke komputer"
+                      >
+                        <Download className="h-4 w-4 text-sky-600" />
+                        <span>Backup Data</span>
+                      </a>
+                    )}
+
+                    {/* Tombol Master Bersihkan Data Bawaan (Hanya Owner) */}
+                    {currentRole === 'owner' && unifiedOrders.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleMasterCleanSlate}
+                        className="flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
+                        title="Hapus seluruh data bawaan dan mulai dari nol"
+                      >
+                        <Trash2 className="h-4 w-4 text-rose-600" />
+                        <span>Kosongkan Semua Data</span>
+                      </button>
+                    )}
+
+                    {/* Tombol Input Order Internal */}
+                    {canSeeInvoice && (
+                      <button
+                        onClick={() => setIsOrderModalOpen(true)}
+                        className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-armey-800 to-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
+                      >
+                        <Plus className="h-4 w-4" />
+                        <span>Order Baru (Kalkulator Otomatis)</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Search & Filter */}
+                <div className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-200">
+                  <Search className="h-4 w-4 text-slate-400 ml-2" />
+                  <input
+                    type="text"
+                    placeholder="Cari berdasarkan nama customer, nomor SPK, atau jenis kain..."
+                    value={orderSearchQuery}
+                    onChange={(e) => setOrderSearchQuery(e.target.value)}
+                    className="w-full text-xs bg-transparent focus:outline-none text-slate-800"
+                  />
+                </div>
+
+                {/* Orders Table dengan Sticky Header */}
+                <div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
+                  <div className="overflow-x-auto overflow-y-auto max-h-[580px] relative scrollbar-thin">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead className="sticky top-0 z-20 shadow-xs">
+                        <tr className="sticky top-0 z-20 bg-indigo-100 text-indigo-950 uppercase tracking-wider border-b border-indigo-200 font-bold">
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3">No. SPK & Ref</th>
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3">Nama Pelanggan</th>
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3">Produk & Bahan</th>
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Matrix Qty</th>
+                          {canSeeInvoice && <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Total & DP</th>}
+                          {currentRole === 'owner' && (
+                            <>
+                              <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">HPP & Biaya Riil</th>
+                              <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Margin</th>
+                              <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Komisi Sales</th>
+                            </>
+                          )}
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Posisi Alur</th>
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Tenggat Waktu</th>
+                          <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Dokumen A4</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {unifiedOrders.length === 0 ? (
+                          <tr>
+                            <td colSpan={currentRole === 'owner' ? (canSeeInvoice ? 11 : 10) : (canSeeInvoice ? 8 : 7)} className="text-center py-12">
+                              <div className="max-w-md mx-auto space-y-2">
+                                <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
+                                  <CheckCircle2 className="h-6 w-6" />
+                                </div>
+                                <p className="text-sm font-bold text-slate-800">Database Bersih & Siap Digunakan</p>
+                                <p className="text-xs text-slate-500">
+                                  Belum ada data pesanan/SPK aktif. Klik tombol <b className="text-indigo-600 font-bold">&quot;Order Baru&quot;</b> di kanan atas untuk mulai menginput data produksi nyata Anda.
+                                </p>
+                              </div>
+                            </td>
+                          </tr>
+                        ) : (() => {
+                          const filteredList = unifiedOrders.filter(
+                            (o) =>
+                              o.customerName.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
+                              o.spkNumber.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
+                              o.productType.toLowerCase().includes(orderSearchQuery.toLowerCase())
+                          );
+
+                          if (filteredList.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={currentRole === 'owner' ? (canSeeInvoice ? 11 : 10) : (canSeeInvoice ? 8 : 7)} className="text-center py-8 text-slate-400">
+                                  Tidak ditemukan pesanan dengan kata kunci &quot;{orderSearchQuery}&quot;
+                                </td>
+                              </tr>
+                            );
+                          }
+
+                          const start = (ordersA4Page - 1) * ordersA4PageSize;
+                          const paginatedList = ordersA4PageSize >= 999999 ? filteredList : filteredList.slice(start, start + ordersA4PageSize);
+
+                          return paginatedList.map((ord) => (
+                            <tr key={ord.id} className="hover:bg-slate-50/60">
+                              <td className="p-3">
+                                <span className="font-mono font-bold text-armey-900 block">{ord.spkNumber}</span>
+                                <span className="font-mono text-[10px] text-slate-400">{ord.quotationNumber}</span>
+                              </td>
+                              <td className="p-3">
+                                <span className="font-bold text-slate-900 block">{ord.customerName}</span>
+                                {(ord.customerSchoolOrCompany || ord.organization) && (ord.customerSchoolOrCompany !== '-' && ord.organization !== '-') && (
+                                  <span className="text-[10px] text-slate-500 font-semibold block leading-tight">
+                                    {ord.customerSchoolOrCompany || ord.organization}
+                                  </span>
+                                )}
+                                <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                                  {ord.orderSource && (
+                                    <span className="rounded bg-sky-50 text-sky-700 px-1.5 py-0.5 text-[9px] font-bold border border-sky-200">
+                                      {ord.orderSource}
+                                    </span>
+                                  )}
+                                  {ord.voucherCode && (
+                                    <span className="rounded bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[9px] font-bold border border-emerald-200">
+                                      Voucher 5%
+                                    </span>
+                                  )}
+                                </div>
+                              </td>
+                              <td className="p-3">
+                                <span className="font-semibold text-slate-800 block">{ord.productType}</span>
+                                <span className="text-[11px] text-slate-500 block">
+                                  {ord.fabricType} ({ord.sleeveType === 'LONG' ? 'Panjang' : 'Pendek'})
+                                  {ord.cuttingType ? ` • Cutingan: ${ord.cuttingType}` : ''}
+                                </span>
+                              </td>
+                              <td className="p-3 text-center">
+                                <span className="font-bold text-indigo-700 block">{ord.totalQty} Pcs</span>
+                              </td>
+                              {canSeeInvoice && (
+                                <td className="p-3 text-right">
+                                  <span className="font-mono font-black text-slate-900 block">
+                                    {formatRupiah(ord.totalPrice)}
+                                  </span>
+                                  <span className="text-[10px] text-emerald-600 font-semibold block">
+                                    DP: {formatRupiah(ord.dpAmount)}
+                                  </span>
+                                </td>
+                              )}
+                              {currentRole === 'owner' && (() => {
+                                const realized = transactions
+                                  .filter((t: any) => t.type === 'EXPENSE' && (t.orderId === ord.id || (ord.spkNumber && t.spkNumber === ord.spkNumber)))
+                                  .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+                                const baseHpp = getHppForProductType(ord.productType);
+                                const estHpp = baseHpp * (ord.totalQty || 1);
+                                const effectiveHpp = realized > 0 ? realized : estHpp;
+                                const { marginPercent, commissionPercent } = calculateMarginAndCommission(ord.totalPrice || 0, effectiveHpp);
+                                const commAmt = Math.round(((ord.totalPrice || 0) * commissionPercent) / 100);
+
+                                return (
+                                  <>
+                                    <td className="p-3 text-right">
+                                      <span className="font-mono font-bold text-slate-900 block text-xs">
+                                        {formatRupiah(effectiveHpp)}
+                                      </span>
+                                      <span className="text-[9px] text-slate-500 block">
+                                        {realized > 0 ? `Riil Nota` : `Acuan Master`}
+                                      </span>
+                                    </td>
+                                    <td className="p-3 text-center">
+                                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-black font-mono border ${marginPercent >= 25 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+                                        marginPercent >= 20 ? 'bg-blue-50 text-blue-800 border-blue-200' :
+                                          'bg-rose-50 text-rose-800 border-rose-200'
+                                        }`}>
+                                        {marginPercent}%
+                                      </span>
+                                    </td>
+                                    <td className="p-3 text-right">
+                                      <span className="font-mono font-bold text-slate-900 block text-xs">
+                                        {commAmt > 0 ? formatRupiah(commAmt) : 'Rp 0'}
+                                      </span>
+                                      <span className="text-[9px] text-slate-500 block">
+                                        {commissionPercent}% ({ord.salesPerson || ord.createdBy || 'Sales'})
+                                      </span>
+                                    </td>
+                                  </>
+                                );
+                              })()}
+                              <td className="p-3 text-center">
+                                {renderStageBadge(ord.productionStatus, getProductionCategory(ord))}
+                              </td>
+                              <td className="p-3 text-center font-medium text-slate-600">
+                                {ord.deadline}
+                              </td>
+                              <td className="p-3 text-right">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  {/* Download / Print SPK A4 (Bisa diakses SEMUA) */}
+                                  <button
+                                    onClick={() => setSelectedSpkOrder(ord)}
+                                    className="rounded-lg bg-amber-400 hover:bg-amber-500 border border-amber-500 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors shadow-2xs flex items-center gap-1"
+                                    title="Download / Print SPK Workshop Format A4"
+                                  >
+                                    <FileText className="h-3 w-3" />
+                                    <span>Download SPK</span>
+                                  </button>
+
+                                  {/* Cetak Label Resi Thermal 10x15cm (Khusus Owner, Admin, Purchasing, Shipping) */}
+                                  {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
+                                    <button
+                                      onClick={() => setSelectedShippingOrder(ord)}
+                                      className="rounded-lg bg-teal-500 hover:bg-teal-600 text-white px-2.5 py-1 text-[11px] font-bold transition-colors shadow-2xs flex items-center gap-1"
+                                      title="Cetak Label Resi Thermal 10x15cm"
+                                    >
+                                      <Truck className="h-3 w-3" />
+                                      <span>Label Resi</span>
+                                    </button>
+                                  )}
+
+                                  {/* Invoice A4 (HANYA jika canSeeInvoice) */}
+                                  {canSeeInvoice && (
+                                    <button
+                                      onClick={() => setSelectedInvoiceOrder(ord)}
+                                      className="rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100"
+                                    >
+                                      Invoice A4
+                                    </button>
+                                  )}
+
+                                  <a
+                                    href={`/track/${ord.id}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:bg-slate-100"
+                                    title="Buka Live Tracking"
+                                  >
+                                    <Eye className="h-3.5 w-3.5" />
+                                  </a>
+
+                                  {['owner', 'admin'].includes(currentRole) && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={() => setEditingOrder(ord)}
+                                        className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer"
+                                        title="Edit Rincian atau Hapus SPK"
+                                      >
+                                        <Edit3 className="h-3.5 w-3.5" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          if (confirm(`Yakin ingin MENGHAPUS PERMANEN SPK & Pesanan "${ord.spkNumber || ord.id}" (${ord.customerName})?\n\nPerhatian: Seluruh data SPK, Invoice, dan Laporan Keuangan (DP & Pelunasan Kas) terkait pesanan ini akan ikut terhapus permanen.`)) {
+                                            handleDeleteOrder(ord.id, ord.spkNumber);
+                                          }
+                                        }}
+                                        className="rounded-lg border border-red-200 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                                        title="Hapus Permanen SPK & Seluruh Data Terkait"
+                                      >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                      </button>
+                                    </>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          ));
+                        })()}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Kontrol Paginasi Tabel SPK A4 */}
+                {unifiedOrders.length > 0 && (
+                  <DataTablePagination
+                    currentPage={ordersA4Page}
+                    pageSize={ordersA4PageSize}
+                    totalItems={unifiedOrders.filter(
+                      (o) =>
+                        o.customerName.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
+                        o.spkNumber.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
+                        o.productType.toLowerCase().includes(orderSearchQuery.toLowerCase())
+                    ).length}
+                    onPageChange={setOrdersA4Page}
+                    onPageSizeChange={setOrdersA4PageSize}
+                    pageSizeOptions={[10, 25, 50, 100]}
+                    itemName="SPK"
+                    className="rounded-2xl border border-slate-200 mt-2"
+                  />
+                )}
+              </div>
+            )}
+
+            {/* TAB 5: GUDANG & BAHAN BAKU */}
+            {activeTab === 'inventory' && isAllowedTab && (
+              <InventoryWarehouseView
+                inventory={inventory as any}
+                orders={unifiedOrders}
+                onOpenCatalogManager={() => setIsCatalogManagerModalOpen(true)}
+                onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                onOpenFabricCalc={() => setIsFabricCalcModalOpen(true)}
+                onOpenBarcodeScanner={(orderId) => {
+                  setBarcodeTargetOrderId(orderId);
+                  setIsBarcodeModalOpen(true);
+                }}
+                onViewSpk={(ord) => {
+                  setSelectedSpkOrder(ord);
+                }}
+                onRefreshData={() => {
+                  loadDataFromDb(true);
+                }}
+              />
+            )}
+
+            {/* TAB: PENGELUARAN BELANJA PURCHASING */}
+            {activeTab === 'purchasing_expenses' && (
               <PurchasingShippingDedicatedDashboard
                 orders={unifiedOrders}
                 transactions={transactions}
                 onAddTransaction={handleAddExpense}
                 onUpdateTransaction={handleUpdateTransaction}
                 onDeleteTransaction={handleDeleteTransaction}
-                initialMainTab="OPERASIONAL"
+                initialMainTab="EXPENSES"
                 activeDashboardTab={activeTab}
                 currentRole={currentRole}
                 onAdvanceRelay={handleAdvanceRelay}
@@ -3939,2180 +4777,1330 @@ export default function ArmeyErpMainPage() {
                 }}
                 onTabChange={setActiveTab}
               />
-            ) : currentRole === 'content' ? (
-              <ContentCreatorDedicatedDashboard />
-            ) : currentRole === 'digital_marketing' ? (
-              <DigitalMarketingDedicatedDashboard />
-            ) : ['potong', 'sablon', 'bordir', 'jahit', 'finishing'].includes(currentRole) ? (
-              <DepartmentDedicatedDashboards
-                currentRole={currentRole}
-                orders={unifiedOrders}
-                onAdvanceRelay={handleAdvanceRelay}
-                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-                onOpenBarcodeScanner={(orderId) => {
-                  setBarcodeTargetOrderId(orderId);
-                  setIsBarcodeModalOpen(true);
-                }}
-              />
-            ) : (
-            <div className="space-y-6">
+            )}
 
-              {/* BILAH FILTER WAKTU KHUSUS ROLE MARKETING: HARIAN / MINGGUAN / BULANAN / TAHUNAN */}
-              {(currentRole as string) === 'marketing' && (
-                <div className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xs space-y-3">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-purple-700 text-white shadow-xs">
-                        <Filter className="h-4 w-4" />
+            {/* TAB MITRA ARMEY: MITRA PRODUKSI */}
+            {activeTab === 'mitra_produksi' && isAllowedTab && (
+              <ProductionPartnersView />
+            )}
+
+            {/* TAB MITRA ARMEY: MITRA SUPPLIER */}
+            {activeTab === 'mitra_supplier' && isAllowedTab && (
+              <SupplierPartnersView />
+            )}
+
+            {/* TAB 6: KEUANGAN, KAS BANK & ARUS KAS (Termasuk Sub-Menu Cash Flow, Accounting, Neraca, Utang Piutang & Job Costing SPK) */}
+            {(['finance', 'finance_cashflow', 'finance_accounting', 'finance_neraca', 'finance_neraca_saldo', 'finance_utang_piutang', 'finance_aset_tetap', 'finance_spk_costing'].includes(activeTab)) && isAllowedTab && (
+              <div className="space-y-4">
+                {['owner', 'admin', 'marketing'].includes(currentRole) && (
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-gradient-to-r from-amber-500/15 via-indigo-50/50 to-emerald-50/30 rounded-2xl border border-amber-300 shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 bg-amber-500 text-slate-950 font-black rounded-xl shadow-xs">
+                        <Target className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-slate-900">
-                          Filter Periode Penjualan Marketing
-                        </h4>
-                        <p className="text-[11px] text-slate-500">
-                          Periode Aktif: <b className="text-purple-900">{marketingPeriodLabel}</b>
-                        </p>
+                        <h4 className="font-black text-sm text-slate-900">Kalkulator HPP, Margin 20% & Laporan Komisi Marketing</h4>
+                        <p className="text-xs text-slate-600">Simulasi profit margin otomatis dengan batas aman 20%, komisi sales bertingkat, dan konfigurasi master HPP konveksi.</p>
                       </div>
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
-                        onClick={() => setMarketingTimeFilter('DAILY')}
-                        className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                          marketingTimeFilter === 'DAILY'
-                            ? 'bg-purple-700 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        type="button"
+                        onClick={() => setIsMarketingPriceSimulatorOpen(true)}
+                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-sm transition-all cursor-pointer active:scale-95"
                       >
-                        <span>Harian</span>
+                        Hitung Harga Jual
                       </button>
-
                       <button
-                        onClick={() => setMarketingTimeFilter('WEEKLY')}
-                        className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                          marketingTimeFilter === 'WEEKLY'
-                            ? 'bg-purple-700 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
+                        type="button"
+                        onClick={() => setIsHppModalOpen(true)}
+                        className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all cursor-pointer active:scale-95"
                       >
-                        <span>Mingguan</span>
-                      </button>
-
-                      <button
-                        onClick={() => setMarketingTimeFilter('MONTHLY')}
-                        className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                          marketingTimeFilter === 'MONTHLY'
-                            ? 'bg-purple-700 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <span>Bulan Ini</span>
-                      </button>
-
-                      <button
-                        onClick={() => setMarketingTimeFilter('LAST_MONTH')}
-                        className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                          marketingTimeFilter === 'LAST_MONTH'
-                            ? 'bg-purple-700 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <span>Bulan Lalu</span>
-                      </button>
-
-                      <button
-                        onClick={() => setMarketingTimeFilter('YEARLY')}
-                        className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                          marketingTimeFilter === 'YEARLY'
-                            ? 'bg-purple-700 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <span>Tahunan</span>
+                        Buka Kalkulator & Master HPP
                       </button>
                     </div>
                   </div>
-
-                  {/* Target Pacing Progress Bar */}
-                  <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-white space-y-2 shadow-xs">
-                    <div className="flex items-center justify-between text-xs">
-                      <div>
-                        <span className="text-[11px] font-bold text-purple-300 uppercase tracking-wider block">
-                          Target Kuota Sales ({marketingTimeFilter})
-                        </span>
-                        <div className="flex items-baseline gap-2 mt-0.5">
-                          <span className="text-xl font-bold text-white font-mono">{formatRupiah(marketingPeriodOmzet)}</span>
-                          <span className="text-xs text-slate-400 font-mono">dari {formatRupiah(marketingPeriodTarget)}</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block">Capaian</span>
-                        <span className="text-lg font-bold text-emerald-400 font-mono">{marketingTargetPercent}%</span>
-                      </div>
-                    </div>
-                    <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                      <div
-                        className="bg-purple-500 h-full rounded-full transition-all duration-500"
-                        style={{ width: `${Math.min(100, marketingTargetPercent)}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* KPI Cards Grid (HANYA DITAMPILKAN JIKA MEMILIKI HAK AKSES KEUANGAN) */}
-              {canSeeInvoice ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {/* 1. Total Pemasukan / Omset Sesuai Filter */}
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        {(currentRole as string) === 'marketing' ? `Omset (${marketingTimeFilter})` : 'Total Pemasukan (Omset)'}
-                      </span>
-                      <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 border border-emerald-100">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 tabular-nums tracking-tight">
-                      {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodOmzet : totalIncome)}
-                    </h3>
-                    <p className="text-[11px] text-emerald-700 font-semibold mt-1 flex items-center gap-1">
-                      <span>•</span>
-                      <span>{(currentRole as string) === 'marketing' ? `${marketingFilteredOrders.length} Pesanan Closing` : 'DP & Pelunasan Pesanan Aktif'}</span>
-                    </p>
-                  </div>
-
-                  {/* 2. Kas Masuk / DP Terverifikasi (Laba Bersih Dirahasiakan untuk Non-Owner) */}
-                  <div className="rounded-2xl border border-purple-200/80 bg-purple-50/30 p-5 shadow-xs transition-all hover:border-purple-300">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-purple-900 uppercase tracking-wider">
-                        Kas Masuk (DP & Pelunasan)
-                      </span>
-                      <div className="rounded-xl bg-purple-100/80 p-2 text-purple-700 border border-purple-200">
-                        <Sparkles className="h-4 w-4" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-purple-950 mt-1.5 tabular-nums tracking-tight">
-                      {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodCashIncome : totalIncome)}
-                    </h3>
-                    <p className="text-[11px] text-purple-800 font-semibold mt-1 flex items-center gap-1">
-                      <span>•</span>
-                      <span>Pembayaran masuk tervalidasi</span>
-                    </p>
-                  </div>
-
-                  {/* 3. Piutang Pelanggan */}
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        Piutang Pelanggan (Sisa DP)
-                      </span>
-                      <div className="rounded-xl bg-amber-50 p-2 text-amber-600 border border-amber-100">
-                        <Clock className="h-4 w-4" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-amber-950 mt-1.5 tabular-nums tracking-tight">
-                      {formatRupiah((currentRole as string) === 'marketing' ? marketingPeriodPiutang : totalPiutang)}
-                    </h3>
-                    <p className="text-[11px] text-amber-700 font-semibold mt-1 flex items-center gap-1">
-                      <span>•</span>
-                      <span>Wajib lunas sebelum pengiriman</span>
-                    </p>
-                  </div>
-
-                  {/* 4. SPK Produksi Aktif */}
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-slate-300">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        {(currentRole as string) === 'marketing' ? 'Order Periode Ini' : 'Total Pesanan Aktif'}
-                      </span>
-                      <div className="rounded-xl bg-slate-100 p-2 text-slate-700 border border-slate-200">
-                        <Layers className="h-4 w-4" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 tabular-nums tracking-tight">
-                      {(currentRole as string) === 'marketing' ? `${marketingFilteredOrders.length} Order` : `${activeOrdersCount} Order`}
-                    </h3>
-                    <p className="text-[11px] text-slate-600 font-medium mt-1 flex items-center gap-1">
-                      <span>•</span>
-                      <span>{(currentRole as string) === 'marketing' ? `Aktif pada periode ${marketingTimeFilter.toLowerCase()}` : 'Sedang berjalan di alur estafet'}</span>
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-slate-600">
-                    <Lock className="h-4 w-4 text-slate-400" />
-                    <span>Metrik Finansial (Omset & Piutang) hanya ditampilkan untuk <b>Owner, Keuangan & Marketing</b>. Data Laba Bersih dirahasiakan khusus <b>Owner</b>.</span>
-                  </div>
-                  <span className="font-bold text-indigo-700">SPK Aktif: {activeOrdersCount} Pesanan</span>
-                </div>
-              )}
-
-              {/* PUSAT PERINTAH & NOTIFIKASI TUGAS OTOMATIS SESUAI ROLE */}
-              <DepartmentActionCommandCenter
-                orders={unifiedOrders}
-                currentRole={currentRole}
-                onAdvanceRelay={handleAdvanceRelay}
-                onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-                onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-                onOpenBarcodeScanner={(orderId) => {
-                  setBarcodeTargetOrderId(orderId);
-                  setIsBarcodeModalOpen(true);
-                }}
-              />
-
-              {/* Recent Orders List Table */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-slate-900">Pesanan Masuk Terbaru</h3>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {canSeeInvoice && (
-                      <button
-                        onClick={() => setIsOrderModalOpen(true)}
-                        className="flex items-center gap-1.5 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 px-3 py-1.5 rounded-xl shadow-xs transition-all active:scale-[0.99] cursor-pointer"
-                      >
-                        <Plus className="h-4 w-4" />
-                        <span>Buat Order Baru</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
-                      <tr>
-                        <th className="p-3">No. SPK</th>
-                        <th className="p-3">Klien / Brand</th>
-                        <th className="p-3">Item Produk</th>
-                        <th className="p-3 text-center">Qty</th>
-                        {canSeeInvoice && <th className="p-3 text-right">Nilai Order</th>}
-                        <th className="p-3 text-center">Posisi Estafet</th>
-                        <th className="p-3 text-right">Dokumen A4</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {unifiedOrders.slice(0, 6).map((ord) => (
-                        <tr key={ord.id} className="hover:bg-slate-50/60">
-                          <td className="p-3 font-mono font-bold text-armey-900">{ord.spkNumber}</td>
-                          <td className="p-3 font-semibold text-slate-800">
-                            {ord.customerName}
-                            <span className="block text-[11px] text-slate-400 font-normal">
-                              {ord.organization || 'Pribadi'}
-                            </span>
-                          </td>
-                          <td className="p-3 text-slate-600">
-                            {ord.productType}
-                            <span className="block text-[10px] text-slate-400">
-                              {ord.fabricType} ({ord.fabricColor})
-                            </span>
-                          </td>
-                          <td className="p-3 text-center font-bold">{ord.totalQty} pcs</td>
-                          {canSeeInvoice && (
-                            <td className="p-3 text-right font-mono font-bold text-slate-900">
-                              {formatRupiah(ord.totalPrice)}
-                            </td>
-                          )}
-                          <td className="p-3 text-center">
-                            {renderStageBadge(ord.productionStatus, getProductionCategory(ord))}
-                          </td>
-                          <td className="p-3 text-right">
-                            <div className="flex items-center justify-end gap-1.5">
-                              <button
-                                onClick={() => setSelectedSpkOrder(ord)}
-                                className="rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-                                title="Download / Print SPK Workshop Format A4"
-                              >
-                                <FileText className="h-3 w-3" />
-                                <span>SPK A4</span>
-                              </button>
-                              {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
-                                <button
-                                  onClick={() => setSelectedShippingOrder(ord)}
-                                  className="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 px-2 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-                                  title="Cetak Label Resi Thermal 10x15cm"
-                                >
-                                  <Truck className="h-3 w-3" />
-                                  <span>Resi</span>
-                                </button>
-                              )}
-                              {canSeeInvoice && (
-                                <button
-                                  onClick={() => setSelectedInvoiceOrder(ord)}
-                                  className="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 px-2 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-                                >
-                                  Invoice
-                                </button>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                )}
+                <ComprehensiveFinanceSuite
+                  currentRole={currentRole}
+                  transactions={transactions}
+                  orders={unifiedOrders}
+                  inventory={inventory}
+                  onAddTransaction={handleAddExpense}
+                  onUpdateTransaction={handleUpdateTransaction}
+                  onDeleteTransaction={handleDeleteTransaction}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                  onRefreshTransactions={loadDataFromDb}
+                  initialTab={
+                    activeTab === 'finance_cashflow' ? 'cash_flow' :
+                      activeTab === 'finance_accounting' ? 'accounting' :
+                        activeTab === 'finance_neraca' ? 'neraca' :
+                          activeTab === 'finance_neraca_saldo' ? 'neraca_saldo' :
+                            activeTab === 'finance_utang_piutang' ? 'utang_piutang' :
+                              activeTab === 'finance_aset_tetap' ? 'aset_tetap' :
+                                activeTab === 'finance_spk_costing' ? 'spk_costing' :
+                                  'buku_kas'
+                  }
+                />
               </div>
-            </div>
-            )
-          )}
+            )}
 
-          {/* TAB 2: RANTAI ESTAFET DIVISI (THE PIPELINE) */}
-          {activeTab === 'relay' && (
-            <DepartmentRelayPipeline
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              inventory={inventory as any}
-              onAdvanceRelay={handleAdvanceRelay}
-              onSaveProgressPhotos={handleSaveProgressPhotos}
-              onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onOpenBarcodeScanner={(orderId) => {
-                setBarcodeTargetOrderId(orderId);
-                setIsBarcodeModalOpen(true);
-              }}
-              onOpenEditOrder={(ord) => setEditingOrder(ord)}
-            />
-          )}
+            {/* TAB: PEMBUAT INVOICE MANUAL (4 PILIHAN TEMPLATE) */}
+            {activeTab === 'finance_invoice' && isAllowedTab && (
+              <ManualInvoiceManagerView
+                currentRole={currentRole}
+                onNavigateTab={(tab) => setActiveTab(tab as ActiveTab)}
+              />
+            )}
 
-          {/* TAB RUANG PRODUKSI (ALOKASI SPK, TUKANG, TARGET HARI & ONGKOS SINKRON SABTUAN) */}
-          {activeTab === 'ruang_produksi' && (
-            <ProductionFloorCommandView
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              onNavigateToPayroll={() => {
-                setActiveTab('hr_payroll');
-                setPayrollSubTab('BORONGAN_WEEKLY');
-              }}
-              onOpenWorkerPayslip={(workerName, saturdayDate) => {
-                const satDate = saturdayDate || selectedSaturdayDate;
-                const summary = calculateWeeklyBoronganSummary(workerName, satDate);
-                const officialList = getOfficialEmployees();
-                const matchedEmp = officialList.find(e => e.fullName.toLowerCase() === workerName.toLowerCase());
-                
-                setSelectedPayslipEmp({
-                  id: matchedEmp?.id || `ARM-BOR-${Date.now()}`,
-                  name: workerName,
-                  role: matchedEmp?.position || 'Penjahit & Meja Potong Borongan',
-                  division: matchedEmp?.division || 'produksi',
-                  phone: matchedEmp?.phone || '-',
-                  address: matchedEmp?.address || 'Bandung, Jawa Barat',
-                  nik: matchedEmp?.nik || '-',
-                  bankName: matchedEmp?.bankName || 'BCA',
-                  bankAccount: matchedEmp?.bankAccount || '-',
-                  bankHolder: matchedEmp?.bankHolder || workerName,
-                  contractDuration: matchedEmp?.contractDuration || 'Tenaga Borongan Sabtuan',
-                  baseSalary: 0,
-                  salaryType: 'BORONGAN',
-                  isBorongan: true,
-                  saturdayPeriodDate: satDate,
-                  workDays: summary.records.length > 0 ? 6 : 0,
-                  mealAllowancePerDay: 0,
-                  overtimeHours: 0,
-                  overtimePay: 0,
-                  cashbon: summary.totalKasbonDeduction,
-                  notes: `Upah Borongan Sabtuan Periode ${formatSaturdayDisplay(satDate)}. Total: ${summary.totalPcs} Pcs dari ${summary.totalSpkCount} SPK.`,
-                });
-              }}
-              onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
-            />
-          )}
+            {/* TAB: PENGAJUAN LEMBUR, REIMBURSE & KASBON (UNIVERSAL SEMUA KARYAWAN) */}
+            {['hr_overtime', 'hr_reimburse', 'hr_kasbon'].includes(activeTab) && isAllowedTab && (
+              <EmployeeRequestsSuite
+                currentRole={currentRole}
+                currentEmployee={currentEmployee}
+                initialTab={activeTab === 'hr_overtime' ? 'overtime' : activeTab === 'hr_reimburse' ? 'reimburse' : 'kasbon'}
+                orders={unifiedOrders}
+              />
+            )}
 
-          {/* TAB: TABEL PROGRES PRODUKSI (NOTION SPREADSHEET STYLE - BACKGROUND PUTIH) */}
-          {activeTab === 'production' && (
-            <ProductionSpreadsheetTable
-              orders={unifiedOrders}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onAdvanceRelay={handleAdvanceRelay}
-              onUpdateResi={(orderId, courier, tracking) => {
-                const target = unifiedOrders.find((o) => o.id === orderId);
-                if (target) {
-                  handleUpdateOrder({
-                    ...target,
-                    courier,
-                    shippingCourier: courier as any,
-                    trackingNumber: tracking,
-                    shippingTrackingNumber: tracking,
-                    productionStatus: tracking ? 'COMPLETED' : target.productionStatus,
-                  });
-                }
-              }}
-              onOpenNewOrder={() => setIsOrderModalOpen(true)}
-              onOpenRelay={() => setActiveTab('relay')}
-              onOpenCalendar={() => setActiveTab('production_calendar')}
-            />
-          )}
-
-          {/* TAB: KANBAN JADWAL & ANTREAN PRODUKSI */}
-          {activeTab === 'production_schedule' && (
-            <ProductionScheduleKanban
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              onUpdateOrder={handleUpdateOrder}
-              onDeleteOrder={handleDeleteOrder}
-              onSaveNewOrder={handleSaveNewOrder}
-              onOpenNewOrder={() => setIsOrderModalOpen(true)}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-              onOpenRelay={() => setActiveTab('relay')}
-              onOpenCalendar={() => setActiveTab('production_calendar')}
-              onOpenCommandFloor={() => setActiveTab('ruang_produksi')}
-            />
-          )}
-
-          {/* TAB 3: KALENDER DEADLINE PRODUKSI */}
-          {activeTab === 'production_calendar' && (
-            <ProductionCalendarView
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
-              onOpenRelay={() => setActiveTab('relay')}
-            />
-          )}
-
-          {/* TAB: STUDIO TIM DESAIN (PANTAU KERJAAN & TASK NON-MOCKUP) */}
-          {activeTab === 'design_studio' && (
-            <DesignWorkspaceView
-              orders={unifiedOrders}
-              currentRole={currentRole}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onOpenRelay={() => setActiveTab('relay')}
-            />
-          )}
-
-          {/* TAB 4: LIVE TRACKING KONSUMEN & FOTO BUKTI PRODUKSI */}
-          {activeTab === 'tracking' && (
-            <OrderTrackingInspector
-              orders={unifiedOrders}
-              onAddProgressPhoto={handleAddProgressPhoto}
-            />
-          )}
-
-          {/* TAB 5: PESANAN & INVOICE */}
-          {activeTab === 'orders' && (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-black tracking-tight text-slate-900">
-                    Daftar Pesanan & Dokumen A4 (SPK & Invoice)
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    {canSeeInvoice
-                      ? 'Kelola pemesanan, unduh Invoice DP dan SPK produksi dalam format cetak standar A4'
-                      : 'Data Surat Perintah Kerja (SPK) teknis untuk kebutuhan lantai workshop konveksi'}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  {/* Salin Link Form Order Mandiri Konsumen */}
-                  <button
-                    onClick={handleCopyClientLink}
-                    className="flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-2 text-xs font-bold shadow-xs transition-all"
-                    title="Salin tautan formulir pemesanan mandiri untuk diberikan kepada klien"
-                  >
-                    {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-indigo-600" />}
-                    <span>{copiedLink ? 'Link Tersalin!' : 'Salin Link Konsumen'}</span>
-                  </button>
-
-                  {/* Share Link via WhatsApp (Hanya Owner, Admin, Marketing) */}
-                  {['owner', 'admin', 'marketing'].includes(currentRole) && (
+            {/* TAB 7: SDM, PRESENSI VERMUK & PAYROLL SLIP GAJI */}
+            {activeTab === 'hr_payroll' && isAllowedTab && (
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-black tracking-tight text-slate-900">
+                      SDM, Presensi Vermuk & Payroll Slip Gaji
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Sistem penggajian bulanan staf kantor dan upah borongan sabtuan tukang jahit & meja potong
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
                     <button
-                      onClick={handleShareClientLinkWa}
-                      className="flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
-                      title="Buka WhatsApp & bagikan link form order ke pelanggan"
+                      onClick={() => setIsAttendanceModalOpen(true)}
+                      className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 transition-colors"
                     >
-                      <Share2 className="h-4 w-4 text-emerald-600" />
-                      <span>Kirim Link WA</span>
+                      <UserCheck className="h-4 w-4 text-emerald-600" />
+                      <span>Absensi Vermuk & GPS</span>
                     </button>
-                  )}
+                  </div>
+                </div>
 
-                  {/* Tombol Unduh Backup Database (Hanya Owner & Admin) */}
-                  {['owner', 'admin'].includes(currentRole) && (
-                    <a
-                      href="/api/backup?token=ARMEY_OWNER_SECURE_KEY_2026"
-                      download
-                      className="flex items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
-                      title="Unduh seluruh data cadangan database (JSON snapshot) ke komputer"
-                    >
-                      <Download className="h-4 w-4 text-sky-600" />
-                      <span>Backup Data</span>
-                    </a>
-                  )}
-
-                  {/* Tombol Master Bersihkan Data Bawaan (Hanya Owner) */}
-                  {currentRole === 'owner' && unifiedOrders.length > 0 && (
+                {/* SUB-TAB SWITCHER: GAJI BULANAN STAF VS UPAH BORONGAN SABTUAN */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2">
+                  <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                     <button
                       type="button"
-                      onClick={handleMasterCleanSlate}
-                      className="flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
-                      title="Hapus seluruh data bawaan dan mulai dari nol"
+                      onClick={() => setPayrollSubTab('MONTHLY')}
+                      className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${payrollSubTab === 'MONTHLY'
+                        ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
-                      <Trash2 className="h-4 w-4 text-rose-600" />
-                      <span>Kosongkan Semua Data</span>
+                      <Users className="h-4 w-4 text-indigo-600" />
+                      <span>Gaji Bulanan & Harian (Staf & Manajemen)</span>
                     </button>
-                  )}
-
-                  {/* Tombol Input Order Internal */}
-                  {canSeeInvoice && (
                     <button
-                      onClick={() => setIsOrderModalOpen(true)}
-                      className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-armey-800 to-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
+                      type="button"
+                      onClick={() => setPayrollSubTab('BORONGAN_WEEKLY')}
+                      className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${payrollSubTab === 'BORONGAN_WEEKLY'
+                        ? 'bg-white text-indigo-900 shadow-xs ring-1 ring-indigo-300'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                    >
+                      <Scissors className="h-4 w-4 text-indigo-600" />
+                      <span>Upah Borongan Sabtuan (Tukang Jahit & Meja Potong)</span>
+                      <span className="rounded-full bg-indigo-100 text-indigo-800 text-[10px] px-2 py-0.5 font-bold">
+                        Sabtuan
+                      </span>
+                    </button>
+                  </div>
+
+                  {payrollSubTab === 'BORONGAN_WEEKLY' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingBoronganRecord(null);
+                        setBoronganForm({
+                          employeeName: boronganWorkersList[0]?.fullName || 'Pak Engkas',
+                          spkNumber: unifiedOrders[0]?.spkNumber || '',
+                          customerName: unifiedOrders[0]?.customerName || '',
+                          itemModel: unifiedOrders[0]?.itemModel || 'Kemeja PDH / PDL / Korsa Seragam',
+                          workType: 'JAHIT',
+                          workTypeLabel: 'Jahit Rakit Kemeja (Full)',
+                          qtyPcs: unifiedOrders[0]?.totalQuantity || 10,
+                          ratePerPcs: 15000,
+                          notes: '',
+                          workDate: new Date().toISOString().slice(0, 10),
+                        });
+                        setIsBoronganModalOpen(true);
+                      }}
+                      className="flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
                     >
                       <Plus className="h-4 w-4" />
-                      <span>Order Baru (Kalkulator Otomatis)</span>
+                      <span>+ Catat Hasil Jahit / Cutting</span>
                     </button>
                   )}
                 </div>
-              </div>
 
-              {/* Search & Filter */}
-              <div className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-200">
-                <Search className="h-4 w-4 text-slate-400 ml-2" />
-                <input
-                  type="text"
-                  placeholder="Cari berdasarkan nama customer, nomor SPK, atau jenis kain..."
-                  value={orderSearchQuery}
-                  onChange={(e) => setOrderSearchQuery(e.target.value)}
-                  className="w-full text-xs bg-transparent focus:outline-none text-slate-800"
-                />
-              </div>
-
-              {/* Orders Table dengan Sticky Header */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
-                <div className="overflow-x-auto overflow-y-auto max-h-[580px] relative scrollbar-thin">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead className="sticky top-0 z-20 shadow-xs">
-                      <tr className="sticky top-0 z-20 bg-indigo-100 text-indigo-950 uppercase tracking-wider border-b border-indigo-200 font-bold">
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3">No. SPK & Ref</th>
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3">Nama Pelanggan</th>
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3">Produk & Bahan</th>
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Matrix Qty</th>
-                        {canSeeInvoice && <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Total & DP</th>}
-                        {currentRole === 'owner' && (
-                          <>
-                            <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">HPP & Biaya Riil</th>
-                            <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Margin</th>
-                            <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Komisi Sales</th>
-                          </>
-                        )}
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Posisi Alur</th>
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-center">Tenggat Waktu</th>
-                        <th className="sticky top-0 z-20 bg-indigo-100 p-3 text-right">Dokumen A4</th>
-                      </tr>
-                    </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {unifiedOrders.length === 0 ? (
-                      <tr>
-                        <td colSpan={currentRole === 'owner' ? (canSeeInvoice ? 11 : 10) : (canSeeInvoice ? 8 : 7)} className="text-center py-12">
-                          <div className="max-w-md mx-auto space-y-2">
-                            <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
-                              <CheckCircle2 className="h-6 w-6" />
-                            </div>
-                            <p className="text-sm font-bold text-slate-800">Database Bersih & Siap Digunakan</p>
-                            <p className="text-xs text-slate-500">
-                              Belum ada data pesanan/SPK aktif. Klik tombol <b className="text-indigo-600 font-bold">&quot;Order Baru&quot;</b> di kanan atas untuk mulai menginput data produksi nyata Anda.
-                            </p>
+                {/* VIEW 1: GAJI BULANAN & HARIAN (STAF & MANAJEMEN) */}
+                {payrollSubTab === 'MONTHLY' && (
+                  <div className="space-y-6">
+                    {/* 6 KARTU EKSEKUTIF RINGKASAN PAYROLL & TOTAL GAJI */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                      {/* 1. Total Gaji Karyawan */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-blue-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Gaji Karyawan</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+                            <Users className="h-4 w-4" />
                           </div>
-                        </td>
-                      </tr>
-                    ) : (() => {
-                      const filteredList = unifiedOrders.filter(
-                        (o) =>
-                          o.customerName.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
-                          o.spkNumber.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
-                          o.productType.toLowerCase().includes(orderSearchQuery.toLowerCase())
-                      );
+                        </div>
+                        <div className="text-lg font-black text-slate-900 tracking-tight font-mono">
+                          {formatRupiah(payrollSummary.totalGajiPokokDanMakan)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-slate-500 font-medium">
+                          <span className="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">Pokok + Makan</span>
+                          <span className="truncate">{payrollSummary.totalEmployeesCount} Orang</span>
+                        </div>
+                      </div>
 
-                      if (filteredList.length === 0) {
-                        return (
-                          <tr>
-                            <td colSpan={currentRole === 'owner' ? (canSeeInvoice ? 11 : 10) : (canSeeInvoice ? 8 : 7)} className="text-center py-8 text-slate-400">
-                              Tidak ditemukan pesanan dengan kata kunci &quot;{orderSearchQuery}&quot;
-                            </td>
-                          </tr>
-                        );
-                      }
+                      {/* 2. Total Bonus Siap Cair */}
+                      <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 shadow-xs hover:border-emerald-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Bonus Siap Cair</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200">
+                            <CheckCircle2 className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-lg font-black text-emerald-700 tracking-tight font-mono">
+                          +{formatRupiah(payrollSummary.totalBonusCair)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-emerald-700 font-medium truncate">
+                          <span className="bg-emerald-100/80 px-1.5 py-0.5 rounded font-bold">Lunas 100%</span>
+                          <span>SPK, Desain, Press, KPI</span>
+                        </div>
+                      </div>
 
-                      const start = (ordersA4Page - 1) * ordersA4PageSize;
-                      const paginatedList = ordersA4PageSize >= 999999 ? filteredList : filteredList.slice(start, start + ordersA4PageSize);
+                      {/* 3. Total Bonus Pending */}
+                      <div className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 shadow-xs hover:border-amber-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">Bonus Pending</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-200">
+                            <Clock className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-lg font-black text-amber-700 tracking-tight font-mono">
+                          {formatRupiah(payrollSummary.totalBonusPending)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-amber-700 font-medium truncate">
+                          <span className="bg-amber-100/80 px-1.5 py-0.5 rounded font-bold">Tertahan</span>
+                          <span>Tunggu pelunasan SPK</span>
+                        </div>
+                      </div>
 
-                      return paginatedList.map((ord) => (
-                          <tr key={ord.id} className="hover:bg-slate-50/60">
-                          <td className="p-3">
-                            <span className="font-mono font-bold text-armey-900 block">{ord.spkNumber}</span>
-                            <span className="font-mono text-[10px] text-slate-400">{ord.quotationNumber}</span>
-                          </td>
-                          <td className="p-3">
-                            <span className="font-bold text-slate-900 block">{ord.customerName}</span>
-                            {(ord.customerSchoolOrCompany || ord.organization) && (ord.customerSchoolOrCompany !== '-' && ord.organization !== '-') && (
-                              <span className="text-[10px] text-slate-500 font-semibold block leading-tight">
-                                {ord.customerSchoolOrCompany || ord.organization}
+                      {/* 4. Total Upah Lembur */}
+                      <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-4 shadow-xs hover:border-indigo-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800">Total Upah Lembur</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-200">
+                            <Sparkles className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-lg font-black text-indigo-700 tracking-tight font-mono">
+                          +{formatRupiah(payrollSummary.totalOvertimePay)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-indigo-700 font-medium truncate">
+                          <span className="bg-indigo-100/80 px-1.5 py-0.5 rounded font-bold">{payrollSummary.totalOvertimeHours} Jam</span>
+                          <span>Resmi Disetujui</span>
+                        </div>
+                      </div>
+
+                      {/* 5. Total Potongan Absen Telat */}
+                      <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 shadow-xs hover:border-rose-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">Potongan Denda Absen</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-700 border border-rose-200">
+                            <AlertTriangle className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-lg font-black text-rose-700 tracking-tight font-mono">
+                          -{formatRupiah(payrollSummary.totalLateDeductions)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-rose-700 font-medium truncate">
+                          <span className="bg-rose-100/80 px-1.5 py-0.5 rounded font-bold">{payrollSummary.totalLateMinutes} Mnt</span>
+                          <span>Blok 15 Menit + Alpa/Izin</span>
+                        </div>
+                      </div>
+
+                      {/* 6. Total Keseluruhan Gaji yang Harus Ditransfer */}
+                      <div className="rounded-2xl border border-slate-900 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-4 shadow-md text-white hover:shadow-indigo-950/20 transition-all ring-1 ring-white/10">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Total Siap Ditransfer</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <Wallet className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-lg font-black text-white tracking-tight font-mono">
+                          {formatRupiah(payrollSummary.totalNetTransfer)}
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between text-[10px] text-emerald-300 font-bold truncate">
+                          <span className="bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">Grand Total Net</span>
+                          <span className="text-slate-400 font-normal">{payrollSummary.totalEmployeesCount} Karyawan</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Employee Payroll Table */}
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <h3 className="text-sm font-bold text-slate-900">
+                            Daftar Penggajian & Slip Gaji Karyawan Workshop
+                          </h3>
+                          <p className="text-[11px] text-slate-500">
+                            Perhitungan otomatis gaji kehadiran, lembur, bonus SPK, dan kasbon sesuai periode bulan terpilih.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-bold text-slate-600">Filter Periode Bulan:</span>
+                          <input
+                            type="month"
+                            value={payrollSelectedMonth}
+                            onChange={(e) => {
+                              if (e.target.value) setPayrollSelectedMonth(e.target.value);
+                            }}
+                            className="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-bold text-indigo-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setPayrollSelectedMonth(new Date().toISOString().slice(0, 7))}
+                            className={`text-xs font-bold px-2.5 py-1.5 rounded-xl border transition-colors cursor-pointer ${payrollSelectedMonth === new Date().toISOString().slice(0, 7)
+                              ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
+                              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                              }`}
+                          >
+                            Bulan Ini
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
+                            <tr>
+                              <th className="p-3">Nama Karyawan</th>
+                              <th className="p-3">Divisi / Role</th>
+                              <th className="p-3 text-center">Hari Hadir</th>
+                              <th className="p-3 text-center">Jam Lembur (Rp 15k/j)</th>
+                              <th className="p-3 text-right">Gaji Pokok</th>
+                              <th className="p-3 text-right">Komisi SPK</th>
+                              <th className="p-3 text-right">Potongan Kasbon</th>
+                              <th className="p-3 text-right">Estimasi Gaji Bersih</th>
+                              <th className="p-3 text-right">Slip Gaji</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {monthlyEmployeesList.map((emp) => {
+                              // Helper pencocokan ID atau Nama Karyawan
+                              const isEmpMatch = (targetId?: string, targetName?: string) => {
+                                if (targetId && emp.id && targetId.trim().toLowerCase() === emp.id.trim().toLowerCase()) return true;
+                                if (!targetName || !emp.fullName) return false;
+                                const n1 = targetName.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                const n2 = emp.fullName.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                return n1 === n2 || n1.includes(n2) || n2.includes(n1);
+                              };
+
+                              const currentYearMonth = payrollSelectedMonth;
+
+                              // Filter absensi HANYA untuk bulan berjalan dan cocok dengan karyawan
+                              const empAttendances = recentAttendances.filter((att) => {
+                                if (!isEmpMatch(att.employeeId, att.employeeName)) return false;
+                                const d = String(att.date || '');
+                                return !d || d.startsWith(currentYearMonth);
+                              });
+
+                              // Kelompokkan per tanggal unik untuk menghitung hari kerja riil dan absensi masuk pertama
+                              const attendancesByDate = new Map<string, any[]>();
+                              empAttendances.forEach((att) => {
+                                const dt = att.date || 'default';
+                                if (!attendancesByDate.has(dt)) {
+                                  attendancesByDate.set(dt, []);
+                                }
+                                attendancesByDate.get(dt)!.push(att);
+                              });
+
+                              // Hari Masuk: jumlah tanggal unik di mana karyawan hadir / masuk
+                              const workDays = attendancesByDate.size || empAttendances.filter((att) => att.type !== 'OUT').length;
+                              const mealTotal = (emp.mealAllowancePerDay || 8500) * workDays;
+                              const {
+                                computedBaseSalary: baseSalary,
+                                totalWorkingDays,
+                                isProrated,
+                              } = calculateProratedBaseSalary(
+                                emp.baseSalary,
+                                workDays,
+                                payrollSelectedMonth,
+                                emp.isDaily,
+                                emp.dailyRate || 85000
+                              );
+
+                              // Hitung keterlambatan HANYA dari absen masuk pertama (IN) tiap hari kerja sesuai Skema Resmi Blok 15 Menit
+                              let lateMinutes = 0;
+                              let lateDeduction = 0;
+                              attendancesByDate.forEach((dayAtts) => {
+                                const inAtt = dayAtts.find((a) => a.type === 'IN') || dayAtts[0];
+                                if (inAtt && inAtt.type !== 'OUT') {
+                                  const directPenalty = typeof inAtt.latePenalty === 'number' ? inAtt.latePenalty : undefined;
+                                  const directMinutes = typeof inAtt.lateMinutes === 'number' ? inAtt.lateMinutes : undefined;
+
+                                  if (directPenalty !== undefined) {
+                                    const isLate = inAtt.isLate ?? (directPenalty > 0 || (directMinutes && directMinutes > 0));
+                                    if (isLate) {
+                                      lateMinutes += (directMinutes !== undefined ? directMinutes : (inAtt.time ? calculateOfficialLatePenalty(inAtt.time, 'IN').lateMinutes : 0));
+                                      lateDeduction += directPenalty;
+                                    }
+                                  } else {
+                                    const penaltyRes = calculateOfficialLatePenalty(inAtt.time || '08:00', 'IN');
+                                    if (penaltyRes.isLate) {
+                                      lateMinutes += penaltyRes.lateMinutes;
+                                      lateDeduction += penaltyRes.fineAmount;
+                                    }
+                                  }
+                                }
+                              });
+
+                              const alphaDays = empAttendances.filter((att) => att.status === 'ALFA').length;
+                              const izinDays = empAttendances.filter((att) => att.status === 'IZIN').length;
+                              const sickWithoutCertDays = empAttendances.filter((att) => att.status === 'SAKIT_TANPA_SKD').length;
+                              const totalDeductions = lateDeduction + (alphaDays * 70000) + (izinDays * 50000) + (sickWithoutCertDays * 30000);
+
+                              // Sinkronisasi Pengajuan Lembur Terverifikasi / Disetujui (APPROVED / DISBURSED) Periode Bulan Berjalan
+                              const empApprovedOvertimes = (overtimeRequests || []).filter((r: any) => {
+                                if (!['APPROVED', 'VERIFIED', 'DISBURSED'].includes(r.status)) return false;
+                                if (!isEmpMatch(r.employeeId, r.employeeName)) return false;
+                                const rDate = String(r.date || r.createdAt || '');
+                                return !rDate || rDate.startsWith(currentYearMonth);
+                              });
+                              const overtimeHours = Number(
+                                empApprovedOvertimes.reduce((sum: number, r: any) => sum + (Number(r.totalHours) || 0), 0).toFixed(1)
+                              );
+                              const overtimePay = empApprovedOvertimes.reduce((sum: number, r: any) => {
+                                const est = Number(r.totalEstimatedPay);
+                                if (!isNaN(est) && est > 0) return sum + est;
+                                const hrs = Number(r.totalHours) || 0;
+                                const rate = Number(r.ratePerHour) || 15000;
+                                return sum + (hrs * rate);
+                              }, 0);
+
+                              // Sinkronisasi Potongan Kasbon Terverifikasi / Disetujui (APPROVED / VERIFIED)
+                              const empApprovedKasbons = (kasbonRequests || []).filter((k: any) => {
+                                if (!['APPROVED', 'VERIFIED'].includes(k.status)) return false;
+                                return isEmpMatch(k.employeeId, k.employeeName);
+                              });
+                              const kasbonAmount = empApprovedKasbons.reduce((sum: number, k: any) => {
+                                const rem = Number(k.remainingBalance !== undefined ? k.remainingBalance : k.amount);
+                                return sum + (isNaN(rem) ? 0 : rem);
+                              }, 0);
+
+                              // Sinkronisasi Klaim Reimbursement yang BELUM Dicairkan (Semua pengajuan yang belum dicairkan terpisah: status !== 'DISBURSED' dan !== 'REJECTED')
+                              const empApprovedReimburse = (reimburseRequests || []).filter((rmb: any) => {
+                                if (rmb.status === 'DISBURSED' || rmb.status === 'REJECTED') return false;
+                                if (!isEmpMatch(rmb.employeeId, rmb.employeeName)) return false;
+                                const rDate = String(rmb.date || rmb.createdAt || '');
+                                return !rDate || rDate.startsWith(currentYearMonth);
+                              });
+                              const reimburseAmount = empApprovedReimburse.reduce((sum: number, rmb: any) => sum + (Number(rmb.amount) || 0), 0);
+
+                              // Reimbursement yang SUDAH dicairkan / ditransfer sebelumnya (tidak menambah take home pay slip gaji)
+                              const empDisbursedReimburse = (reimburseRequests || []).filter((rmb: any) => {
+                                if (rmb.status !== 'DISBURSED') return false;
+                                if (!isEmpMatch(rmb.employeeId, rmb.employeeName)) return false;
+                                const rDate = String(rmb.date || rmb.createdAt || '');
+                                return !rDate || rDate.startsWith(currentYearMonth);
+                              });
+                              const reimburseDisbursedAmount = empDisbursedReimburse.reduce((sum: number, rmb: any) => sum + (Number(rmb.amount) || 0), 0);
+
+                              // Sinkronisasi Otomatis Komisi Marketing / Sales dari Pesanan SPK (HANYA SPK LUNAS YANG MASUK SLIP GAJI!)
+                              const commissionResult = calculateEmployeeCommissionForOrders(
+                                emp.fullName,
+                                unifiedOrders,
+                                transactions,
+                                'THIS_MONTH',
+                                payrollSelectedMonth
+                              );
+                              const commissionAmount = commissionResult.paidCommission;
+                              const commissionPendingAmount = commissionResult.pendingCommission;
+                              const commissionPaidCount = commissionResult.paidCount;
+                              const commissionPendingCount = commissionResult.pendingCount;
+
+                              // Sinkronisasi Otomatis Bonus Desain Mockup ACC untuk Divisi Desain (Fariz Arsy)
+                              const isDesigner = emp.division === 'desain' || emp.fullName === 'Fariz Arsy' || emp.id === 'ARM-EMP-002';
+                              const designerBonusResult = isDesigner
+                                ? calculateDesignerBonus(unifiedOrders, emp.fullName, payrollSelectedMonth)
+                                : null;
+                              const designBonusAmount = designerBonusResult ? designerBonusResult.totalBonus : 0;
+                              const designApprovedCount = designerBonusResult ? designerBonusResult.totalAccCount : 0;
+
+                              // Sinkronisasi Otomatis Bonus Heat Press untuk Divisi Purchasing (Faisal Akbar)
+                              const isPurchasing = emp.division === 'purchasing' || emp.fullName === 'Faisal Akbar' || emp.id === 'ARM-EMP-243354';
+                              const purchasingBonusResult = isPurchasing
+                                ? calculatePurchasingBonusSummary(emp.fullName, payrollSelectedMonth)
+                                : null;
+                              const pressBonusAmount = purchasingBonusResult ? purchasingBonusResult.grandTotalApproved : 0;
+                              const pressPcsCount = purchasingBonusResult ? purchasingBonusResult.totalApprovedPcs : 0;
+
+                              // Evaluasi KPI & Karyawan Teladan dari HRD
+                              let kpiBonus = 0;
+                              if (typeof window !== 'undefined') {
+                                try {
+                                  const s = localStorage.getItem('armey_hrd_employee_kpi_v2');
+                                  if (s) {
+                                    const arr = JSON.parse(s);
+                                    const match = Array.isArray(arr) ? arr.find((item: any) => item && item.id === emp.id) : null;
+                                    if (match && match.kpiScore) {
+                                      if (match.kpiScore >= 95 || match.isModelEmployee) kpiBonus = 350000;
+                                      else if (match.kpiScore >= 90) kpiBonus = 200000;
+                                      else if (match.kpiScore >= 80) kpiBonus = 50000;
+                                    }
+                                  }
+                                } catch { }
+                              }
+
+                              // Reward Disiplin & Presensi Sempurna (+Rp 100.000)
+                              // Syarat: Kehadiran > 0, 0 menit telat (denda Rp 0), dan tanpa alpa / izin
+                              const isPerfectAttendance = workDays > 0 && lateMinutes === 0 && lateDeduction === 0 && alphaDays === 0 && izinDays === 0;
+                              const disciplineReward = isPerfectAttendance ? 100000 : 0;
+
+                              const net = Math.max(
+                                0,
+                                baseSalary + overtimePay + mealTotal + commissionAmount + designBonusAmount + pressBonusAmount + kpiBonus + disciplineReward + reimburseAmount - totalDeductions - kasbonAmount
+                              );
+
+                              const payrollData = {
+                                id: emp.id,
+                                name: emp.fullName,
+                                role: emp.position || emp.division,
+                                division: emp.division,
+                                phone: emp.phone,
+                                address: emp.address,
+                                nik: emp.nik,
+                                bankName: emp.bankName,
+                                bankAccount: emp.bankAccount,
+                                bankHolder: emp.bankHolder,
+                                contractDuration: emp.contractDuration,
+                                baseSalary: emp.baseSalary,
+                                isDaily: emp.isDaily,
+                                dailyRate: emp.dailyRate,
+                                mealAllowancePerDay: emp.mealAllowancePerDay || 8500,
+                                workDays: workDays,
+                                overtimeHours: overtimeHours,
+                                overtimePay: overtimePay,
+                                reimburseAmount: reimburseAmount,
+                                reimburseDisbursedAmount: reimburseDisbursedAmount,
+                                commissionAmount: commissionAmount,
+                                commissionPendingAmount: commissionPendingAmount,
+                                commissionPaidCount: commissionPaidCount,
+                                commissionPendingCount: commissionPendingCount,
+                                designBonusAmount: designBonusAmount,
+                                designApprovedCount: designApprovedCount,
+                                pressBonusAmount: pressBonusAmount,
+                                pressPcsCount: pressPcsCount,
+                                kpiBonus: kpiBonus,
+                                disciplineReward: disciplineReward,
+                                cashbon: kasbonAmount,
+                                lateMinutes: lateMinutes,
+                                lateDeduction: lateDeduction,
+                                alphaDays: alphaDays,
+                                izinDays: izinDays,
+                                sickWithoutCertDays: sickWithoutCertDays,
+                              };
+
+                              return (
+                                <tr key={emp.id} className="hover:bg-slate-50/60">
+                                  <td className="p-3">
+                                    <span className="font-bold text-slate-900 block">{emp.fullName}</span>
+                                    <span className="text-[11px] text-slate-400 font-mono">{emp.phone}</span>
+                                  </td>
+                                  <td className="p-3 font-semibold text-slate-700">{emp.position || emp.division}</td>
+                                  <td className="p-3 text-center font-bold text-slate-800">{workDays} Hari</td>
+                                  <td className="p-3 text-center">
+                                    {overtimeHours > 0 ? (
+                                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 border border-emerald-200">
+                                        <span>{overtimeHours} Jam</span>
+                                        <span className="text-[10px] text-emerald-700 font-semibold">(+{formatRupiah(overtimePay)})</span>
+                                      </span>
+                                    ) : (
+                                      <span className="rounded-md bg-indigo-50/70 text-slate-400 font-medium px-2 py-0.5 border border-indigo-100">
+                                        0 Jam (+Rp 0)
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right font-mono">
+                                    <span className="font-bold text-slate-800 block">{formatRupiah(baseSalary)}</span>
+                                    {isProrated ? (
+                                      <span className="block text-[9px] text-amber-700 font-semibold">
+                                        Prorata {workDays}/{totalWorkingDays} Hari
+                                      </span>
+                                    ) : (
+                                      <span className="block text-[9px] text-slate-400">
+                                        {emp.isDaily ? 'Harian' : `${totalWorkingDays} Hari Penuh`}
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-bold">
+                                    {commissionAmount > 0 || designBonusAmount > 0 || pressBonusAmount > 0 || kpiBonus > 0 || disciplineReward > 0 || reimburseAmount > 0 ? (
+                                      <div className="space-y-0.5">
+                                        {commissionAmount > 0 && (
+                                          <div className="text-emerald-700">
+                                            <span>+{formatRupiah(commissionAmount)}</span>
+                                            <span className="block text-[9px] text-emerald-600 font-normal">
+                                              Komisi ({commissionResult.orderCount} SPK)
+                                            </span>
+                                          </div>
+                                        )}
+                                        {designBonusAmount > 0 && (
+                                          <div className="text-purple-700">
+                                            <span>+{formatRupiah(designBonusAmount)}</span>
+                                            <span className="block text-[9px] text-purple-600 font-normal">
+                                              Bonus Desain ({designApprovedCount} ACC)
+                                            </span>
+                                          </div>
+                                        )}
+                                        {pressBonusAmount > 0 && (
+                                          <div className="text-emerald-700">
+                                            <span>+{formatRupiah(pressBonusAmount)}</span>
+                                            <span className="block text-[9px] text-emerald-600 font-normal">
+                                              Bonus Press ({pressPcsCount} Pcs ACC)
+                                            </span>
+                                          </div>
+                                        )}
+                                        {kpiBonus > 0 && (
+                                          <div className="text-amber-700">
+                                            <span>+{formatRupiah(kpiBonus)}</span>
+                                            <span className="block text-[9px] text-amber-600 font-normal">
+                                              Bonus Teladan KPI
+                                            </span>
+                                          </div>
+                                        )}
+                                        {disciplineReward > 0 && (
+                                          <div className="text-emerald-700">
+                                            <span>+{formatRupiah(disciplineReward)}</span>
+                                            <span className="block text-[9px] text-emerald-600 font-bold">
+                                              ★ Reward Hadir Sempurna
+                                            </span>
+                                          </div>
+                                        )}
+                                        {reimburseAmount > 0 && (
+                                          <div className="text-blue-700">
+                                            <span>+{formatRupiah(reimburseAmount)}</span>
+                                            <span className="block text-[9px] text-blue-600 font-semibold">
+                                              Reimburse Belum Cair
+                                            </span>
+                                          </div>
+                                        )}
+                                      </div>
+                                    ) : (
+                                      <span className="text-slate-400 font-normal">Rp 0</span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-bold">
+                                    {kasbonAmount > 0 ? (
+                                      <span className="text-rose-600 font-black">-{formatRupiah(kasbonAmount)}</span>
+                                    ) : (
+                                      <span className="text-slate-400 font-normal">Rp 0</span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-black text-armey-900">
+                                    {formatRupiah(net)}
+                                  </td>
+                                  <td className="p-3 text-right">
+                                    <button
+                                      onClick={() => setSelectedPayslipEmp(payrollData as any)}
+                                      className="rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 px-3 py-1 font-bold text-[11px] hover:bg-emerald-100 transition-colors cursor-pointer"
+                                    >
+                                      Lihat Slip Gaji
+                                    </button>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                          <tfoot className="bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-900">
+                            <tr>
+                              <td colSpan={2} className="p-3 text-slate-800 font-black">
+                                TOTAL REKAPITULASI PAYROLL ({payrollSummary.totalEmployeesCount} KARYAWAN)
+                              </td>
+                              <td className="p-3 text-center text-slate-500">-</td>
+                              <td className="p-3 text-center text-indigo-700 font-mono">
+                                {payrollSummary.totalOvertimeHours > 0 ? (
+                                  <span>{payrollSummary.totalOvertimeHours} Jam (+{formatRupiah(payrollSummary.totalOvertimePay)})</span>
+                                ) : (
+                                  '0 Jam'
+                                )}
+                              </td>
+                              <td className="p-3 text-right font-mono text-slate-800">
+                                {formatRupiah(payrollSummary.totalBaseSalary)}
+                              </td>
+                              <td className="p-3 text-right font-mono text-emerald-700">
+                                +{formatRupiah(payrollSummary.totalBonusCair)}
+                              </td>
+                              <td className="p-3 text-right font-mono text-rose-600">
+                                {payrollSummary.totalKasbonDeduction > 0 ? `-${formatRupiah(payrollSummary.totalKasbonDeduction)}` : 'Rp 0'}
+                              </td>
+                              <td className="p-3 text-right font-mono text-sm font-black text-indigo-900">
+                                {formatRupiah(payrollSummary.totalNetTransfer)}
+                              </td>
+                              <td className="p-3 text-right">
+                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                  Semua Lunas
+                                </span>
+                              </td>
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </div>
+                    </div>
+
+                    {/* Recent Attendances */}
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-3">
+                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <UserCheck className="h-4 w-4 text-emerald-600" />
+                        <span>Log Absensi Vermuk & Lokasi GPS Hari Ini</span>
+                      </h3>
+                      <div className="space-y-2">
+                        {recentAttendances.map((att, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-black">
+                                {att.employeeName.slice(0, 1)}
+                              </div>
+                              <div>
+                                <p className="font-bold text-slate-900">{att.employeeName}</p>
+                                <p className="text-[11px] text-slate-500">{att.role}</p>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <span className="font-mono font-bold text-emerald-700">
+                                {att.type === 'IN' ? 'Masuk' : 'Pulang'}: {att.time} WIB
                               </span>
+                              <p className="text-[10px] text-slate-400">
+                                GPS: {att.coords?.lat.toFixed(4)}, {att.coords?.lng.toFixed(4)} (Radius OK)
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* VIEW 2: UPAH BORONGAN SABTUAN (TUKANG JAHIT & MEJA POTONG) */}
+                {payrollSubTab === 'BORONGAN_WEEKLY' && (
+                  <div className="space-y-6">
+                    {/* BAR KONTROL PERIODE SABTU & FILTER */}
+                    <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/70 via-white to-indigo-50/40 p-4 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <Calendar className="h-4 w-4 text-indigo-600" />
+                            <span>Pilih Periode Hari Sabtu:</span>
+                          </span>
+                          <select
+                            value={selectedSaturdayDate}
+                            onChange={(e) => setSelectedSaturdayDate(e.target.value)}
+                            className="rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-black text-indigo-900 shadow-2xs focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                          >
+                            {getRecentSaturdayOptions(8).map((opt) => (
+                              <option key={opt.dateStr} value={opt.dateStr}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-semibold text-slate-500">Filter Tenaga Kerja:</span>
+                          <select
+                            value={boronganWorkerFilter}
+                            onChange={(e) => setBoronganWorkerFilter(e.target.value)}
+                            className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                          >
+                            <option value="ALL">Semua Tenaga Kerja Borongan</option>
+                            {boronganWorkersList.map((emp) => (
+                              <option key={emp.fullName} value={emp.fullName}>
+                                {emp.fullName}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold border border-emerald-200">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          <span>Siklus Pembayaran: Seminggu Sekali Tiap Hari Sabtu</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 5 KARTU METRIK EKSEKUTIF BORONGAN SABTUAN */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+                      {/* 1. Total Hasil Pcs Selesai */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-indigo-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Pcs Selesai</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+                            <Package className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-xl font-black text-slate-900 tracking-tight font-mono">
+                          {boronganSaturdayKpi.totalPcs.toLocaleString('id-ID')} Pcs
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-slate-500 font-medium">
+                          <span className="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">Output Sabtuan</span>
+                          <span>dari {boronganSaturdayKpi.uniqueSpk} SPK Beres</span>
+                        </div>
+                      </div>
+
+                      {/* 2. Tenaga Kerja Aktif */}
+                      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-blue-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjahit & Cutting</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+                            <Users className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-xl font-black text-slate-900 tracking-tight font-mono">
+                          {boronganSaturdayKpi.activeWorkersCount} Orang
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-blue-700 font-medium">
+                          <span className="bg-blue-100/70 px-1.5 py-0.5 rounded font-bold">Tenaga Borongan</span>
+                          <span>Aktif Menyetor</span>
+                        </div>
+                      </div>
+
+                      {/* 3. Total Upah Kotor Sabtuan */}
+                      <div className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 shadow-xs hover:border-amber-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">Total Upah Kotor</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-200">
+                            <Coins className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-xl font-black text-amber-800 tracking-tight font-mono">
+                          {formatRupiah(boronganSaturdayKpi.totalGross)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-amber-700 font-medium">
+                          <span className="bg-amber-100 px-1.5 py-0.5 rounded font-bold">Piece-Rate</span>
+                          <span>Tarif per model baju</span>
+                        </div>
+                      </div>
+
+                      {/* 4. Pemotongan Kasbon Mingguan */}
+                      <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 shadow-xs hover:border-rose-300 transition-all">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">Potongan Kasbon</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-700 border border-rose-200">
+                            <AlertTriangle className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-xl font-black text-rose-700 tracking-tight font-mono">
+                          -{formatRupiah(boronganSaturdayKpi.totalKasbon)}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-1 text-[10px] text-rose-700 font-medium">
+                          <span className="bg-rose-100 px-1.5 py-0.5 rounded font-bold">Cicilan Kasbon</span>
+                          <span>Dipotong Sabtuan</span>
+                        </div>
+                      </div>
+
+                      {/* 5. Total Bersih Siap Ditransfer Hari Sabtu */}
+                      <div className="rounded-2xl border border-slate-900 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-4 shadow-md text-white hover:shadow-indigo-950/20 transition-all ring-1 ring-white/10">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Siap Cair Sabtu</span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <Wallet className="h-4 w-4" />
+                          </div>
+                        </div>
+                        <div className="text-xl font-black text-white tracking-tight font-mono">
+                          {formatRupiah(boronganSaturdayKpi.totalNet)}
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between text-[10px] text-emerald-300 font-bold truncate">
+                          <span className="bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">Grand Total Net</span>
+                          <span className="text-slate-400 font-normal">Transfer Sabtu</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* TABEL 1: REKAPITULASI UPAH SABTUAN KARYAWAN BORONGAN */}
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <Scissors className="h-4 w-4 text-indigo-600" />
+                            <span>Daftar Upah Sabtuan Karyawan Penjahit & Cutting ({formatSaturdayDisplay(selectedSaturdayDate)})</span>
+                          </h3>
+                          <p className="text-[11px] text-slate-500">
+                            Upah dihitung murni berdasarkan hasil jumlah potong/jahit yang selesai dan tarif per pcs masing-masing model pakaian.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
+                            <tr>
+                              <th className="p-3">Nama Tenaga Kerja</th>
+                              <th className="p-3">Kategori / Spesialis</th>
+                              <th className="p-3 text-center">SPK Dikerjakan</th>
+                              <th className="p-3 text-center">Total Pcs Selesai</th>
+                              <th className="p-3 text-right">Upah Pcs SPK</th>
+                              <th className="p-3 text-right">Uang Makan Sabtuan</th>
+                              <th className="p-3 text-right">Total Upah Kotor</th>
+                              <th className="p-3 text-right">Potongan Kasbon</th>
+                              <th className="p-3 text-right">Upah Bersih Diterima</th>
+                              <th className="p-3 text-center">Status</th>
+                              <th className="p-3 text-right">Slip Gaji Sabtuan</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {boronganWorkersList.map((emp) => {
+                              const summary = calculateWeeklyBoronganSummary(emp.fullName, selectedSaturdayDate, kasbonRequests, emp.id);
+                              const hasRecords = summary.records.length > 0;
+                              const isPaid = summary.isAllPaid;
+
+                              return (
+                                <tr key={emp.fullName} className="hover:bg-slate-50/60">
+                                  <td className="p-3">
+                                    <span className="font-bold text-slate-900 block">{emp.fullName}</span>
+                                    <span className="text-[11px] text-slate-400 font-mono">{emp.phone || '-'}</span>
+                                  </td>
+                                  <td className="p-3">
+                                    <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 text-indigo-800 font-semibold px-2 py-0.5 border border-indigo-100 text-[11px]">
+                                      {emp.position || 'Cutting & Jahit'}
+                                    </span>
+                                  </td>
+                                  <td className="p-3 text-center font-bold text-slate-800">
+                                    {summary.totalSpkCount} SPK
+                                  </td>
+                                  <td className="p-3 text-center">
+                                    <span className="font-black text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">
+                                      {summary.totalPcs} Pcs
+                                    </span>
+                                  </td>
+                                  <td className="p-3 text-right font-mono text-slate-800 font-semibold">
+                                    {formatRupiah(summary.totalPieceRateWage)}
+                                  </td>
+                                  <td className="p-3 text-right">
+                                    <span className="inline-flex items-center gap-1 font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+                                      +Rp 50.000
+                                    </span>
+                                  </td>
+                                  <td className="p-3 text-right font-mono text-purple-950 font-bold">
+                                    {formatRupiah(summary.totalGrossWage)}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-bold">
+                                    {summary.totalKasbonDeduction > 0 ? (
+                                      <span className="text-rose-600 font-black">-{formatRupiah(summary.totalKasbonDeduction)}</span>
+                                    ) : (
+                                      <span className="text-slate-400 font-normal">Rp 0</span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-black text-indigo-950 text-sm">
+                                    {formatRupiah(summary.netWage)}
+                                  </td>
+                                  <td className="p-3 text-center">
+                                    {isPaid ? (
+                                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                        Lunas Transfer
+                                      </span>
+                                    ) : hasRecords ? (
+                                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
+                                        Siap Cair Sabtu
+                                      </span>
+                                    ) : (
+                                      <span className="inline-block text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-500">
+                                        Belum Ada Setoran
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-right">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setSelectedPayslipEmp({
+                                          id: emp.id,
+                                          name: emp.fullName,
+                                          role: emp.position || 'Penjahit & Meja Potong Borongan',
+                                          division: emp.division || 'produksi',
+                                          phone: emp.phone,
+                                          address: emp.address,
+                                          nik: emp.nik,
+                                          bankName: emp.bankName,
+                                          bankAccount: emp.bankAccount,
+                                          bankHolder: emp.bankHolder || emp.fullName,
+                                          contractDuration: emp.contractDuration || 'Tenaga Borongan Sabtuan',
+                                          baseSalary: 0,
+                                          salaryType: 'BORONGAN',
+                                          isBorongan: true,
+                                          saturdayPeriodDate: selectedSaturdayDate,
+                                          workDays: summary.records.length > 0 ? 6 : 0,
+                                          mealAllowancePerDay: 0,
+                                          overtimeHours: 0,
+                                          overtimePay: 0,
+                                          cashbon: summary.totalKasbonDeduction,
+                                          notes: `Upah Borongan Sabtuan Periode ${formatSaturdayDisplay(selectedSaturdayDate)}. Total: ${summary.totalPcs} Pcs dari ${summary.totalSpkCount} SPK. Jatah Uang Makan: Rp 50.000/minggu.`,
+                                        });
+                                      }}
+                                      className="rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-1 font-bold text-[11px] hover:bg-indigo-100 transition-colors cursor-pointer inline-flex items-center gap-1"
+                                    >
+                                      <FileText className="h-3.5 w-3.5" />
+                                      <span>Slip Sabtuan</span>
+                                    </button>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                          <tfoot className="bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-900">
+                            <tr>
+                              <td colSpan={2} className="p-3 text-slate-800 font-black">
+                                TOTAL REKAPITULASI SABTUAN
+                              </td>
+                              <td className="p-3 text-center text-indigo-700 font-mono">
+                                {boronganSaturdayKpi.uniqueSpk} SPK
+                              </td>
+                              <td className="p-3 text-center text-indigo-900 font-mono font-black">
+                                {boronganSaturdayKpi.totalPcs.toLocaleString('id-ID')} Pcs
+                              </td>
+                              <td className="p-3 text-right font-mono text-slate-800 font-semibold">
+                                {formatRupiah(boronganSaturdayKpi.totalPieceWage)}
+                              </td>
+                              <td className="p-3 text-right font-mono text-emerald-700 font-bold">
+                                +{formatRupiah(boronganSaturdayKpi.totalMealAllowance)}
+                              </td>
+                              <td className="p-3 text-right font-mono text-purple-950 font-black">
+                                {formatRupiah(boronganSaturdayKpi.totalGross)}
+                              </td>
+                              <td className="p-3 text-right font-mono text-rose-600 font-bold">
+                                {boronganSaturdayKpi.totalKasbon > 0 ? `-${formatRupiah(boronganSaturdayKpi.totalKasbon)}` : 'Rp 0'}
+                              </td>
+                              <td className="p-3 text-right font-mono text-sm font-black text-indigo-950">
+                                {formatRupiah(boronganSaturdayKpi.totalNet)}
+                              </td>
+                              <td colSpan={2} className="p-3 text-right">
+                                <span className="text-[11px] text-slate-500 font-medium">
+                                  Periode: {formatSaturdayDisplay(selectedSaturdayDate)}
+                                </span>
+                              </td>
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </div>
+                    </div>
+
+                    {/* TABEL 2: LOG RINCIAN SETORAN PCS JAHIT & CUTTING */}
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <Package className="h-4 w-4 text-emerald-600" />
+                            <span>Buku Log Rincian Pengerjaan Pcs Jahit & Meja Potong (Realtime)</span>
+                          </h3>
+                          <p className="text-[11px] text-slate-500">
+                            Daftar bukti pengerjaan per nomor SPK, jenis pakaian, tarif upah satuan, dan kuantiti yang diserahkan penjahit.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingBoronganRecord(null);
+                            setBoronganForm({
+                              employeeName: boronganWorkerFilter !== 'ALL' ? boronganWorkerFilter : (boronganWorkersList[0]?.fullName || 'Pak Engkas'),
+                              spkNumber: unifiedOrders[0]?.spkNumber || '',
+                              customerName: unifiedOrders[0]?.customerName || '',
+                              itemModel: unifiedOrders[0]?.itemModel || 'Kemeja PDH / PDL / Korsa Seragam',
+                              workType: 'JAHIT',
+                              workTypeLabel: 'Jahit Rakit Kemeja (Full)',
+                              qtyPcs: unifiedOrders[0]?.totalQuantity || 10,
+                              ratePerPcs: 15000,
+                              notes: '',
+                              workDate: new Date().toISOString().slice(0, 10),
+                            });
+                            setIsBoronganModalOpen(true);
+                          }}
+                          className="flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span>+ Catat Hasil Baru</span>
+                        </button>
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
+                            <tr>
+                              <th className="p-3">Tanggal</th>
+                              <th className="p-3">No. SPK & Pemesan</th>
+                              <th className="p-3">Tenaga Kerja</th>
+                              <th className="p-3">Model Pakaian & Pengerjaan</th>
+                              <th className="p-3 text-center">Qty Selesai</th>
+                              <th className="p-3 text-right">Tarif / Pcs</th>
+                              <th className="p-3 text-right">Subtotal Upah</th>
+                              <th className="p-3 text-center">Status</th>
+                              <th className="p-3 text-center">Aksi</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {filteredSaturdayRecords.length === 0 ? (
+                              <tr>
+                                <td colSpan={9} className="p-8 text-center text-slate-400">
+                                  <Scissors className="h-8 w-8 mx-auto mb-2 text-slate-300" />
+                                  <p className="font-bold text-sm text-slate-600">Belum ada catatan pengerjaan borongan untuk periode Sabtu ini.</p>
+                                  <p className="text-xs text-slate-400 mt-1">Klik tombol "+ Catat Hasil Jahit / Cutting" di atas untuk menambahkan hasil pengerjaan penjahit.</p>
+                                </td>
+                              </tr>
+                            ) : (
+                              filteredSaturdayRecords.map((r) => (
+                                <tr key={r.id} className="hover:bg-slate-50/60">
+                                  <td className="p-3 font-mono text-slate-600 whitespace-nowrap">
+                                    {r.workDate}
+                                  </td>
+                                  <td className="p-3">
+                                    <span className="font-bold text-indigo-900 font-mono block">{r.spkNumber || 'Non-SPK'}</span>
+                                    <span className="text-[11px] text-slate-500">{r.customerName || '-'}</span>
+                                  </td>
+                                  <td className="p-3 font-bold text-slate-800">
+                                    {r.employeeName}
+                                  </td>
+                                  <td className="p-3">
+                                    <div className="font-semibold text-slate-900">{r.itemModel}</div>
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                      <span className={`inline-block text-[10px] font-bold px-1.5 py-0.2 rounded border ${r.workType === 'CUTTING'
+                                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                        : 'bg-indigo-50 text-indigo-800 border-indigo-200'
+                                        }`}>
+                                        {r.workType === 'CUTTING' ? 'Meja Potong' : 'Jahit Pcs'}
+                                      </span>
+                                      {r.notes && (
+                                        <span className="text-[10px] text-slate-400 italic truncate max-w-[200px]">
+                                          ({r.notes})
+                                        </span>
+                                      )}
+                                    </div>
+                                  </td>
+                                  <td className="p-3 text-center">
+                                    <span className="font-black text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">
+                                      {r.qtyPcs} Pcs
+                                    </span>
+                                  </td>
+                                  <td className="p-3 text-right font-mono text-slate-700">
+                                    {formatRupiah(r.ratePerPcs)}
+                                  </td>
+                                  <td className="p-3 text-right font-mono font-black text-indigo-950">
+                                    {formatRupiah(r.totalWage || (r.qtyPcs * r.ratePerPcs))}
+                                  </td>
+                                  <td className="p-3 text-center">
+                                    {r.isPaid ? (
+                                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                        Lunas
+                                      </span>
+                                    ) : (
+                                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
+                                        Pending
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-center">
+                                    <div className="flex items-center justify-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setEditingBoronganRecord(r);
+                                          setBoronganForm({
+                                            employeeName: r.employeeName,
+                                            spkNumber: r.spkNumber,
+                                            customerName: r.customerName || '',
+                                            itemModel: r.itemModel,
+                                            workType: r.workType === 'CUTTING' ? 'CUTTING' : 'JAHIT',
+                                            workTypeLabel: r.workTypeLabel || (r.workType === 'CUTTING' ? 'Potong Pola (Meja Cutting)' : 'Jahit Rakit Baju (Pcs)'),
+                                            qtyPcs: r.qtyPcs,
+                                            ratePerPcs: r.ratePerPcs,
+                                            notes: r.notes || '',
+                                            workDate: r.workDate,
+                                          });
+                                          setIsBoronganModalOpen(true);
+                                        }}
+                                        className="p-1 rounded-md text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                                        title="Edit Data Pengerjaan"
+                                      >
+                                        <Edit3 className="h-3.5 w-3.5" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          if (confirm(`Hapus catatan pengerjaan ${r.itemModel} (${r.qtyPcs} pcs) untuk ${r.employeeName}?`)) {
+                                            deleteBoronganWorkRecord(r.id);
+                                            refreshBoronganRecords();
+                                          }
+                                        }}
+                                        className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                        title="Hapus Catatan"
+                                      >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))
                             )}
-                            <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
-                              {ord.orderSource && (
-                                <span className="rounded bg-sky-50 text-sky-700 px-1.5 py-0.5 text-[9px] font-bold border border-sky-200">
-                                  {ord.orderSource}
-                                </span>
-                              )}
-                              {ord.voucherCode && (
-                                <span className="rounded bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[9px] font-bold border border-emerald-200">
-                                  Voucher 5%
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="p-3">
-                            <span className="font-semibold text-slate-800 block">{ord.productType}</span>
-                            <span className="text-[11px] text-slate-500 block">
-                              {ord.fabricType} ({ord.sleeveType === 'LONG' ? 'Panjang' : 'Pendek'})
-                              {ord.cuttingType ? ` • Cutingan: ${ord.cuttingType}` : ''}
-                            </span>
-                          </td>
-                          <td className="p-3 text-center">
-                            <span className="font-bold text-indigo-700 block">{ord.totalQty} Pcs</span>
-                          </td>
-                          {canSeeInvoice && (
-                            <td className="p-3 text-right">
-                              <span className="font-mono font-black text-slate-900 block">
-                                {formatRupiah(ord.totalPrice)}
-                              </span>
-                              <span className="text-[10px] text-emerald-600 font-semibold block">
-                                DP: {formatRupiah(ord.dpAmount)}
-                              </span>
-                            </td>
-                          )}
-                          {currentRole === 'owner' && (() => {
-                            const realized = transactions
-                              .filter((t: any) => t.type === 'EXPENSE' && (t.orderId === ord.id || (ord.spkNumber && t.spkNumber === ord.spkNumber)))
-                              .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-                            const baseHpp = getHppForProductType(ord.productType);
-                            const estHpp = baseHpp * (ord.totalQty || 1);
-                            const effectiveHpp = realized > 0 ? realized : estHpp;
-                            const { marginPercent, commissionPercent } = calculateMarginAndCommission(ord.totalPrice || 0, effectiveHpp);
-                            const commAmt = Math.round(((ord.totalPrice || 0) * commissionPercent) / 100);
-
-                            return (
-                              <>
-                                <td className="p-3 text-right">
-                                  <span className="font-mono font-bold text-slate-900 block text-xs">
-                                    {formatRupiah(effectiveHpp)}
-                                  </span>
-                                  <span className="text-[9px] text-slate-500 block">
-                                    {realized > 0 ? `Riil Nota` : `Acuan Master`}
-                                  </span>
-                                </td>
-                                <td className="p-3 text-center">
-                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black font-mono border ${
-                                    marginPercent >= 25 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
-                                    marginPercent >= 20 ? 'bg-blue-50 text-blue-800 border-blue-200' :
-                                    'bg-rose-50 text-rose-800 border-rose-200'
-                                  }`}>
-                                    {marginPercent}%
-                                  </span>
-                                </td>
-                                <td className="p-3 text-right">
-                                  <span className="font-mono font-bold text-slate-900 block text-xs">
-                                    {commAmt > 0 ? formatRupiah(commAmt) : 'Rp 0'}
-                                  </span>
-                                  <span className="text-[9px] text-slate-500 block">
-                                    {commissionPercent}% ({ord.salesPerson || ord.createdBy || 'Sales'})
-                                  </span>
-                                </td>
-                              </>
-                            );
-                          })()}
-                          <td className="p-3 text-center">
-                            {renderStageBadge(ord.productionStatus, getProductionCategory(ord))}
-                          </td>
-                          <td className="p-3 text-center font-medium text-slate-600">
-                            {ord.deadline}
-                          </td>
-                          <td className="p-3 text-right">
-                            <div className="flex items-center justify-end gap-1.5">
-                              {/* Download / Print SPK A4 (Bisa diakses SEMUA) */}
-                              <button
-                                onClick={() => setSelectedSpkOrder(ord)}
-                                className="rounded-lg bg-amber-400 hover:bg-amber-500 border border-amber-500 px-2.5 py-1 text-[11px] font-black text-slate-950 transition-colors shadow-2xs flex items-center gap-1"
-                                title="Download / Print SPK Workshop Format A4"
-                              >
-                                <FileText className="h-3 w-3" />
-                                <span>Download SPK</span>
-                              </button>
-
-                              {/* Cetak Label Resi Thermal 10x15cm (Khusus Owner, Admin, Purchasing, Shipping) */}
-                              {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
-                                <button
-                                  onClick={() => setSelectedShippingOrder(ord)}
-                                  className="rounded-lg bg-teal-500 hover:bg-teal-600 text-white px-2.5 py-1 text-[11px] font-bold transition-colors shadow-2xs flex items-center gap-1"
-                                  title="Cetak Label Resi Thermal 10x15cm"
-                                >
-                                  <Truck className="h-3 w-3" />
-                                  <span>Label Resi</span>
-                                </button>
-                              )}
-
-                              {/* Invoice A4 (HANYA jika canSeeInvoice) */}
-                              {canSeeInvoice && (
-                                <button
-                                  onClick={() => setSelectedInvoiceOrder(ord)}
-                                  className="rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100"
-                                >
-                                  Invoice A4
-                                </button>
-                              )}
-
-                              <a
-                                href={`/track/${ord.id}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:bg-slate-100"
-                                title="Buka Live Tracking"
-                              >
-                                <Eye className="h-3.5 w-3.5" />
-                              </a>
-
-                              {['owner', 'admin'].includes(currentRole) && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => setEditingOrder(ord)}
-                                    className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer"
-                                    title="Edit Rincian atau Hapus SPK"
-                                  >
-                                    <Edit3 className="h-3.5 w-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      if (confirm(`Yakin ingin MENGHAPUS PERMANEN SPK & Pesanan "${ord.spkNumber || ord.id}" (${ord.customerName})?\n\nPerhatian: Seluruh data SPK, Invoice, dan Laporan Keuangan (DP & Pelunasan Kas) terkait pesanan ini akan ikut terhapus permanen.`)) {
-                                        handleDeleteOrder(ord.id, ord.spkNumber);
-                                      }
-                                    }}
-                                    className="rounded-lg border border-red-200 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
-                                    title="Hapus Permanen SPK & Seluruh Data Terkait"
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                  </button>
-                                </>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      ));
-                    })()}
-                  </tbody>
-                </table>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
 
-              {/* Kontrol Paginasi Tabel SPK A4 */}
-              {unifiedOrders.length > 0 && (
-                <DataTablePagination
-                  currentPage={ordersA4Page}
-                  pageSize={ordersA4PageSize}
-                  totalItems={unifiedOrders.filter(
-                    (o) =>
-                      o.customerName.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
-                      o.spkNumber.toLowerCase().includes(orderSearchQuery.toLowerCase()) ||
-                      o.productType.toLowerCase().includes(orderSearchQuery.toLowerCase())
-                  ).length}
-                  onPageChange={setOrdersA4Page}
-                  onPageSizeChange={setOrdersA4PageSize}
-                  pageSizeOptions={[10, 25, 50, 100]}
-                  itemName="SPK"
-                  className="rounded-2xl border border-slate-200 mt-2"
-                />
-              )}
-            </div>
-          )}
+            {/* TAB 8: MARKETING DASHBOARD */}
+            {activeTab === 'marketing' && (
+              <MarketingDashboard
+                orders={unifiedOrders}
+                transactions={transactions}
+                currentRole={currentRole}
+                currentEmployee={currentEmployee}
+                onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
+                onNavigateToTab={(tab) => setActiveTab(tab as any)}
+                onOpenPriceSimulator={() => setIsMarketingPriceSimulatorOpen(true)}
+              />
+            )}
 
-          {/* TAB 5: GUDANG & BAHAN BAKU */}
-          {activeTab === 'inventory' && isAllowedTab && (
-            <InventoryWarehouseView
-              inventory={inventory as any}
-              orders={unifiedOrders}
-              onOpenCatalogManager={() => setIsCatalogManagerModalOpen(true)}
-              onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
-              onOpenFabricCalc={() => setIsFabricCalcModalOpen(true)}
-              onOpenBarcodeScanner={(orderId) => {
-                setBarcodeTargetOrderId(orderId);
-                setIsBarcodeModalOpen(true);
-              }}
-              onViewSpk={(ord) => {
-                setSelectedSpkOrder(ord);
-              }}
-              onRefreshData={() => {
-                loadDataFromDb(true);
-              }}
-            />
-          )}
+            {/* TAB 9: RESELLER DASHBOARD */}
+            {activeTab === 'reseller' && <ResellerDashboard />}
 
-          {/* TAB: PENGELUARAN BELANJA PURCHASING */}
-          {activeTab === 'purchasing_expenses' && (
-            <PurchasingShippingDedicatedDashboard
-              orders={unifiedOrders}
-              transactions={transactions}
-              onAddTransaction={handleAddExpense}
-              onUpdateTransaction={handleUpdateTransaction}
-              onDeleteTransaction={handleDeleteTransaction}
-              initialMainTab="EXPENSES"
-              activeDashboardTab={activeTab}
-              currentRole={currentRole}
-              onAdvanceRelay={handleAdvanceRelay}
-              onViewSpk={(ord) => setSelectedSpkOrder(ord)}
-              onOpenBarcodeScanner={(orderId) => {
-                setBarcodeTargetOrderId(orderId);
-                setIsBarcodeModalOpen(true);
-              }}
-              onOpenFabricCalc={() => setIsFabricCalcModalOpen(true)}
-              onOpenShippingLabel={['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) ? (order) => {
-                if (order) setSelectedShippingOrder(order);
-                else if (unifiedOrders.length > 0) setSelectedShippingOrder(unifiedOrders[0]);
-              } : undefined}
-              onOpenSuratJalan={(order) => {
-                setSelectedSuratJalanOrder(order || null);
-                setIsSuratJalanModalOpen(true);
-              }}
-              onOpenRelayPipeline={() => setActiveTab('relay')}
-              onOpenReceiptOcr={(prefill) => {
-                if (prefill) {
-                  setOcrPrefillOrder(prefill);
-                } else {
-                  setOcrPrefillOrder(null);
-                }
-                setIsReceiptOcrModalOpen(true);
-              }}
-              onTabChange={setActiveTab}
-            />
-          )}
+            {/* TAB 10: HRD KPI & KEDISIPLINAN */}
+            {activeTab === 'hrd_kpi' && (
+              <HrdKpiDashboardView
+                currentRole={currentRole}
+                onLaunchPayslip={(empData: any) => setSelectedPayslipEmp(empData)}
+                orders={unifiedOrders}
+                transactions={transactions}
+                recentAttendances={recentAttendances}
+                overtimeRequests={overtimeRequests}
+                kasbonRequests={kasbonRequests}
+                reimburseRequests={reimburseRequests}
+              />
+            )}
 
-          {/* TAB MITRA ARMEY: MITRA PRODUKSI */}
-          {activeTab === 'mitra_produksi' && isAllowedTab && (
-            <ProductionPartnersView />
-          )}
+            {/* TAB 11: KALENDER KERJA & HARI LIBUR */}
+            {activeTab === 'employee_calendar' && (
+              <EmployeeCalendarView currentRole={currentRole} />
+            )}
 
-          {/* TAB MITRA ARMEY: MITRA SUPPLIER */}
-          {activeTab === 'mitra_supplier' && isAllowedTab && (
-            <SupplierPartnersView />
-          )}
+            {/* TAB 12: CONTENT CREATOR STUDIO */}
+            {activeTab === 'content_creator' && (
+              <ContentCreatorStudioView currentRole={currentRole} />
+            )}
 
-          {/* TAB 6: KEUANGAN, KAS BANK & ARUS KAS (Termasuk Sub-Menu Cash Flow, Accounting, Neraca, Utang Piutang & Job Costing SPK) */}
-          {(['finance', 'finance_cashflow', 'finance_accounting', 'finance_neraca', 'finance_neraca_saldo', 'finance_utang_piutang', 'finance_aset_tetap', 'finance_spk_costing'].includes(activeTab)) && isAllowedTab && (
-            <div className="space-y-4">
-              {['owner', 'admin', 'marketing'].includes(currentRole) && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-gradient-to-r from-amber-500/15 via-indigo-50/50 to-emerald-50/30 rounded-2xl border border-amber-300 shadow-2xs">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-amber-500 text-slate-950 font-black rounded-xl shadow-xs">
-                      <Target className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-black text-sm text-slate-900">Kalkulator HPP, Margin 20% & Laporan Komisi Marketing</h4>
-                      <p className="text-xs text-slate-600">Simulasi profit margin otomatis dengan batas aman 20%, komisi sales bertingkat, dan konfigurasi master HPP konveksi.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setIsMarketingPriceSimulatorOpen(true)}
-                      className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 font-black text-xs shadow-sm transition-all cursor-pointer active:scale-95"
-                    >
-                      Hitung Harga Jual
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsHppModalOpen(true)}
-                      className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all cursor-pointer active:scale-95"
-                    >
-                      Buka Kalkulator & Master HPP
-                    </button>
-                  </div>
-                </div>
-              )}
-              <ComprehensiveFinanceSuite
+            {/* TAB 13: KOTAK ADUAN, KRITIK & SARAN PERUSAHAAN */}
+            {activeTab === 'feedback_center' && (
+              <CompanyFeedbackView currentRole={currentRole} />
+            )}
+
+            {/* TAB: VISI MISI PERUSAHAAN (Bisa Diedit Owner/CEO) */}
+            {activeTab === 'vision_mission' && (
+              <CompanyVisionMissionView currentRole={currentRole} />
+            )}
+
+            {/* TAB: JADWAL MEETING & LIBUR PABRIK (Notif H-1) */}
+            {activeTab === 'meeting_schedule' && (
+              <MeetingScheduleNotificationView
+                currentRole={currentRole}
+              />
+            )}
+
+            {/* TAB: CABANG ARMEY NASIONAL (Multi-Cabang Satu Pintu) */}
+            {activeTab === 'armey_branches' && isAllowedTab && (
+              <ArmeyBranchManagementView
+                currentRole={currentRole}
+                selectedBranchId={selectedBranchId}
+                onSelectBranch={setSelectedBranchId}
+              />
+            )}
+
+            {/* TAB: LOGBOOK & AKTIVITAS HARIAN DENGAN REVIEW CEO */}
+            {activeTab === 'daily_activity' && (
+              <DailyActivityLogbookView
+                currentRole={currentRole}
+                userName={currentEmployee?.fullName || (currentRole === 'owner' ? 'Ardiansyah Saputra, S.E (CEO)' : 'Staf ARMEY')}
+              />
+            )}
+
+            {/* TAB: LAPORAN LABA RUGI KOMPLIT PSAK + DOWNLOAD PDF */}
+            {activeTab === 'finance_pnl' && isAllowedTab && (
+              <ProfitAndLossStatementView
                 currentRole={currentRole}
                 transactions={transactions}
                 orders={unifiedOrders}
-                inventory={inventory}
-                onAddTransaction={handleAddExpense}
-                onUpdateTransaction={handleUpdateTransaction}
-                onDeleteTransaction={handleDeleteTransaction}
-                onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
-                onRefreshTransactions={loadDataFromDb}
-                initialTab={
-                  activeTab === 'finance_cashflow' ? 'cash_flow' : 
-                  activeTab === 'finance_accounting' ? 'accounting' : 
-                  activeTab === 'finance_neraca' ? 'neraca' :
-                  activeTab === 'finance_neraca_saldo' ? 'neraca_saldo' :
-                  activeTab === 'finance_utang_piutang' ? 'utang_piutang' :
-                  activeTab === 'finance_aset_tetap' ? 'aset_tetap' :
-                  activeTab === 'finance_spk_costing' ? 'spk_costing' :
-                  'buku_kas'
-                }
               />
-            </div>
-          )}
-
-          {/* TAB: PEMBUAT INVOICE MANUAL (4 PILIHAN TEMPLATE) */}
-          {activeTab === 'finance_invoice' && isAllowedTab && (
-            <ManualInvoiceManagerView
-              currentRole={currentRole}
-              onNavigateTab={(tab) => setActiveTab(tab as ActiveTab)}
-            />
-          )}
-
-          {/* TAB: PENGAJUAN LEMBUR, REIMBURSE & KASBON (UNIVERSAL SEMUA KARYAWAN) */}
-          {['hr_overtime', 'hr_reimburse', 'hr_kasbon'].includes(activeTab) && isAllowedTab && (
-            <EmployeeRequestsSuite
-              currentRole={currentRole}
-              currentEmployee={currentEmployee}
-              initialTab={activeTab === 'hr_overtime' ? 'overtime' : activeTab === 'hr_reimburse' ? 'reimburse' : 'kasbon'}
-              orders={unifiedOrders}
-            />
-          )}
-
-          {/* TAB 7: SDM, PRESENSI VERMUK & PAYROLL SLIP GAJI */}
-          {activeTab === 'hr_payroll' && isAllowedTab && (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-black tracking-tight text-slate-900">
-                    SDM, Presensi Vermuk & Payroll Slip Gaji
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Sistem penggajian bulanan staf kantor dan upah borongan sabtuan tukang jahit & meja potong
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setIsAttendanceModalOpen(true)}
-                    className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 transition-colors"
-                  >
-                    <UserCheck className="h-4 w-4 text-emerald-600" />
-                    <span>Absensi Vermuk & GPS</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* SUB-TAB SWITCHER: GAJI BULANAN STAF VS UPAH BORONGAN SABTUAN */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2">
-                <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                  <button
-                    type="button"
-                    onClick={() => setPayrollSubTab('MONTHLY')}
-                    className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                      payrollSubTab === 'MONTHLY'
-                        ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <Users className="h-4 w-4 text-indigo-600" />
-                    <span>Gaji Bulanan & Harian (Staf & Manajemen)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPayrollSubTab('BORONGAN_WEEKLY')}
-                    className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                      payrollSubTab === 'BORONGAN_WEEKLY'
-                        ? 'bg-white text-indigo-900 shadow-xs ring-1 ring-indigo-300'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <Scissors className="h-4 w-4 text-indigo-600" />
-                    <span>Upah Borongan Sabtuan (Tukang Jahit & Meja Potong)</span>
-                    <span className="rounded-full bg-indigo-100 text-indigo-800 text-[10px] px-2 py-0.5 font-bold">
-                      Sabtuan
-                    </span>
-                  </button>
-                </div>
-
-                {payrollSubTab === 'BORONGAN_WEEKLY' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingBoronganRecord(null);
-                      setBoronganForm({
-                        employeeName: boronganWorkersList[0]?.fullName || 'Pak Engkas',
-                        spkNumber: unifiedOrders[0]?.spkNumber || '',
-                        customerName: unifiedOrders[0]?.customerName || '',
-                        itemModel: unifiedOrders[0]?.itemModel || 'Kemeja PDH / PDL / Korsa Seragam',
-                        workType: 'JAHIT',
-                        workTypeLabel: 'Jahit Rakit Kemeja (Full)',
-                        qtyPcs: unifiedOrders[0]?.totalQuantity || 10,
-                        ratePerPcs: 15000,
-                        notes: '',
-                        workDate: new Date().toISOString().slice(0, 10),
-                      });
-                      setIsBoronganModalOpen(true);
-                    }}
-                    className="flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                    <span>+ Catat Hasil Jahit / Cutting</span>
-                  </button>
-                )}
-              </div>
-
-              {/* VIEW 1: GAJI BULANAN & HARIAN (STAF & MANAJEMEN) */}
-              {payrollSubTab === 'MONTHLY' && (
-                <div className="space-y-6">
-                  {/* 6 KARTU EKSEKUTIF RINGKASAN PAYROLL & TOTAL GAJI */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
-                {/* 1. Total Gaji Karyawan */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-blue-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Gaji Karyawan</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
-                      <Users className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-slate-900 tracking-tight font-mono">
-                    {formatRupiah(payrollSummary.totalGajiPokokDanMakan)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-slate-500 font-medium">
-                    <span className="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">Pokok + Makan</span>
-                    <span className="truncate">{payrollSummary.totalEmployeesCount} Orang</span>
-                  </div>
-                </div>
-
-                {/* 2. Total Bonus Siap Cair */}
-                <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 shadow-xs hover:border-emerald-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Bonus Siap Cair</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200">
-                      <CheckCircle2 className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-emerald-700 tracking-tight font-mono">
-                    +{formatRupiah(payrollSummary.totalBonusCair)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-emerald-700 font-medium truncate">
-                    <span className="bg-emerald-100/80 px-1.5 py-0.5 rounded font-bold">Lunas 100%</span>
-                    <span>SPK, Desain, Press, KPI</span>
-                  </div>
-                </div>
-
-                {/* 3. Total Bonus Pending */}
-                <div className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 shadow-xs hover:border-amber-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">Bonus Pending</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-200">
-                      <Clock className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-amber-700 tracking-tight font-mono">
-                    {formatRupiah(payrollSummary.totalBonusPending)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-amber-700 font-medium truncate">
-                    <span className="bg-amber-100/80 px-1.5 py-0.5 rounded font-bold">Tertahan</span>
-                    <span>Tunggu pelunasan SPK</span>
-                  </div>
-                </div>
-
-                {/* 4. Total Upah Lembur */}
-                <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-4 shadow-xs hover:border-indigo-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800">Total Upah Lembur</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-200">
-                      <Sparkles className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-indigo-700 tracking-tight font-mono">
-                    +{formatRupiah(payrollSummary.totalOvertimePay)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-indigo-700 font-medium truncate">
-                    <span className="bg-indigo-100/80 px-1.5 py-0.5 rounded font-bold">{payrollSummary.totalOvertimeHours} Jam</span>
-                    <span>Resmi Disetujui</span>
-                  </div>
-                </div>
-
-                {/* 5. Total Potongan Absen Telat */}
-                <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 shadow-xs hover:border-rose-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">Potongan Denda Absen</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-700 border border-rose-200">
-                      <AlertTriangle className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-rose-700 tracking-tight font-mono">
-                    -{formatRupiah(payrollSummary.totalLateDeductions)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-rose-700 font-medium truncate">
-                    <span className="bg-rose-100/80 px-1.5 py-0.5 rounded font-bold">{payrollSummary.totalLateMinutes} Mnt</span>
-                    <span>Blok 15 Menit + Alpa/Izin</span>
-                  </div>
-                </div>
-
-                {/* 6. Total Keseluruhan Gaji yang Harus Ditransfer */}
-                <div className="rounded-2xl border border-slate-900 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-4 shadow-md text-white hover:shadow-indigo-950/20 transition-all ring-1 ring-white/10">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Total Siap Ditransfer</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                      <Wallet className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-lg font-black text-white tracking-tight font-mono">
-                    {formatRupiah(payrollSummary.totalNetTransfer)}
-                  </div>
-                  <div className="mt-1.5 flex items-center justify-between text-[10px] text-emerald-300 font-bold truncate">
-                    <span className="bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">Grand Total Net</span>
-                    <span className="text-slate-400 font-normal">{payrollSummary.totalEmployeesCount} Karyawan</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Employee Payroll Table */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Daftar Penggajian & Slip Gaji Karyawan Workshop
-                    </h3>
-                    <p className="text-[11px] text-slate-500">
-                      Perhitungan otomatis gaji kehadiran, lembur, bonus SPK, dan kasbon sesuai periode bulan terpilih.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-slate-600">Filter Periode Bulan:</span>
-                    <input
-                      type="month"
-                      value={payrollSelectedMonth}
-                      onChange={(e) => {
-                        if (e.target.value) setPayrollSelectedMonth(e.target.value);
-                      }}
-                      className="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-bold text-indigo-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setPayrollSelectedMonth(new Date().toISOString().slice(0, 7))}
-                      className={`text-xs font-bold px-2.5 py-1.5 rounded-xl border transition-colors cursor-pointer ${
-                        payrollSelectedMonth === new Date().toISOString().slice(0, 7)
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                      }`}
-                    >
-                      Bulan Ini
-                    </button>
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
-                      <tr>
-                        <th className="p-3">Nama Karyawan</th>
-                        <th className="p-3">Divisi / Role</th>
-                        <th className="p-3 text-center">Hari Hadir</th>
-                        <th className="p-3 text-center">Jam Lembur (Rp 15k/j)</th>
-                        <th className="p-3 text-right">Gaji Pokok</th>
-                        <th className="p-3 text-right">Komisi SPK</th>
-                        <th className="p-3 text-right">Potongan Kasbon</th>
-                        <th className="p-3 text-right">Estimasi Gaji Bersih</th>
-                        <th className="p-3 text-right">Slip Gaji</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {monthlyEmployeesList.map((emp) => {
-                        // Helper pencocokan ID atau Nama Karyawan
-                        const isEmpMatch = (targetId?: string, targetName?: string) => {
-                          if (targetId && emp.id && targetId.trim().toLowerCase() === emp.id.trim().toLowerCase()) return true;
-                          if (!targetName || !emp.fullName) return false;
-                          const n1 = targetName.toLowerCase().replace(/[^a-z0-9]/g, '');
-                          const n2 = emp.fullName.toLowerCase().replace(/[^a-z0-9]/g, '');
-                          return n1 === n2 || n1.includes(n2) || n2.includes(n1);
-                        };
-
-                        const currentYearMonth = payrollSelectedMonth;
-
-                        // Filter absensi HANYA untuk bulan berjalan dan cocok dengan karyawan
-                        const empAttendances = recentAttendances.filter((att) => {
-                          if (!isEmpMatch(att.employeeId, att.employeeName)) return false;
-                          const d = String(att.date || '');
-                          return !d || d.startsWith(currentYearMonth);
-                        });
-
-                        // Kelompokkan per tanggal unik untuk menghitung hari kerja riil dan absensi masuk pertama
-                        const attendancesByDate = new Map<string, any[]>();
-                        empAttendances.forEach((att) => {
-                          const dt = att.date || 'default';
-                          if (!attendancesByDate.has(dt)) {
-                            attendancesByDate.set(dt, []);
-                          }
-                          attendancesByDate.get(dt)!.push(att);
-                        });
-
-                        // Hari Masuk: jumlah tanggal unik di mana karyawan hadir / masuk
-                        const workDays = attendancesByDate.size || empAttendances.filter((att) => att.type !== 'OUT').length;
-                        const mealTotal = (emp.mealAllowancePerDay || 8500) * workDays;
-                        const {
-                          computedBaseSalary: baseSalary,
-                          totalWorkingDays,
-                          isProrated,
-                        } = calculateProratedBaseSalary(
-                          emp.baseSalary,
-                          workDays,
-                          payrollSelectedMonth,
-                          emp.isDaily,
-                          emp.dailyRate || 85000
-                        );
-
-                        // Hitung keterlambatan HANYA dari absen masuk pertama (IN) tiap hari kerja sesuai Skema Resmi Blok 15 Menit
-                        let lateMinutes = 0;
-                        let lateDeduction = 0;
-                        attendancesByDate.forEach((dayAtts) => {
-                          const inAtt = dayAtts.find((a) => a.type === 'IN') || dayAtts[0];
-                          if (inAtt && inAtt.type !== 'OUT') {
-                            const directPenalty = typeof inAtt.latePenalty === 'number' ? inAtt.latePenalty : undefined;
-                            const directMinutes = typeof inAtt.lateMinutes === 'number' ? inAtt.lateMinutes : undefined;
-
-                            if (directPenalty !== undefined) {
-                              const isLate = inAtt.isLate ?? (directPenalty > 0 || (directMinutes && directMinutes > 0));
-                              if (isLate) {
-                                lateMinutes += (directMinutes !== undefined ? directMinutes : (inAtt.time ? calculateOfficialLatePenalty(inAtt.time, 'IN').lateMinutes : 0));
-                                lateDeduction += directPenalty;
-                              }
-                            } else {
-                              const penaltyRes = calculateOfficialLatePenalty(inAtt.time || '08:00', 'IN');
-                              if (penaltyRes.isLate) {
-                                lateMinutes += penaltyRes.lateMinutes;
-                                lateDeduction += penaltyRes.fineAmount;
-                              }
-                            }
-                          }
-                        });
-
-                        const alphaDays = empAttendances.filter((att) => att.status === 'ALFA').length;
-                        const izinDays = empAttendances.filter((att) => att.status === 'IZIN').length;
-                        const sickWithoutCertDays = empAttendances.filter((att) => att.status === 'SAKIT_TANPA_SKD').length;
-                        const totalDeductions = lateDeduction + (alphaDays * 70000) + (izinDays * 50000) + (sickWithoutCertDays * 30000);
-
-                        // Sinkronisasi Pengajuan Lembur Terverifikasi / Disetujui (APPROVED / DISBURSED) Periode Bulan Berjalan
-                        const empApprovedOvertimes = (overtimeRequests || []).filter((r: any) => {
-                          if (!['APPROVED', 'VERIFIED', 'DISBURSED'].includes(r.status)) return false;
-                          if (!isEmpMatch(r.employeeId, r.employeeName)) return false;
-                          const rDate = String(r.date || r.createdAt || '');
-                          return !rDate || rDate.startsWith(currentYearMonth);
-                        });
-                        const overtimeHours = Number(
-                          empApprovedOvertimes.reduce((sum: number, r: any) => sum + (Number(r.totalHours) || 0), 0).toFixed(1)
-                        );
-                        const overtimePay = empApprovedOvertimes.reduce((sum: number, r: any) => {
-                          const est = Number(r.totalEstimatedPay);
-                          if (!isNaN(est) && est > 0) return sum + est;
-                          const hrs = Number(r.totalHours) || 0;
-                          const rate = Number(r.ratePerHour) || 15000;
-                          return sum + (hrs * rate);
-                        }, 0);
-
-                        // Sinkronisasi Potongan Kasbon Terverifikasi / Disetujui (APPROVED / VERIFIED)
-                        const empApprovedKasbons = (kasbonRequests || []).filter((k: any) => {
-                          if (!['APPROVED', 'VERIFIED'].includes(k.status)) return false;
-                          return isEmpMatch(k.employeeId, k.employeeName);
-                        });
-                        const kasbonAmount = empApprovedKasbons.reduce((sum: number, k: any) => {
-                          const rem = Number(k.remainingBalance !== undefined ? k.remainingBalance : k.amount);
-                          return sum + (isNaN(rem) ? 0 : rem);
-                        }, 0);
-
-                        // Sinkronisasi Klaim Reimbursement yang BELUM Dicairkan (Semua pengajuan yang belum dicairkan terpisah: status !== 'DISBURSED' dan !== 'REJECTED')
-                        const empApprovedReimburse = (reimburseRequests || []).filter((rmb: any) => {
-                          if (rmb.status === 'DISBURSED' || rmb.status === 'REJECTED') return false;
-                          if (!isEmpMatch(rmb.employeeId, rmb.employeeName)) return false;
-                          const rDate = String(rmb.date || rmb.createdAt || '');
-                          return !rDate || rDate.startsWith(currentYearMonth);
-                        });
-                        const reimburseAmount = empApprovedReimburse.reduce((sum: number, rmb: any) => sum + (Number(rmb.amount) || 0), 0);
-
-                        // Reimbursement yang SUDAH dicairkan / ditransfer sebelumnya (tidak menambah take home pay slip gaji)
-                        const empDisbursedReimburse = (reimburseRequests || []).filter((rmb: any) => {
-                          if (rmb.status !== 'DISBURSED') return false;
-                          if (!isEmpMatch(rmb.employeeId, rmb.employeeName)) return false;
-                          const rDate = String(rmb.date || rmb.createdAt || '');
-                          return !rDate || rDate.startsWith(currentYearMonth);
-                        });
-                        const reimburseDisbursedAmount = empDisbursedReimburse.reduce((sum: number, rmb: any) => sum + (Number(rmb.amount) || 0), 0);
-
-                        // Sinkronisasi Otomatis Komisi Marketing / Sales dari Pesanan SPK (HANYA SPK LUNAS YANG MASUK SLIP GAJI!)
-                        const commissionResult = calculateEmployeeCommissionForOrders(
-                          emp.fullName,
-                          unifiedOrders,
-                          transactions,
-                          'THIS_MONTH',
-                          payrollSelectedMonth
-                        );
-                        const commissionAmount = commissionResult.paidCommission;
-                        const commissionPendingAmount = commissionResult.pendingCommission;
-                        const commissionPaidCount = commissionResult.paidCount;
-                        const commissionPendingCount = commissionResult.pendingCount;
-
-                        // Sinkronisasi Otomatis Bonus Desain Mockup ACC untuk Divisi Desain (Fariz Arsy)
-                        const isDesigner = emp.division === 'desain' || emp.fullName === 'Fariz Arsy' || emp.id === 'ARM-EMP-002';
-                        const designerBonusResult = isDesigner
-                          ? calculateDesignerBonus(unifiedOrders, emp.fullName, payrollSelectedMonth)
-                          : null;
-                        const designBonusAmount = designerBonusResult ? designerBonusResult.totalBonus : 0;
-                        const designApprovedCount = designerBonusResult ? designerBonusResult.totalAccCount : 0;
-
-                        // Sinkronisasi Otomatis Bonus Heat Press untuk Divisi Purchasing (Faisal Akbar)
-                        const isPurchasing = emp.division === 'purchasing' || emp.fullName === 'Faisal Akbar' || emp.id === 'ARM-EMP-243354';
-                        const purchasingBonusResult = isPurchasing
-                          ? calculatePurchasingBonusSummary(emp.fullName, payrollSelectedMonth)
-                          : null;
-                        const pressBonusAmount = purchasingBonusResult ? purchasingBonusResult.grandTotalApproved : 0;
-                        const pressPcsCount = purchasingBonusResult ? purchasingBonusResult.totalApprovedPcs : 0;
-
-                        // Evaluasi KPI & Karyawan Teladan dari HRD
-                        let kpiBonus = 0;
-                        if (typeof window !== 'undefined') {
-                          try {
-                            const s = localStorage.getItem('armey_hrd_employee_kpi_v2');
-                            if (s) {
-                              const arr = JSON.parse(s);
-                              const match = Array.isArray(arr) ? arr.find((item: any) => item && item.id === emp.id) : null;
-                              if (match && match.kpiScore) {
-                                if (match.kpiScore >= 95 || match.isModelEmployee) kpiBonus = 350000;
-                                else if (match.kpiScore >= 90) kpiBonus = 200000;
-                                else if (match.kpiScore >= 80) kpiBonus = 50000;
-                              }
-                            }
-                          } catch {}
-                        }
-
-                        // Reward Disiplin & Presensi Sempurna (+Rp 100.000)
-                        // Syarat: Kehadiran > 0, 0 menit telat (denda Rp 0), dan tanpa alpa / izin
-                        const isPerfectAttendance = workDays > 0 && lateMinutes === 0 && lateDeduction === 0 && alphaDays === 0 && izinDays === 0;
-                        const disciplineReward = isPerfectAttendance ? 100000 : 0;
-
-                        const net = Math.max(
-                          0,
-                          baseSalary + overtimePay + mealTotal + commissionAmount + designBonusAmount + pressBonusAmount + kpiBonus + disciplineReward + reimburseAmount - totalDeductions - kasbonAmount
-                        );
-
-                        const payrollData = {
-                          id: emp.id,
-                          name: emp.fullName,
-                          role: emp.position || emp.division,
-                          division: emp.division,
-                          phone: emp.phone,
-                          address: emp.address,
-                          nik: emp.nik,
-                          bankName: emp.bankName,
-                          bankAccount: emp.bankAccount,
-                          bankHolder: emp.bankHolder,
-                          contractDuration: emp.contractDuration,
-                          baseSalary: emp.baseSalary,
-                          isDaily: emp.isDaily,
-                          dailyRate: emp.dailyRate,
-                          mealAllowancePerDay: emp.mealAllowancePerDay || 8500,
-                          workDays: workDays,
-                          overtimeHours: overtimeHours,
-                          overtimePay: overtimePay,
-                          reimburseAmount: reimburseAmount,
-                          reimburseDisbursedAmount: reimburseDisbursedAmount,
-                          commissionAmount: commissionAmount,
-                          commissionPendingAmount: commissionPendingAmount,
-                          commissionPaidCount: commissionPaidCount,
-                          commissionPendingCount: commissionPendingCount,
-                          designBonusAmount: designBonusAmount,
-                          designApprovedCount: designApprovedCount,
-                          pressBonusAmount: pressBonusAmount,
-                          pressPcsCount: pressPcsCount,
-                          kpiBonus: kpiBonus,
-                          disciplineReward: disciplineReward,
-                          cashbon: kasbonAmount,
-                          lateMinutes: lateMinutes,
-                          lateDeduction: lateDeduction,
-                          alphaDays: alphaDays,
-                          izinDays: izinDays,
-                          sickWithoutCertDays: sickWithoutCertDays,
-                        };
-
-                        return (
-                          <tr key={emp.id} className="hover:bg-slate-50/60">
-                            <td className="p-3">
-                              <span className="font-bold text-slate-900 block">{emp.fullName}</span>
-                              <span className="text-[11px] text-slate-400 font-mono">{emp.phone}</span>
-                            </td>
-                            <td className="p-3 font-semibold text-slate-700">{emp.position || emp.division}</td>
-                            <td className="p-3 text-center font-bold text-slate-800">{workDays} Hari</td>
-                            <td className="p-3 text-center">
-                              {overtimeHours > 0 ? (
-                                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 border border-emerald-200">
-                                  <span>{overtimeHours} Jam</span>
-                                  <span className="text-[10px] text-emerald-700 font-semibold">(+{formatRupiah(overtimePay)})</span>
-                                </span>
-                              ) : (
-                                <span className="rounded-md bg-indigo-50/70 text-slate-400 font-medium px-2 py-0.5 border border-indigo-100">
-                                  0 Jam (+Rp 0)
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right font-mono">
-                              <span className="font-bold text-slate-800 block">{formatRupiah(baseSalary)}</span>
-                              {isProrated ? (
-                                <span className="block text-[9px] text-amber-700 font-semibold">
-                                  Prorata {workDays}/{totalWorkingDays} Hari
-                                </span>
-                              ) : (
-                                <span className="block text-[9px] text-slate-400">
-                                  {emp.isDaily ? 'Harian' : `${totalWorkingDays} Hari Penuh`}
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right font-mono font-bold">
-                              {commissionAmount > 0 || designBonusAmount > 0 || pressBonusAmount > 0 || kpiBonus > 0 || disciplineReward > 0 || reimburseAmount > 0 ? (
-                                <div className="space-y-0.5">
-                                  {commissionAmount > 0 && (
-                                    <div className="text-emerald-700">
-                                      <span>+{formatRupiah(commissionAmount)}</span>
-                                      <span className="block text-[9px] text-emerald-600 font-normal">
-                                        Komisi ({commissionResult.orderCount} SPK)
-                                      </span>
-                                    </div>
-                                  )}
-                                  {designBonusAmount > 0 && (
-                                    <div className="text-purple-700">
-                                      <span>+{formatRupiah(designBonusAmount)}</span>
-                                      <span className="block text-[9px] text-purple-600 font-normal">
-                                        Bonus Desain ({designApprovedCount} ACC)
-                                      </span>
-                                    </div>
-                                  )}
-                                  {pressBonusAmount > 0 && (
-                                    <div className="text-emerald-700">
-                                      <span>+{formatRupiah(pressBonusAmount)}</span>
-                                      <span className="block text-[9px] text-emerald-600 font-normal">
-                                        Bonus Press ({pressPcsCount} Pcs ACC)
-                                      </span>
-                                    </div>
-                                  )}
-                                  {kpiBonus > 0 && (
-                                    <div className="text-amber-700">
-                                      <span>+{formatRupiah(kpiBonus)}</span>
-                                      <span className="block text-[9px] text-amber-600 font-normal">
-                                        Bonus Teladan KPI
-                                      </span>
-                                    </div>
-                                  )}
-                                  {disciplineReward > 0 && (
-                                    <div className="text-emerald-700">
-                                      <span>+{formatRupiah(disciplineReward)}</span>
-                                      <span className="block text-[9px] text-emerald-600 font-bold">
-                                        ★ Reward Hadir Sempurna
-                                      </span>
-                                    </div>
-                                  )}
-                                  {reimburseAmount > 0 && (
-                                    <div className="text-blue-700">
-                                      <span>+{formatRupiah(reimburseAmount)}</span>
-                                      <span className="block text-[9px] text-blue-600 font-semibold">
-                                        Reimburse Belum Cair
-                                      </span>
-                                    </div>
-                                  )}
-                                </div>
-                              ) : (
-                                <span className="text-slate-400 font-normal">Rp 0</span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right font-mono font-bold">
-                              {kasbonAmount > 0 ? (
-                                <span className="text-rose-600 font-black">-{formatRupiah(kasbonAmount)}</span>
-                              ) : (
-                                <span className="text-slate-400 font-normal">Rp 0</span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right font-mono font-black text-armey-900">
-                              {formatRupiah(net)}
-                            </td>
-                            <td className="p-3 text-right">
-                              <button
-                                onClick={() => setSelectedPayslipEmp(payrollData as any)}
-                                className="rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 px-3 py-1 font-bold text-[11px] hover:bg-emerald-100 transition-colors cursor-pointer"
-                              >
-                                Lihat Slip Gaji
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                    <tfoot className="bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-900">
-                      <tr>
-                        <td colSpan={2} className="p-3 text-slate-800 font-black">
-                          TOTAL REKAPITULASI PAYROLL ({payrollSummary.totalEmployeesCount} KARYAWAN)
-                        </td>
-                        <td className="p-3 text-center text-slate-500">-</td>
-                        <td className="p-3 text-center text-indigo-700 font-mono">
-                          {payrollSummary.totalOvertimeHours > 0 ? (
-                            <span>{payrollSummary.totalOvertimeHours} Jam (+{formatRupiah(payrollSummary.totalOvertimePay)})</span>
-                          ) : (
-                            '0 Jam'
-                          )}
-                        </td>
-                        <td className="p-3 text-right font-mono text-slate-800">
-                          {formatRupiah(payrollSummary.totalBaseSalary)}
-                        </td>
-                        <td className="p-3 text-right font-mono text-emerald-700">
-                          +{formatRupiah(payrollSummary.totalBonusCair)}
-                        </td>
-                        <td className="p-3 text-right font-mono text-rose-600">
-                          {payrollSummary.totalKasbonDeduction > 0 ? `-${formatRupiah(payrollSummary.totalKasbonDeduction)}` : 'Rp 0'}
-                        </td>
-                        <td className="p-3 text-right font-mono text-sm font-black text-indigo-900">
-                          {formatRupiah(payrollSummary.totalNetTransfer)}
-                        </td>
-                        <td className="p-3 text-right">
-                          <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            Semua Lunas
-                          </span>
-                        </td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-
-              {/* Recent Attendances */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-3">
-                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <UserCheck className="h-4 w-4 text-emerald-600" />
-                  <span>Log Absensi Vermuk & Lokasi GPS Hari Ini</span>
-                </h3>
-                <div className="space-y-2">
-                  {recentAttendances.map((att, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-black">
-                          {att.employeeName.slice(0, 1)}
-                        </div>
-                        <div>
-                          <p className="font-bold text-slate-900">{att.employeeName}</p>
-                          <p className="text-[11px] text-slate-500">{att.role}</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-mono font-bold text-emerald-700">
-                          {att.type === 'IN' ? 'Masuk' : 'Pulang'}: {att.time} WIB
-                        </span>
-                        <p className="text-[10px] text-slate-400">
-                          GPS: {att.coords?.lat.toFixed(4)}, {att.coords?.lng.toFixed(4)} (Radius OK)
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* VIEW 2: UPAH BORONGAN SABTUAN (TUKANG JAHIT & MEJA POTONG) */}
-          {payrollSubTab === 'BORONGAN_WEEKLY' && (
-            <div className="space-y-6">
-              {/* BAR KONTROL PERIODE SABTU & FILTER */}
-              <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/70 via-white to-indigo-50/40 p-4 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-indigo-600" />
-                      <span>Pilih Periode Hari Sabtu:</span>
-                    </span>
-                    <select
-                      value={selectedSaturdayDate}
-                      onChange={(e) => setSelectedSaturdayDate(e.target.value)}
-                      className="rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-black text-indigo-900 shadow-2xs focus:ring-2 focus:ring-indigo-500 cursor-pointer"
-                    >
-                      {getRecentSaturdayOptions(8).map((opt) => (
-                        <option key={opt.dateStr} value={opt.dateStr}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-500">Filter Tenaga Kerja:</span>
-                    <select
-                      value={boronganWorkerFilter}
-                      onChange={(e) => setBoronganWorkerFilter(e.target.value)}
-                      className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:ring-2 focus:ring-indigo-500 cursor-pointer"
-                    >
-                      <option value="ALL">Semua Tenaga Kerja Borongan</option>
-                      {boronganWorkersList.map((emp) => (
-                        <option key={emp.fullName} value={emp.fullName}>
-                          {emp.fullName}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold border border-emerald-200">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>Siklus Pembayaran: Seminggu Sekali Tiap Hari Sabtu</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* 5 KARTU METRIK EKSEKUTIF BORONGAN SABTUAN */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-                {/* 1. Total Hasil Pcs Selesai */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-indigo-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Pcs Selesai</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100">
-                      <Package className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-xl font-black text-slate-900 tracking-tight font-mono">
-                    {boronganSaturdayKpi.totalPcs.toLocaleString('id-ID')} Pcs
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-slate-500 font-medium">
-                    <span className="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">Output Sabtuan</span>
-                    <span>dari {boronganSaturdayKpi.uniqueSpk} SPK Beres</span>
-                  </div>
-                </div>
-
-                {/* 2. Tenaga Kerja Aktif */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs hover:border-blue-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penjahit & Cutting</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
-                      <Users className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-xl font-black text-slate-900 tracking-tight font-mono">
-                    {boronganSaturdayKpi.activeWorkersCount} Orang
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-blue-700 font-medium">
-                    <span className="bg-blue-100/70 px-1.5 py-0.5 rounded font-bold">Tenaga Borongan</span>
-                    <span>Aktif Menyetor</span>
-                  </div>
-                </div>
-
-                {/* 3. Total Upah Kotor Sabtuan */}
-                <div className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 shadow-xs hover:border-amber-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">Total Upah Kotor</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-200">
-                      <Coins className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-xl font-black text-amber-800 tracking-tight font-mono">
-                    {formatRupiah(boronganSaturdayKpi.totalGross)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-amber-700 font-medium">
-                    <span className="bg-amber-100 px-1.5 py-0.5 rounded font-bold">Piece-Rate</span>
-                    <span>Tarif per model baju</span>
-                  </div>
-                </div>
-
-                {/* 4. Pemotongan Kasbon Mingguan */}
-                <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 shadow-xs hover:border-rose-300 transition-all">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">Potongan Kasbon</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-700 border border-rose-200">
-                      <AlertTriangle className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-xl font-black text-rose-700 tracking-tight font-mono">
-                    -{formatRupiah(boronganSaturdayKpi.totalKasbon)}
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[10px] text-rose-700 font-medium">
-                    <span className="bg-rose-100 px-1.5 py-0.5 rounded font-bold">Cicilan Kasbon</span>
-                    <span>Dipotong Sabtuan</span>
-                  </div>
-                </div>
-
-                {/* 5. Total Bersih Siap Ditransfer Hari Sabtu */}
-                <div className="rounded-2xl border border-slate-900 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-4 shadow-md text-white hover:shadow-indigo-950/20 transition-all ring-1 ring-white/10">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Siap Cair Sabtu</span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                      <Wallet className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="text-xl font-black text-white tracking-tight font-mono">
-                    {formatRupiah(boronganSaturdayKpi.totalNet)}
-                  </div>
-                  <div className="mt-1.5 flex items-center justify-between text-[10px] text-emerald-300 font-bold truncate">
-                    <span className="bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">Grand Total Net</span>
-                    <span className="text-slate-400 font-normal">Transfer Sabtu</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* TABEL 1: REKAPITULASI UPAH SABTUAN KARYAWAN BORONGAN */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <Scissors className="h-4 w-4 text-indigo-600" />
-                      <span>Daftar Upah Sabtuan Karyawan Penjahit & Cutting ({formatSaturdayDisplay(selectedSaturdayDate)})</span>
-                    </h3>
-                    <p className="text-[11px] text-slate-500">
-                      Upah dihitung murni berdasarkan hasil jumlah potong/jahit yang selesai dan tarif per pcs masing-masing model pakaian.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
-                      <tr>
-                        <th className="p-3">Nama Tenaga Kerja</th>
-                        <th className="p-3">Kategori / Spesialis</th>
-                        <th className="p-3 text-center">SPK Dikerjakan</th>
-                        <th className="p-3 text-center">Total Pcs Selesai</th>
-                        <th className="p-3 text-right">Upah Pcs SPK</th>
-                        <th className="p-3 text-right">Uang Makan Sabtuan</th>
-                        <th className="p-3 text-right">Total Upah Kotor</th>
-                        <th className="p-3 text-right">Potongan Kasbon</th>
-                        <th className="p-3 text-right">Upah Bersih Diterima</th>
-                        <th className="p-3 text-center">Status</th>
-                        <th className="p-3 text-right">Slip Gaji Sabtuan</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {boronganWorkersList.map((emp) => {
-                        const summary = calculateWeeklyBoronganSummary(emp.fullName, selectedSaturdayDate, kasbonRequests, emp.id);
-                        const hasRecords = summary.records.length > 0;
-                        const isPaid = summary.isAllPaid;
-
-                        return (
-                          <tr key={emp.fullName} className="hover:bg-slate-50/60">
-                            <td className="p-3">
-                              <span className="font-bold text-slate-900 block">{emp.fullName}</span>
-                              <span className="text-[11px] text-slate-400 font-mono">{emp.phone || '-'}</span>
-                            </td>
-                            <td className="p-3">
-                              <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 text-indigo-800 font-semibold px-2 py-0.5 border border-indigo-100 text-[11px]">
-                                {emp.position || 'Cutting & Jahit'}
-                              </span>
-                            </td>
-                            <td className="p-3 text-center font-bold text-slate-800">
-                              {summary.totalSpkCount} SPK
-                            </td>
-                            <td className="p-3 text-center">
-                              <span className="font-black text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">
-                                {summary.totalPcs} Pcs
-                              </span>
-                            </td>
-                            <td className="p-3 text-right font-mono text-slate-800 font-semibold">
-                              {formatRupiah(summary.totalPieceRateWage)}
-                            </td>
-                            <td className="p-3 text-right">
-                              <span className="inline-flex items-center gap-1 font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
-                                +Rp 50.000
-                              </span>
-                            </td>
-                            <td className="p-3 text-right font-mono text-purple-950 font-bold">
-                              {formatRupiah(summary.totalGrossWage)}
-                            </td>
-                            <td className="p-3 text-right font-mono font-bold">
-                              {summary.totalKasbonDeduction > 0 ? (
-                                <span className="text-rose-600 font-black">-{formatRupiah(summary.totalKasbonDeduction)}</span>
-                              ) : (
-                                <span className="text-slate-400 font-normal">Rp 0</span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right font-mono font-black text-indigo-950 text-sm">
-                              {formatRupiah(summary.netWage)}
-                            </td>
-                            <td className="p-3 text-center">
-                              {isPaid ? (
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                  Lunas Transfer
-                                </span>
-                              ) : hasRecords ? (
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
-                                  Siap Cair Sabtu
-                                </span>
-                              ) : (
-                                <span className="inline-block text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-500">
-                                  Belum Ada Setoran
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSelectedPayslipEmp({
-                                    id: emp.id,
-                                    name: emp.fullName,
-                                    role: emp.position || 'Penjahit & Meja Potong Borongan',
-                                    division: emp.division || 'produksi',
-                                    phone: emp.phone,
-                                    address: emp.address,
-                                    nik: emp.nik,
-                                    bankName: emp.bankName,
-                                    bankAccount: emp.bankAccount,
-                                    bankHolder: emp.bankHolder || emp.fullName,
-                                    contractDuration: emp.contractDuration || 'Tenaga Borongan Sabtuan',
-                                    baseSalary: 0,
-                                    salaryType: 'BORONGAN',
-                                    isBorongan: true,
-                                    saturdayPeriodDate: selectedSaturdayDate,
-                                    workDays: summary.records.length > 0 ? 6 : 0,
-                                    mealAllowancePerDay: 0,
-                                    overtimeHours: 0,
-                                    overtimePay: 0,
-                                    cashbon: summary.totalKasbonDeduction,
-                                    notes: `Upah Borongan Sabtuan Periode ${formatSaturdayDisplay(selectedSaturdayDate)}. Total: ${summary.totalPcs} Pcs dari ${summary.totalSpkCount} SPK. Jatah Uang Makan: Rp 50.000/minggu.`,
-                                  });
-                                }}
-                                className="rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-1 font-bold text-[11px] hover:bg-indigo-100 transition-colors cursor-pointer inline-flex items-center gap-1"
-                              >
-                                <FileText className="h-3.5 w-3.5" />
-                                <span>Slip Sabtuan</span>
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                    <tfoot className="bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-900">
-                      <tr>
-                        <td colSpan={2} className="p-3 text-slate-800 font-black">
-                          TOTAL REKAPITULASI SABTUAN
-                        </td>
-                        <td className="p-3 text-center text-indigo-700 font-mono">
-                          {boronganSaturdayKpi.uniqueSpk} SPK
-                        </td>
-                        <td className="p-3 text-center text-indigo-900 font-mono font-black">
-                          {boronganSaturdayKpi.totalPcs.toLocaleString('id-ID')} Pcs
-                        </td>
-                        <td className="p-3 text-right font-mono text-slate-800 font-semibold">
-                          {formatRupiah(boronganSaturdayKpi.totalPieceWage)}
-                        </td>
-                        <td className="p-3 text-right font-mono text-emerald-700 font-bold">
-                          +{formatRupiah(boronganSaturdayKpi.totalMealAllowance)}
-                        </td>
-                        <td className="p-3 text-right font-mono text-purple-950 font-black">
-                          {formatRupiah(boronganSaturdayKpi.totalGross)}
-                        </td>
-                        <td className="p-3 text-right font-mono text-rose-600 font-bold">
-                          {boronganSaturdayKpi.totalKasbon > 0 ? `-${formatRupiah(boronganSaturdayKpi.totalKasbon)}` : 'Rp 0'}
-                        </td>
-                        <td className="p-3 text-right font-mono text-sm font-black text-indigo-950">
-                          {formatRupiah(boronganSaturdayKpi.totalNet)}
-                        </td>
-                        <td colSpan={2} className="p-3 text-right">
-                          <span className="text-[11px] text-slate-500 font-medium">
-                            Periode: {formatSaturdayDisplay(selectedSaturdayDate)}
-                          </span>
-                        </td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-
-              {/* TABEL 2: LOG RINCIAN SETORAN PCS JAHIT & CUTTING */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <Package className="h-4 w-4 text-emerald-600" />
-                      <span>Buku Log Rincian Pengerjaan Pcs Jahit & Meja Potong (Realtime)</span>
-                    </h3>
-                    <p className="text-[11px] text-slate-500">
-                      Daftar bukti pengerjaan per nomor SPK, jenis pakaian, tarif upah satuan, dan kuantiti yang diserahkan penjahit.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingBoronganRecord(null);
-                      setBoronganForm({
-                        employeeName: boronganWorkerFilter !== 'ALL' ? boronganWorkerFilter : (boronganWorkersList[0]?.fullName || 'Pak Engkas'),
-                        spkNumber: unifiedOrders[0]?.spkNumber || '',
-                        customerName: unifiedOrders[0]?.customerName || '',
-                        itemModel: unifiedOrders[0]?.itemModel || 'Kemeja PDH / PDL / Korsa Seragam',
-                        workType: 'JAHIT',
-                        workTypeLabel: 'Jahit Rakit Kemeja (Full)',
-                        qtyPcs: unifiedOrders[0]?.totalQuantity || 10,
-                        ratePerPcs: 15000,
-                        notes: '',
-                        workDate: new Date().toISOString().slice(0, 10),
-                      });
-                      setIsBoronganModalOpen(true);
-                    }}
-                    className="flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                    <span>+ Catat Hasil Baru</span>
-                  </button>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50/90 text-slate-700 uppercase tracking-wider border-b border-slate-200 text-[11px] font-bold">
-                      <tr>
-                        <th className="p-3">Tanggal</th>
-                        <th className="p-3">No. SPK & Pemesan</th>
-                        <th className="p-3">Tenaga Kerja</th>
-                        <th className="p-3">Model Pakaian & Pengerjaan</th>
-                        <th className="p-3 text-center">Qty Selesai</th>
-                        <th className="p-3 text-right">Tarif / Pcs</th>
-                        <th className="p-3 text-right">Subtotal Upah</th>
-                        <th className="p-3 text-center">Status</th>
-                        <th className="p-3 text-center">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {filteredSaturdayRecords.length === 0 ? (
-                        <tr>
-                          <td colSpan={9} className="p-8 text-center text-slate-400">
-                            <Scissors className="h-8 w-8 mx-auto mb-2 text-slate-300" />
-                            <p className="font-bold text-sm text-slate-600">Belum ada catatan pengerjaan borongan untuk periode Sabtu ini.</p>
-                            <p className="text-xs text-slate-400 mt-1">Klik tombol "+ Catat Hasil Jahit / Cutting" di atas untuk menambahkan hasil pengerjaan penjahit.</p>
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredSaturdayRecords.map((r) => (
-                          <tr key={r.id} className="hover:bg-slate-50/60">
-                            <td className="p-3 font-mono text-slate-600 whitespace-nowrap">
-                              {r.workDate}
-                            </td>
-                            <td className="p-3">
-                              <span className="font-bold text-indigo-900 font-mono block">{r.spkNumber || 'Non-SPK'}</span>
-                              <span className="text-[11px] text-slate-500">{r.customerName || '-'}</span>
-                            </td>
-                            <td className="p-3 font-bold text-slate-800">
-                              {r.employeeName}
-                            </td>
-                            <td className="p-3">
-                              <div className="font-semibold text-slate-900">{r.itemModel}</div>
-                              <div className="flex items-center gap-1.5 mt-0.5">
-                                <span className={`inline-block text-[10px] font-bold px-1.5 py-0.2 rounded border ${
-                                  r.workType === 'CUTTING'
-                                    ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                    : 'bg-indigo-50 text-indigo-800 border-indigo-200'
-                                }`}>
-                                  {r.workType === 'CUTTING' ? 'Meja Potong' : 'Jahit Pcs'}
-                                </span>
-                                {r.notes && (
-                                  <span className="text-[10px] text-slate-400 italic truncate max-w-[200px]">
-                                    ({r.notes})
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-                            <td className="p-3 text-center">
-                              <span className="font-black text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">
-                                {r.qtyPcs} Pcs
-                              </span>
-                            </td>
-                            <td className="p-3 text-right font-mono text-slate-700">
-                              {formatRupiah(r.ratePerPcs)}
-                            </td>
-                            <td className="p-3 text-right font-mono font-black text-indigo-950">
-                              {formatRupiah(r.totalWage || (r.qtyPcs * r.ratePerPcs))}
-                            </td>
-                            <td className="p-3 text-center">
-                              {r.isPaid ? (
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                  Lunas
-                                </span>
-                              ) : (
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
-                                  Pending
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-center">
-                              <div className="flex items-center justify-center gap-1">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingBoronganRecord(r);
-                                    setBoronganForm({
-                                      employeeName: r.employeeName,
-                                      spkNumber: r.spkNumber,
-                                      customerName: r.customerName || '',
-                                      itemModel: r.itemModel,
-                                      workType: r.workType === 'CUTTING' ? 'CUTTING' : 'JAHIT',
-                                      workTypeLabel: r.workTypeLabel || (r.workType === 'CUTTING' ? 'Potong Pola (Meja Cutting)' : 'Jahit Rakit Baju (Pcs)'),
-                                      qtyPcs: r.qtyPcs,
-                                      ratePerPcs: r.ratePerPcs,
-                                      notes: r.notes || '',
-                                      workDate: r.workDate,
-                                    });
-                                    setIsBoronganModalOpen(true);
-                                  }}
-                                  className="p-1 rounded-md text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
-                                  title="Edit Data Pengerjaan"
-                                >
-                                  <Edit3 className="h-3.5 w-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (confirm(`Hapus catatan pengerjaan ${r.itemModel} (${r.qtyPcs} pcs) untuk ${r.employeeName}?`)) {
-                                      deleteBoronganWorkRecord(r.id);
-                                      refreshBoronganRecords();
-                                    }
-                                  }}
-                                  className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                                  title="Hapus Catatan"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-          {/* TAB 8: MARKETING DASHBOARD */}
-          {activeTab === 'marketing' && (
-            <MarketingDashboard
-              orders={unifiedOrders}
-              transactions={transactions}
-              currentRole={currentRole}
-              currentEmployee={currentEmployee}
-              onSelectOrder={(ord) => setSelectedSpkOrder(ord)}
-              onNavigateToTab={(tab) => setActiveTab(tab as any)}
-              onOpenPriceSimulator={() => setIsMarketingPriceSimulatorOpen(true)}
-            />
-          )}
-
-          {/* TAB 9: RESELLER DASHBOARD */}
-          {activeTab === 'reseller' && <ResellerDashboard />}
-
-          {/* TAB 10: HRD KPI & KEDISIPLINAN */}
-          {activeTab === 'hrd_kpi' && (
-            <HrdKpiDashboardView
-              currentRole={currentRole}
-              onLaunchPayslip={(empData: any) => setSelectedPayslipEmp(empData)}
-              orders={unifiedOrders}
-              transactions={transactions}
-              recentAttendances={recentAttendances}
-              overtimeRequests={overtimeRequests}
-              kasbonRequests={kasbonRequests}
-              reimburseRequests={reimburseRequests}
-            />
-          )}
-
-          {/* TAB 11: KALENDER KERJA & HARI LIBUR */}
-          {activeTab === 'employee_calendar' && (
-            <EmployeeCalendarView currentRole={currentRole} />
-          )}
-
-          {/* TAB 12: CONTENT CREATOR STUDIO */}
-          {activeTab === 'content_creator' && (
-            <ContentCreatorStudioView currentRole={currentRole} />
-          )}
-
-          {/* TAB 13: KOTAK ADUAN, KRITIK & SARAN PERUSAHAAN */}
-          {activeTab === 'feedback_center' && (
-            <CompanyFeedbackView currentRole={currentRole} />
-          )}
-
-          {/* TAB: VISI MISI PERUSAHAAN (Bisa Diedit Owner/CEO) */}
-          {activeTab === 'vision_mission' && (
-            <CompanyVisionMissionView currentRole={currentRole} />
-          )}
-
-          {/* TAB: JADWAL MEETING & LIBUR PABRIK (Notif H-1) */}
-          {activeTab === 'meeting_schedule' && (
-            <MeetingScheduleNotificationView
-              currentRole={currentRole}
-            />
-          )}
-
-          {/* TAB: CABANG ARMEY NASIONAL (Multi-Cabang Satu Pintu) */}
-          {activeTab === 'armey_branches' && isAllowedTab && (
-            <ArmeyBranchManagementView
-              currentRole={currentRole}
-              selectedBranchId={selectedBranchId}
-              onSelectBranch={setSelectedBranchId}
-            />
-          )}
-
-          {/* TAB: LOGBOOK & AKTIVITAS HARIAN DENGAN REVIEW CEO */}
-          {activeTab === 'daily_activity' && (
-            <DailyActivityLogbookView
-              currentRole={currentRole}
-              userName={currentEmployee?.fullName || (currentRole === 'owner' ? 'Ardiansyah Saputra, S.E (CEO)' : 'Staf ARMEY')}
-            />
-          )}
-
-          {/* TAB: LAPORAN LABA RUGI KOMPLIT PSAK + DOWNLOAD PDF */}
-          {activeTab === 'finance_pnl' && isAllowedTab && (
-            <ProfitAndLossStatementView
-              currentRole={currentRole}
-              transactions={transactions}
-              orders={unifiedOrders}
-            />
-          )}
-
-          {/* TAB: DATA KARYAWAN RESMI ARMEY HRD */}
-          {activeTab === 'hr_employees' && isAllowedTab && (
-            <OfficialEmployeeDatabaseView 
-              currentRole={currentRole} 
-              onSelectEmployeeForLogin={handleSelectEmployee}
-            />
-          )}
-
-          {/* TAB: HRD REKRUTMEN ATS, DATABASE KARYAWAN & KONTRAK */}
-          {activeTab === 'hr_recruitment' && isAllowedTab && (
-            <HrdCompleteSuiteView 
-              currentRole={currentRole} 
-              onSelectEmployeeForLogin={handleSelectEmployee}
-            />
-          )}
-
-          {/* TAB: RIWAYAT ABSENSI, JAM MASUK & DENDA KETERLAMBATAN */}
-          {activeTab === 'hr_attendance' && isAllowedTab && (
-            <EmployeeAttendanceHistoryView
-              onOpenAttendanceModal={() => setIsAttendanceModalOpen(true)}
-              externalAttendances={recentAttendances}
-              onLaunchPayslip={(empData: any) => setSelectedPayslipEmp(empData)}
-              initialSelectedMonth={payrollSelectedMonth}
-            />
-          )}
-
-          {/* TAB: ENTERPRISE WORKFLOWS (BOM, MESIN, CRM TENDER) */}
-          {activeTab === 'enterprise_workflows' && isAllowedTab && (
-            <EnterpriseAdvancedWorkflows currentRole={currentRole} />
-          )}
-
-          {/* TAB: RADAR GPS TIM LAPANGAN (LIVE STEALTH MONITORING OWNER & ADMIN) */}
-          {activeTab === 'field_radar' && isAllowedTab && (
-            <OwnerFieldRadarView currentRole={currentRole} />
-          )}
-
-          {/* TAB: RADAR CANVASSING & LAHAN BASAH (SALES & MARKETING HUNTER) */}
-          {activeTab === 'marketing_canvassing' && isAllowedTab && (
-            <MarketingCanvassingHunterView 
-              currentRole={currentRole}
-              onOpenOrderModal={() => setIsOrderModalOpen(true)}
-              onOpenPriceSimulator={() => setIsMarketingPriceSimulatorOpen(true)}
-            />
-          )}
-
-          {/* TAB: TABEL PRODUK & ESTIMASI HARGA JUAL MASTER ERP */}
-          {activeTab === 'tabel_produk' && isAllowedTab && (
-            <ProductCatalogTable 
-              onSelectForOrder={() => setIsOrderModalOpen(true)}
-            />
-          )}
+            )}
+
+            {/* TAB: DATA KARYAWAN RESMI ARMEY HRD */}
+            {activeTab === 'hr_employees' && isAllowedTab && (
+              <OfficialEmployeeDatabaseView
+                currentRole={currentRole}
+                onSelectEmployeeForLogin={handleSelectEmployee}
+              />
+            )}
+
+            {/* TAB: HRD REKRUTMEN ATS, DATABASE KARYAWAN & KONTRAK */}
+            {activeTab === 'hr_recruitment' && isAllowedTab && (
+              <HrdCompleteSuiteView
+                currentRole={currentRole}
+                onSelectEmployeeForLogin={handleSelectEmployee}
+              />
+            )}
+
+            {/* TAB: RIWAYAT ABSENSI, JAM MASUK & DENDA KETERLAMBATAN */}
+            {activeTab === 'hr_attendance' && isAllowedTab && (
+              <EmployeeAttendanceHistoryView
+                onOpenAttendanceModal={() => setIsAttendanceModalOpen(true)}
+                externalAttendances={recentAttendances}
+                onLaunchPayslip={(empData: any) => setSelectedPayslipEmp(empData)}
+                initialSelectedMonth={payrollSelectedMonth}
+              />
+            )}
+
+            {/* TAB: ENTERPRISE WORKFLOWS (BOM, MESIN, CRM TENDER) */}
+            {activeTab === 'enterprise_workflows' && isAllowedTab && (
+              <EnterpriseAdvancedWorkflows currentRole={currentRole} />
+            )}
+
+            {/* TAB: RADAR GPS TIM LAPANGAN (LIVE STEALTH MONITORING OWNER & ADMIN) */}
+            {activeTab === 'field_radar' && isAllowedTab && (
+              <OwnerFieldRadarView currentRole={currentRole} />
+            )}
+
+            {/* TAB: RADAR CANVASSING & LAHAN BASAH (SALES & MARKETING HUNTER) */}
+            {activeTab === 'marketing_canvassing' && isAllowedTab && (
+              <MarketingCanvassingHunterView
+                currentRole={currentRole}
+                onOpenOrderModal={() => setIsOrderModalOpen(true)}
+                onOpenPriceSimulator={() => setIsMarketingPriceSimulatorOpen(true)}
+              />
+            )}
+
+            {/* TAB: TABEL PRODUK & ESTIMASI HARGA JUAL MASTER ERP */}
+            {activeTab === 'tabel_produk' && isAllowedTab && (
+              <ProductCatalogTable
+                onSelectForOrder={() => setIsOrderModalOpen(true)}
+              />
+            )}
           </div>
         </main>
       </div>
@@ -6347,11 +6335,10 @@ export default function ArmeyErpMainPage() {
                         ratePerPcs: currentPreset?.suggestedSewingRate || boronganForm.ratePerPcs
                       });
                     }}
-                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                      boronganForm.workType === 'JAHIT'
-                        ? 'bg-indigo-50 text-indigo-900 border-indigo-400 shadow-2xs'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                    }`}
+                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${boronganForm.workType === 'JAHIT'
+                      ? 'bg-indigo-50 text-indigo-900 border-indigo-400 shadow-2xs'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
                   >
                     <Scissors className="h-4 w-4 text-indigo-600" />
                     <span>Jahit Rakit Baju (Pcs)</span>
@@ -6366,11 +6353,10 @@ export default function ArmeyErpMainPage() {
                         ratePerPcs: currentPreset?.suggestedCuttingRate || 3500
                       });
                     }}
-                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                      boronganForm.workType === 'CUTTING'
-                        ? 'bg-amber-50 text-amber-900 border-amber-400 shadow-2xs'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                    }`}
+                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${boronganForm.workType === 'CUTTING'
+                      ? 'bg-amber-50 text-amber-900 border-amber-400 shadow-2xs'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
                   >
                     <Layers className="h-4 w-4 text-amber-600" />
                     <span>Potong Pola (Meja Cutting)</span>
@@ -6646,9 +6632,8 @@ export default function ArmeyErpMainPage() {
         <button
           type="button"
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-            activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-          }`}
+          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
+            }`}
         >
           <LayoutDashboard className="h-4 w-4" />
           <span className="text-[10px]">Ringkasan</span>
@@ -6657,9 +6642,8 @@ export default function ArmeyErpMainPage() {
         <button
           type="button"
           onClick={() => setActiveTab('relay')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${
-            activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-          }`}
+          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
+            }`}
         >
           <GitMerge className="h-4 w-4" />
           <span className="text-[10px]">Estafet</span>

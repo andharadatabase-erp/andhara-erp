@@ -363,10 +363,10 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs overflow-y-auto animate-in fade-in">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-slate-100 my-8 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in">
+      <div className="relative w-full max-w-lg max-h-[90vh] rounded-3xl bg-white shadow-2xl border border-slate-100 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-indigo-900 px-6 py-4 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-indigo-900 px-6 py-4 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-white/10 border border-white/20">
               <CreditCard className="h-5 w-5 text-emerald-300" />
@@ -395,363 +395,370 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
           </button>
         </div>
 
-        {/* Ringkasan Status SPK */}
-        <div className="bg-slate-50 border-b border-slate-200 p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">No. SPK & Pemesan</span>
-              <span className="text-xs font-black text-slate-900">{order.spkNumber || order.id}</span>
-              <span className="text-xs text-slate-600 block">{order.customerName} ({order.productType || 'Custom'})</span>
-            </div>
-            <div className="text-right">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Status Bayar</span>
-              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black border ${
-                order.paymentStatus === 'PAID'
-                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                  : order.paymentStatus === 'DP_PAID'
-                  ? 'bg-sky-100 text-sky-800 border-sky-300'
-                  : 'bg-amber-100 text-amber-800 border-amber-300'
-              }`}>
-                {order.paymentStatus === 'PAID' ? 'LUNAS 100%' : order.paymentStatus === 'DP_PAID' ? 'DP TERBAYAR' : 'BELUM DIBAYAR'}
-              </span>
-            </div>
-          </div>
+        {/* Form Pembayaran + Area Scrollable */}
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
 
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-center">
-            <div className="rounded-xl bg-white p-2 border border-slate-200">
-              <span className="text-[10px] text-slate-500 block">Total Tagihan</span>
-              <span className="text-xs font-mono font-black text-slate-900">{formatRupiah(totalPrice)}</span>
-            </div>
-            <div className="rounded-xl bg-white p-2 border border-slate-200">
-              <span className="text-[10px] text-slate-500 block">DP Masuk</span>
-              <span className="text-xs font-mono font-black text-emerald-700">{formatRupiah(currentDp)}</span>
-            </div>
-            <div className="rounded-xl bg-white p-2 border border-slate-200">
-              <span className="text-[10px] text-slate-500 block">Sisa Tagihan</span>
-              <span className="text-xs font-mono font-black text-rose-700">{formatRupiah(remaining)}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Form Pembayaran */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          {errorMessage && (
-            <div className="rounded-xl bg-rose-50 border border-rose-300 p-3 text-xs text-rose-800 font-semibold">
-              ⚠️ {errorMessage}
-            </div>
-          )}
-
-          {/* Tipe Pembayaran (DP / DP_LANJUTAN / Pelunasan) */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-bold text-slate-700">
-                Pilih Jenis Pembayaran:
-              </label>
-              {currentDp > 0 && (
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                  DP Masuk Saat Ini: {formatRupiah(currentDp)}
-                </span>
-              )}
-            </div>
-            
-            <div className="grid grid-cols-2 gap-2.5">
-              {currentDp > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPaymentType('DP_LANJUTAN');
-                    const rec = remaining > 0 ? (remaining <= 1000000 ? remaining : Math.round(remaining * 0.5)) : 0;
-                    setAmount(rec);
-                  }}
-                  className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    paymentType === 'DP_LANJUTAN'
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/25 ring-2 ring-emerald-300'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <DollarSign className="h-4 w-4" />
-                  <span>1. Tambahan DP (DP Ke-2)</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPaymentType('DP');
-                    setAmount(Math.round(totalPrice * 0.5));
-                  }}
-                  className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    paymentType === 'DP'
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/25 ring-2 ring-emerald-300'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <DollarSign className="h-4 w-4" />
-                  <span>1. Uang Muka (DP 50%)</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPaymentType('PELUNASAN');
-                  setAmount(remaining > 0 ? remaining : Math.max(0, totalPrice - currentDp));
-                }}
-                className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  paymentType === 'PELUNASAN'
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/25 ring-2 ring-indigo-300'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                }`}
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                <span>2. Pelunasan Sisa Pesanan</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Nominal Pembayaran */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Nominal yang Diterima (Rp): *
-            </label>
-            <div className="relative">
-              <span className="absolute left-3 top-2.5 text-xs font-mono font-bold text-slate-400">Rp</span>
-              <input
-                type="number"
-                min="1000"
-                required
-                value={amount || ''}
-                onChange={(e) => setAmount(Number(e.target.value) || 0)}
-                placeholder="500000"
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-3 py-2 text-sm font-mono font-bold text-slate-900 focus:border-emerald-600 focus:outline-none"
-              />
-            </div>
-            <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
-              <span>Terbilang: <b>{formatRupiah(amount)}</b></span>
-              <button
-                type="button"
-                onClick={() => {
-                  if (paymentType === 'DP_LANJUTAN') {
-                    setAmount(remaining > 0 ? Math.round(remaining * 0.5) : 0);
-                  } else if (paymentType === 'DP') {
-                    setAmount(Math.round(totalPrice * 0.5));
-                  } else {
-                    setAmount(remaining);
-                  }
-                }}
-                className="text-emerald-700 hover:underline font-semibold cursor-pointer"
-              >
-                Gunakan Rekomendasi
-              </button>
-            </div>
-          </div>
-
-          {/* Kalkulasi Dampak Finansial Realtime */}
-          {amount > 0 && (
-            <div className={`p-3 rounded-2xl border text-xs space-y-1.5 transition-all ${
-              paymentType === 'DP_LANJUTAN'
-                ? 'bg-sky-50 border-sky-200 text-sky-950'
-                : paymentType === 'DP'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                : 'bg-indigo-50 border-indigo-200 text-indigo-950'
-            }`}>
-              <div className="flex items-center justify-between font-medium">
-                <span>Total DP Masuk Setelah Transaksi Ini:</span>
-                <span className="font-mono font-bold">
-                  {formatRupiah(
-                    paymentType === 'DP_LANJUTAN' 
-                      ? currentDp + amount 
-                      : paymentType === 'DP' 
-                      ? amount 
-                      : currentDp
-                  )}
-                </span>
+          {/* Ringkasan Status SPK */}
+          <div className="bg-slate-50 border-b border-slate-200 p-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">No. SPK & Pemesan</span>
+                <span className="text-xs font-black text-slate-900">{order.spkNumber || order.id}</span>
+                <span className="text-xs text-slate-600 block">{order.customerName} ({order.productType || 'Custom'})</span>
               </div>
-              <div className="flex items-center justify-between font-medium">
-                <span>Sisa Tagihan Setelah Transaksi Ini:</span>
-                <span className={`font-mono font-black ${
-                  (paymentType === 'PELUNASAN' && amount >= remaining) || (paymentType === 'DP_LANJUTAN' && (currentDp + amount) >= totalPrice)
-                    ? 'text-emerald-700'
-                    : 'text-rose-700'
+              <div className="text-right">
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Status Bayar</span>
+                <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black border ${
+                  order.paymentStatus === 'PAID'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    : order.paymentStatus === 'DP_PAID'
+                    ? 'bg-sky-100 text-sky-800 border-sky-300'
+                    : 'bg-amber-100 text-amber-800 border-amber-300'
                 }`}>
-                  {formatRupiah(
-                    paymentType === 'PELUNASAN'
-                      ? Math.max(0, remaining - amount)
-                      : paymentType === 'DP_LANJUTAN'
-                      ? Math.max(0, totalPrice - (currentDp + amount))
-                      : Math.max(0, totalPrice - amount)
-                  )}
-                  {((paymentType === 'PELUNASAN' && amount >= remaining) || (paymentType === 'DP_LANJUTAN' && (currentDp + amount) >= totalPrice))
-                    ? ' (LUNAS 100%)'
-                    : ''}
+                  {order.paymentStatus === 'PAID' ? 'LUNAS 100%' : order.paymentStatus === 'DP_PAID' ? 'DP TERBAYAR' : 'BELUM DIBAYAR'}
                 </span>
               </div>
             </div>
-          )}
 
-          {/* Riwayat Pembayaran Sebelumnya (Jika ada) */}
-          {(currentDp > 0 || (order.payments && order.payments.length > 0)) && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
-                Riwayat Pembayaran Sebelumnya:
-              </span>
-              <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                {order.payments && order.payments.length > 0 ? (
-                  order.payments.map((p: any, pIdx: number) => (
-                    <div key={p.id || pIdx} className="flex items-center justify-between text-xs bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-800">{p.title || `Termin ${pIdx + 1}`}:</span>
-                        <span className="text-slate-500 text-[10px] font-mono">({formatDateIndo(p.date)} • {p.method})</span>
-                      </div>
-                      <span className="font-mono font-bold text-emerald-700">{formatRupiah(p.amount)}</span>
-                    </div>
-                  ))
-                ) : (
-                  <div className="flex items-center justify-between text-xs bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-slate-800">1. Uang Muka (DP Awal):</span>
-                      <span className="text-slate-500 text-[10px] font-mono">({formatDateIndo(order.orderDate || '')})</span>
-                    </div>
-                    <span className="font-mono font-bold text-emerald-700">{formatRupiah(currentDp)}</span>
-                  </div>
-                )}
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-center">
+              <div className="rounded-xl bg-white p-2 border border-slate-200">
+                <span className="text-[10px] text-slate-500 block">Total Tagihan</span>
+                <span className="text-xs font-mono font-black text-slate-900">{formatRupiah(totalPrice)}</span>
               </div>
-            </div>
-          )}
-
-          {/* Metode Pembayaran & Tanggal */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Metode Pembayaran: *
-              </label>
-              <select
-                value={method}
-                onChange={(e) => setMethod(e.target.value as any)}
-                className="w-full rounded-xl border border-slate-300 p-2 text-xs font-semibold text-slate-800 bg-white focus:border-emerald-600 focus:outline-none"
-              >
-                <option value="BCA">Transfer Bank BCA ({branding.legalName})</option>
-                <option value="MANDIRI">Transfer Bank Mandiri</option>
-                <option value="QRIS">QRIS / E-Wallet</option>
-                <option value="PETTY_CASH">Tunai / Cash Workshop</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Tanggal Transaksi: *
-              </label>
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 p-2 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:outline-none"
-              />
+              <div className="rounded-xl bg-white p-2 border border-slate-200">
+                <span className="text-[10px] text-slate-500 block">DP Masuk</span>
+                <span className="text-xs font-mono font-black text-emerald-700">{formatRupiah(currentDp)}</span>
+              </div>
+              <div className="rounded-xl bg-white p-2 border border-slate-200">
+                <span className="text-[10px] text-slate-500 block">Sisa Tagihan</span>
+                <span className="text-xs font-mono font-black text-rose-700">{formatRupiah(remaining)}</span>
+              </div>
             </div>
           </div>
 
-          {/* Upload Bukti Transfer */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
-              <span>
-                Unggah Bukti Transfer / Resi: {advanceRelayOnSuccess && <span className="text-rose-600 font-extrabold">(Wajib untuk Estafet *)</span>}
-              </span>
-              {advanceRelayOnSuccess && (!proofUrl && !previewUrl) && (
-                <span className="text-[10px] text-rose-500 font-bold animate-pulse">Wajib Foto Bukti</span>
-              )}
-            </label>
-            <div className="flex items-center gap-3">
-              <label className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed p-2.5 text-xs font-semibold cursor-pointer transition-all ${
-                advanceRelayOnSuccess && (!proofUrl && !previewUrl)
-                  ? 'border-rose-400 bg-rose-50/50 hover:bg-rose-50 text-rose-700'
-                  : 'border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/50 text-slate-600'
-              }`}>
-                {isUploadingProof ? (
-                  <Loader2 className="h-4 w-4 text-emerald-600 animate-spin" />
-                ) : (
-                  <Upload className="h-4 w-4 text-emerald-600" />
-                )}
-                <span>{isUploadingProof ? 'Mengunggah bukti ke server...' : ((proofUrl || previewUrl) ? 'Ganti Bukti Pembayaran' : 'Pilih / Foto Bukti Transfer (Wajib)')}</span>
-                <input
-                  type="file"
-                  accept="image/*,.pdf"
-                  className="hidden"
-                  onClick={(e) => { e.currentTarget.value = ''; }}
-                  onChange={handleFileUpload}
-                />
-              </label>
+          {/* Isi Form Pembayaran */}
+          <div className="p-6 space-y-4">
+            {errorMessage && (
+              <div className="rounded-xl bg-rose-50 border border-rose-300 p-3 text-xs text-rose-800 font-semibold">
+                ⚠️ {errorMessage}
+              </div>
+            )}
 
-              {(previewUrl || proofUrl) && (
-                <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 shadow-2xs">
-                  <img
-                    src={previewUrl || proofUrl}
-                    alt="Bukti Transfer"
-                    className="h-full w-full object-cover"
-                  />
-                  {isUploadingProof && (
-                    <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center text-white">
-                      <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
-                    </div>
-                  )}
+            {/* Tipe Pembayaran (DP / DP_LANJUTAN / Pelunasan) */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-bold text-slate-700">
+                  Pilih Jenis Pembayaran:
+                </label>
+                {currentDp > 0 && (
+                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    DP Masuk Saat Ini: {formatRupiah(currentDp)}
+                  </span>
+                )}
+              </div>
+            
+              <div className="grid grid-cols-2 gap-2.5">
+                {currentDp > 0 ? (
                   <button
                     type="button"
                     onClick={() => {
-                      setProofUrl('');
-                      setPreviewUrl('');
-                      setSelectedFile(null);
+                      setPaymentType('DP_LANJUTAN');
+                      const rec = remaining > 0 ? (remaining <= 1000000 ? remaining : Math.round(remaining * 0.5)) : 0;
+                      setAmount(rec);
                     }}
-                    className="absolute inset-0 bg-slate-900/60 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
-                    title="Hapus foto"
+                    className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      paymentType === 'DP_LANJUTAN'
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/25 ring-2 ring-emerald-300'
+                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                    }`}
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <DollarSign className="h-4 w-4" />
+                    <span>1. Tambahan DP (DP Ke-2)</span>
                   </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentType('DP');
+                      setAmount(Math.round(totalPrice * 0.5));
+                    }}
+                    className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      paymentType === 'DP'
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/25 ring-2 ring-emerald-300'
+                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    <DollarSign className="h-4 w-4" />
+                    <span>1. Uang Muka (DP 50%)</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPaymentType('PELUNASAN');
+                    setAmount(remaining > 0 ? remaining : Math.max(0, totalPrice - currentDp));
+                  }}
+                  className={`py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    paymentType === 'PELUNASAN'
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/25 ring-2 ring-indigo-300'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>2. Pelunasan Sisa Pesanan</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Nominal Pembayaran */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Nominal yang Diterima (Rp): *
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-2.5 text-xs font-mono font-bold text-slate-400">Rp</span>
+                <input
+                  type="number"
+                  min="1000"
+                  required
+                  value={amount || ''}
+                  onChange={(e) => setAmount(Number(e.target.value) || 0)}
+                  placeholder="500000"
+                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3 py-2 text-sm font-mono font-bold text-slate-900 focus:border-emerald-600 focus:outline-none"
+                />
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                <span>Terbilang: <b>{formatRupiah(amount)}</b></span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (paymentType === 'DP_LANJUTAN') {
+                      setAmount(remaining > 0 ? Math.round(remaining * 0.5) : 0);
+                    } else if (paymentType === 'DP') {
+                      setAmount(Math.round(totalPrice * 0.5));
+                    } else {
+                      setAmount(remaining);
+                    }
+                  }}
+                  className="text-emerald-700 hover:underline font-semibold cursor-pointer"
+                >
+                  Gunakan Rekomendasi
+                </button>
+              </div>
+            </div>
+
+            {/* Kalkulasi Dampak Finansial Realtime */}
+            {amount > 0 && (
+              <div className={`p-3 rounded-2xl border text-xs space-y-1.5 transition-all ${
+                paymentType === 'DP_LANJUTAN'
+                  ? 'bg-sky-50 border-sky-200 text-sky-950'
+                  : paymentType === 'DP'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-950'
+              }`}>
+                <div className="flex items-center justify-between font-medium">
+                  <span>Total DP Masuk Setelah Transaksi Ini:</span>
+                  <span className="font-mono font-bold">
+                    {formatRupiah(
+                      paymentType === 'DP_LANJUTAN' 
+                        ? currentDp + amount 
+                        : paymentType === 'DP' 
+                        ? amount 
+                        : currentDp
+                    )}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between font-medium">
+                  <span>Sisa Tagihan Setelah Transaksi Ini:</span>
+                  <span className={`font-mono font-black ${
+                    (paymentType === 'PELUNASAN' && amount >= remaining) || (paymentType === 'DP_LANJUTAN' && (currentDp + amount) >= totalPrice)
+                      ? 'text-emerald-700'
+                      : 'text-rose-700'
+                  }`}>
+                    {formatRupiah(
+                      paymentType === 'PELUNASAN'
+                        ? Math.max(0, remaining - amount)
+                        : paymentType === 'DP_LANJUTAN'
+                        ? Math.max(0, totalPrice - (currentDp + amount))
+                        : Math.max(0, totalPrice - amount)
+                    )}
+                    {((paymentType === 'PELUNASAN' && amount >= remaining) || (paymentType === 'DP_LANJUTAN' && (currentDp + amount) >= totalPrice))
+                      ? ' (LUNAS 100%)'
+                      : ''}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Riwayat Pembayaran Sebelumnya (Jika ada) */}
+            {(currentDp > 0 || (order.payments && order.payments.length > 0)) && (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                  Riwayat Pembayaran Sebelumnya:
+                </span>
+                <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                  {order.payments && order.payments.length > 0 ? (
+                    order.payments.map((p: any, pIdx: number) => (
+                      <div key={p.id || pIdx} className="flex items-center justify-between text-xs bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-slate-800">{p.title || `Termin ${pIdx + 1}`}:</span>
+                          <span className="text-slate-500 text-[10px] font-mono">({formatDateIndo(p.date)} • {p.method})</span>
+                        </div>
+                        <span className="font-mono font-bold text-emerald-700">{formatRupiah(p.amount)}</span>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="flex items-center justify-between text-xs bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-slate-800">1. Uang Muka (DP Awal):</span>
+                        <span className="text-slate-500 text-[10px] font-mono">({formatDateIndo(order.orderDate || '')})</span>
+                      </div>
+                      <span className="font-mono font-bold text-emerald-700">{formatRupiah(currentDp)}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Metode Pembayaran & Tanggal */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Metode Pembayaran: *
+                </label>
+                <select
+                  value={method}
+                  onChange={(e) => setMethod(e.target.value as any)}
+                  className="w-full rounded-xl border border-slate-300 p-2 text-xs font-semibold text-slate-800 bg-white focus:border-emerald-600 focus:outline-none"
+                >
+                  <option value="BCA">Transfer Bank BCA ({branding.legalName})</option>
+                  <option value="MANDIRI">Transfer Bank Mandiri</option>
+                  <option value="QRIS">QRIS / E-Wallet</option>
+                  <option value="PETTY_CASH">Tunai / Cash Workshop</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Tanggal Transaksi: *
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 p-2 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Upload Bukti Transfer */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <span>
+                  Unggah Bukti Transfer / Resi: {advanceRelayOnSuccess && <span className="text-rose-600 font-extrabold">(Wajib untuk Estafet *)</span>}
+                </span>
+                {advanceRelayOnSuccess && (!proofUrl && !previewUrl) && (
+                  <span className="text-[10px] text-rose-500 font-bold animate-pulse">Wajib Foto Bukti</span>
+                )}
+              </label>
+              <div className="flex items-center gap-3">
+                <label className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed p-2.5 text-xs font-semibold cursor-pointer transition-all ${
+                  advanceRelayOnSuccess && (!proofUrl && !previewUrl)
+                    ? 'border-rose-400 bg-rose-50/50 hover:bg-rose-50 text-rose-700'
+                    : 'border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/50 text-slate-600'
+                }`}>
+                  {isUploadingProof ? (
+                    <Loader2 className="h-4 w-4 text-emerald-600 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4 text-emerald-600" />
+                  )}
+                  <span>{isUploadingProof ? 'Mengunggah bukti ke server...' : ((proofUrl || previewUrl) ? 'Ganti Bukti Pembayaran' : 'Pilih / Foto Bukti Transfer (Wajib)')}</span>
+                  <input
+                    type="file"
+                    accept="image/*,.pdf"
+                    className="hidden"
+                    onClick={(e) => { e.currentTarget.value = ''; }}
+                    onChange={handleFileUpload}
+                  />
+                </label>
+
+                {(previewUrl || proofUrl) && (
+                  <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 shadow-2xs">
+                    <img
+                      src={previewUrl || proofUrl}
+                      alt="Bukti Transfer"
+                      className="h-full w-full object-cover"
+                    />
+                    {isUploadingProof && (
+                      <div className="absolute inset-0 bg-slate-900/60 flex items-center justify-center text-white">
+                        <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProofUrl('');
+                        setPreviewUrl('');
+                        setSelectedFile(null);
+                      }}
+                      className="absolute inset-0 bg-slate-900/60 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+                      title="Hapus foto"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+              {proofUrl && !proofUrl.startsWith('blob:') && (
+                <p className="text-[10px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
+                  <Check className="h-3 w-3 stroke-[3]" /> Berkas tersimpan permanen di server
+                </p>
+              )}
+            </div>
+
+            {/* Catatan Transaksi */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Catatan / Keterangan Transaksi:
+              </label>
+              <input
+                type="text"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Contoh: Transfer via m-BCA a.n. Budi Santoso - Ref #98124"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+
+            {/* Info Integrasi Kas & Estafet */}
+            <div className={`rounded-2xl p-3 text-[11px] space-y-1.5 border ${
+              advanceRelayOnSuccess 
+                ? 'bg-gradient-to-r from-emerald-50 to-indigo-50 border-emerald-300 text-slate-900' 
+                : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            }`}>
+              <div className="flex items-center gap-1.5 font-extrabold text-emerald-800">
+                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>Otomatis Masuk Buku Kas Keuangan & Estafet Desain:</span>
+              </div>
+              <p className="text-slate-600 leading-relaxed text-[10.5px]">
+                Kategori: <b>{paymentType === 'DP_LANJUTAN' ? 'Penerimaan Tambahan DP (DP Ke-2)' : paymentType === 'DP' ? 'Penerimaan Uang Muka (DP Order)' : 'Pelunasan Pesanan Konveksi'}</b> • Akun: <b>{method}</b> • Petugas: <b>{operatorName}</b>
+              </p>
+              {advanceRelayOnSuccess && (
+                <div className="pt-1 border-t border-emerald-200/80 flex items-center gap-1.5 text-indigo-700 font-bold text-[10.5px]">
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+                  <span>Tahap Produksi otomatis bergeser ke: <b>{nextStageLabel}</b></span>
                 </div>
               )}
             </div>
-            {proofUrl && !proofUrl.startsWith('blob:') && (
-              <p className="text-[10px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
-                <Check className="h-3 w-3 stroke-[3]" /> Berkas tersimpan permanen di server
-              </p>
-            )}
+
+          </div>
           </div>
 
-          {/* Catatan Transaksi */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Catatan / Keterangan Transaksi:
-            </label>
-            <input
-              type="text"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Contoh: Transfer via m-BCA a.n. Budi Santoso - Ref #98124"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
-          {/* Info Integrasi Kas & Estafet */}
-          <div className={`rounded-2xl p-3 text-[11px] space-y-1.5 border ${
-            advanceRelayOnSuccess 
-              ? 'bg-gradient-to-r from-emerald-50 to-indigo-50 border-emerald-300 text-slate-900' 
-              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-          }`}>
-            <div className="flex items-center gap-1.5 font-extrabold text-emerald-800">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Otomatis Masuk Buku Kas Keuangan & Estafet Desain:</span>
-            </div>
-            <p className="text-slate-600 leading-relaxed text-[10.5px]">
-              Kategori: <b>{paymentType === 'DP_LANJUTAN' ? 'Penerimaan Tambahan DP (DP Ke-2)' : paymentType === 'DP' ? 'Penerimaan Uang Muka (DP Order)' : 'Pelunasan Pesanan Konveksi'}</b> • Akun: <b>{method}</b> • Petugas: <b>{operatorName}</b>
-            </p>
-            {advanceRelayOnSuccess && (
-              <div className="pt-1 border-t border-emerald-200/80 flex items-center gap-1.5 text-indigo-700 font-bold text-[10.5px]">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
-                <span>Tahap Produksi otomatis bergeser ke: <b>{nextStageLabel}</b></span>
-              </div>
-            )}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          {/* Action Buttons (Footer Tetap Terlihat) */}
+          <div className="shrink-0 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 border-t border-slate-100 bg-white px-6 py-4">
             <button
               type="button"
               onClick={onClose}

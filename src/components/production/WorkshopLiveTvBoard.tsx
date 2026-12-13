@@ -39,6 +39,7 @@ import {
 } from '@/lib/productionFloorService';
 import { syncOfficialEmployeesFromServer } from '@/lib/officialEmployeesData';
 import { useRealtimeSync } from '@/lib/useRealtimeSync';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { 
   AutoWhiteMockupImage, 
   MejaOrnamentBadge, 
@@ -79,6 +80,7 @@ export const WorkshopLiveTvBoard: React.FC<WorkshopLiveTvBoardProps> = ({
   onClose,
   isStandalonePage = false,
 }) => {
+  const branding = useCompanyBranding();
   // 1. STATE REALTIME DATA
   const [internalWorkstations, setInternalWorkstations] = useState<ProductionWorkstation[]>(() => {
     return propWorkstations || (typeof window !== 'undefined' ? getProductionWorkstations() : []);
@@ -602,14 +604,14 @@ export const WorkshopLiveTvBoard: React.FC<WorkshopLiveTvBoardProps> = ({
           {/* Sisi Kiri: Branding ARMEY & Live Indicator */}
           <div className="flex items-center gap-2.5 xl:gap-3 min-w-0">
             <div className="flex h-10 w-10 sm:h-11 sm:w-11 xl:h-12 xl:w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white shadow-xl shadow-indigo-950/70 shrink-0">
-              <Tv className="h-5 w-5 xl:h-6 xl:w-6 text-white animate-pulse" />
+              {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.brandName} className="h-full w-full object-contain rounded-2xl bg-white p-1" /> : <Tv className="h-5 w-5 xl:h-6 xl:w-6 text-white animate-pulse" />}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className={`text-base sm:text-lg 2xl:text-xl font-black tracking-wider uppercase whitespace-nowrap ${
                   tvTheme === 'DARK' ? 'text-white' : 'text-slate-900'
                 }`}>
-                  ARMEY CUSTOM <span className="text-indigo-500 font-extrabold text-sm sm:text-base 2xl:text-lg font-mono">GARMENT OS</span>
+                  {branding.brandName} <span className="text-indigo-500 font-extrabold text-sm sm:text-base 2xl:text-lg font-mono">{branding.tagline || 'GARMENT OS'}</span>
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[11px] font-black text-emerald-500 shadow-sm whitespace-nowrap">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
@@ -1247,7 +1249,7 @@ export const WorkshopLiveTvBoard: React.FC<WorkshopLiveTvBoardProps> = ({
                           }`}>
                             <span className="flex items-center gap-1.5 font-bold whitespace-nowrap">
                               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-                              Standar Kualitas Armey:
+                              Standar Kualitas {branding.brandName}:
                             </span>
                             <span className="font-semibold italic">
                               Utamakan kerapihan stik & ketepatan pola
@@ -1387,7 +1389,7 @@ export const WorkshopLiveTvBoard: React.FC<WorkshopLiveTvBoardProps> = ({
           <div className="animate-marquee whitespace-nowrap flex items-center gap-10 text-xs font-bold">
             <span className="flex items-center gap-2 text-indigo-500">
               <Sparkles className="h-4 w-4 text-amber-500" />
-              ARMEY CUSTOM WORKSHOP &bull; Utamakan Kerapihan Stik, Ketepatan Obras & Kebersihan Baju!
+              {branding.brandName.toUpperCase()} WORKSHOP &bull; Utamakan Kerapihan Stik, Ketepatan Obras & Kebersihan Baju!
             </span>
             <span className="text-slate-400">&bull;</span>
             <span className="flex items-center gap-2 text-emerald-500">

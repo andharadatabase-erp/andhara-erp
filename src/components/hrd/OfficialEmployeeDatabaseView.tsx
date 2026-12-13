@@ -1518,51 +1518,6 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                         </span>
                       </div>
                     </div>
-
-                    {/* Kredensial Login Sistem */}
-                    <div className="mt-2.5 p-2 rounded-xl bg-slate-100/90 border border-slate-200 text-xs space-y-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-500 font-semibold">Username:</span>
-                        <span className="font-mono font-black text-indigo-700">{emp.username}</span>
-                      </div>
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-500 font-semibold">Password:</span>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-bold text-slate-800">
-                            {isPassVisible ? (getEffectivePassword(emp) || 'Belum diset') : '••••••••'}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => togglePasswordVisibility(emp.id)}
-                            className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
-                            title={isPassVisible ? 'Sembunyikan Password' : 'Tampilkan Password'}
-                          >
-                            {isPassVisible ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                          </button>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCredentials(emp)}
-                        className={`w-full mt-1 py-1 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                          isCopied
-                            ? 'bg-emerald-600 text-white shadow-2xs'
-                            : 'bg-white hover:bg-slate-200 text-slate-700 border border-slate-300'
-                        }`}
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="h-3 w-3" />
-                            <span>Kredensial Tersalin!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" />
-                            <span>Salin Akun Login</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
                   </div>
 
                   {/* Card Bottom Quick Actions */}
@@ -1643,7 +1598,6 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                   <th className="sticky top-0 z-20 bg-slate-100 p-3 min-w-[120px]">Masa Kerja</th>
                   <th className="sticky top-0 z-20 bg-slate-100 p-3 min-w-[130px]">Status Kontrak</th>
                   <th className="sticky top-0 z-20 bg-slate-100 p-3 min-w-[140px]">Rekening Payroll</th>
-                  <th className="sticky top-0 z-20 bg-slate-100 p-3 min-w-[140px]">Akun Login</th>
                   <th className="sticky right-0 top-0 z-30 bg-slate-100 p-3 text-right shadow-l-xs min-w-[160px]">
                     Biometrik & Aksi
                   </th>
@@ -1837,47 +1791,6 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                         <span className="text-[10px] text-slate-500 block truncate max-w-[120px]">
                           a.n. {emp.bankHolder}
                         </span>
-                      </td>
-
-                      {/* Akun Login */}
-                      <td className="p-3">
-                        <div className="bg-slate-100 p-2 rounded-xl border border-slate-200 space-y-1 max-w-[140px]">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono font-black text-indigo-700 text-xs truncate">{emp.username}</span>
-                            <button
-                              type="button"
-                              onClick={() => togglePasswordVisibility(emp.id)}
-                              className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer ml-1"
-                              title={isPassVisible ? 'Sembunyikan' : 'Lihat'}
-                            >
-                              {isPassVisible ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                            </button>
-                          </div>
-                          <div className="font-mono text-[10px] text-slate-600 font-bold">
-                            {isPassVisible ? (getEffectivePassword(emp) || 'Belum diset') : '••••••••'}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyCredentials(emp)}
-                            className={`w-full mt-1 py-0.5 px-1.5 rounded text-[9px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer ${
-                              isCopied
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-white hover:bg-slate-200 text-slate-700 border border-slate-300'
-                            }`}
-                          >
-                            {isCopied ? (
-                              <>
-                                <Check className="h-2.5 w-2.5" />
-                                <span>Tersalin!</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-2.5 w-2.5" />
-                                <span>Salin</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
                       </td>
 
                       {/* Biometrik & Aksi: STICKY RIGHT COLUMN */}

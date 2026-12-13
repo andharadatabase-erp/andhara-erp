@@ -1,23 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Calendar, 
-  Clock, 
-  BellRing, 
-  Users, 
-  MapPin, 
-  Plus, 
-  Trash2, 
-  AlertCircle, 
-  CheckCircle2, 
-  Coffee, 
-  Sparkles, 
-  Video, 
-  Building2,
+import {
+  Calendar,
+  Clock,
+  BellRing,
+  Users,
+  MapPin,
+  Plus,
+  Trash2,
+  AlertCircle,
+  Video,
   CalendarDays,
-  Send,
-  Volume2
+  Volume2,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { speakAiVoice } from '@/lib/aiVoice';

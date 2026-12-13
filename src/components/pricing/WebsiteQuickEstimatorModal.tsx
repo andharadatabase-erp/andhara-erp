@@ -4,18 +4,12 @@ import React, { useState, useMemo } from 'react';
 import {
   Calculator,
   X,
-  Shirt,
   Check,
-  Sparkles,
   MessageCircle,
-  ArrowRight,
   ShieldCheck,
   Clock,
-  Layers,
-  ChevronRight,
   Info,
-  Package,
-  Award
+  Award,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { calculateDynamicOrderHpp } from '@/lib/hppCalculationEngine';

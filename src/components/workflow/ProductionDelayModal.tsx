@@ -1,17 +1,11 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  AlertTriangle, 
-  Calendar, 
-  Clock, 
-  X, 
-  CheckCircle2, 
-  AlertOctagon, 
-  User, 
-  FileText, 
-  Trash2,
-  ArrowRight
+import {
+  AlertTriangle,
+  X,
+  CheckCircle2,
+  User,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { ProductionDelayIssue } from '@/lib/types';

@@ -1,26 +1,24 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  CreditCard, 
-  Palette, 
-  ShoppingCart, 
-  Scissors, 
-  Paintbrush, 
-  Shirt, 
-  CheckCheck, 
-  Truck, 
-  BellRing, 
-  ArrowRight, 
-  Clock, 
-  FileText, 
-  Printer, 
-  MessageSquare, 
-  CheckCircle2, 
-  AlertCircle, 
-  Sparkles, 
+import {
+  CreditCard,
+  Palette,
+  ShoppingCart,
+  Scissors,
+  Paintbrush,
+  Shirt,
+  CheckCheck,
+  Truck,
+  BellRing,
+  ArrowRight,
+  Clock,
+  FileText,
+  Printer,
+  MessageSquare,
+  CheckCircle2,
+  AlertCircle,
   ExternalLink,
-  ChevronRight,
   Scan,
   PackageCheck,
   Send,
@@ -29,12 +27,12 @@ import {
   X,
   Maximize2,
   Copy,
-  Download
+  Download,
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { UserRole, WorkflowStage } from '@/lib/types';
 import { hasMenuAccess } from '@/lib/rolePermissionService';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { WhatsAppTemplates, createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { updateOrderMockup } from '@/actions/orders';
 import { compressImageClient } from '@/lib/imageCompression';

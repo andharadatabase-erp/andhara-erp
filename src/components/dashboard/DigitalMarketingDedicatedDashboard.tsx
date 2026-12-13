@@ -4,23 +4,10 @@ import React, { useState } from 'react';
 import {
   TrendingUp,
   Target,
-  Sparkles,
-  BarChart3,
   DollarSign,
   Users,
-  Activity,
-  Flame,
-  CheckCircle2,
-  AlertCircle,
-  ExternalLink,
-  Plus,
   Zap,
   Globe,
-  Radio,
-  Share2,
-  Percent,
-  Search,
-  Filter
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { WebsiteVisitorAnalyticsSuite } from '@/components/analytics/WebsiteVisitorAnalyticsSuite';

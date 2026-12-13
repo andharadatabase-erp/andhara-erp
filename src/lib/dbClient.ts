@@ -1,14 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { 
-  initialOrders, 
-  initialInventory, 
-  initialTransactions, 
-  initialEmployees, 
-  MockOrder 
+import {
+  initialOrders,
+  initialInventory,
+  initialTransactions,
+  MockOrder,
 } from './mockData';
-import { generateUniqueSpkCode, generateSpkNumber, getNextSpkSequence } from './utils';
+import { generateSpkNumber, getNextSpkSequence } from './utils';
 import { ArmeyOfficialEmployee, INITIAL_OFFICIAL_EMPLOYEES, inferRoleFromDivision, generateSecureEmployeeAuthId } from './officialEmployeesData';
 
 import { ResellerApplicationData, MemberApplicationData, ResellerPriceProposal } from './memberResellerHelpers';

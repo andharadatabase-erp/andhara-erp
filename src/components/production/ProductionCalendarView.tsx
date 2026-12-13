@@ -1,31 +1,22 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Calendar as CalendarIcon, 
-  ChevronLeft, 
-  ChevronRight, 
-  Clock, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Package, 
-  Filter, 
-  Search, 
-  ExternalLink, 
-  Phone, 
-  Eye, 
-  FileText, 
-  Scissors, 
-  Paintbrush, 
-  Shirt, 
-  Truck, 
-  Sparkles, 
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  AlertTriangle,
+  CheckCircle2,
+  Package,
+  Filter,
+  Search,
+  Phone,
+  FileText,
   X,
   List,
   Grid,
   ArrowRight,
-  TrendingUp,
-  Boxes
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, UserRole } from '@/lib/types';

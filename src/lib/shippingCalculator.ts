@@ -1,4 +1,4 @@
-import { CourierOption, ShippingPaymentMethod, MemberSizeItem } from './types';
+import { CourierOption, MemberSizeItem } from './types';
 import { sortMemberRoster } from './utils';
 
 export const COURIER_OPTIONS: CourierOption[] = [

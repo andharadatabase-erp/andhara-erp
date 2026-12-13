@@ -1,38 +1,33 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Camera, 
-  Search, 
-  ExternalLink, 
-  Copy, 
-  Check, 
-  Upload, 
-  Clock, 
-  Scissors, 
-  Paintbrush, 
-  Shirt, 
-  PackageCheck, 
-  Truck, 
-  Maximize2, 
-  X, 
-  MessageSquare, 
-  Plus, 
+import {
+  Camera,
+  Search,
+  ExternalLink,
+  Copy,
+  Check,
+  Clock,
+  Scissors,
+  Paintbrush,
+  Shirt,
+  PackageCheck,
+  Truck,
+  Maximize2,
+  Plus,
   Sparkles,
-  Phone,
   CheckCircle2,
   ShieldCheck,
   Pencil,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { ProductionPhotoProof, WorkflowStage } from '@/lib/types';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
 import { resolveAllOrderPhotos, formatTrackingDisplayTimestamp } from '@/lib/trackingPhotoUtils';
 import { TrackingPhotoUploadModal } from './TrackingPhotoUploadModal';
-import { saveOrderProgressPhotos, deleteOrderPhotoAction } from '@/actions/orders';
+import { deleteOrderPhotoAction } from '@/actions/orders';
 
 const RELAY_STAGE_ORDER_MAP: Record<string, number> = {
   WAITING_DP: 0,

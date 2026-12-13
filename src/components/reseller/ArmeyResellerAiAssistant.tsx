@@ -2,15 +2,12 @@
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
-  Bot,
   Send,
-  Sparkles,
   TrendingUp,
   AlertTriangle,
   DollarSign,
   Shirt,
   Users,
-  CheckCircle2,
   Clock,
   Volume2,
   VolumeX,
@@ -22,22 +19,17 @@ import {
   RotateCcw,
   Maximize2,
   Minimize2,
-  ChevronRight,
-  ShieldAlert,
   Boxes,
-  HelpCircle
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { MeyAnimatedAvatar } from './MeyAnimatedAvatar';
 import {
   speakAiVoice,
   stopAiVoice,
-  isAiVoiceMuted,
-  toggleAiVoiceMute,
   formatRupiahSpoken,
   unlockAudioContext,
-  cleanTextForSpeech
+  cleanTextForSpeech,
 } from '@/lib/aiVoice';
 
 export interface ArmeyResellerAiAssistantProps {

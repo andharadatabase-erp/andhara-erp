@@ -1,35 +1,29 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Lock, 
-  User, 
-  ShieldCheck, 
-  Eye, 
-  EyeOff, 
-  ArrowRight, 
-  CheckCircle2, 
+import {
+  Lock,
+  User,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  CheckCircle2,
   AlertCircle,
   HelpCircle,
-  Sparkles,
   Smartphone,
   X,
   Fingerprint,
   Camera,
   Scan,
   RefreshCw,
-  Check,
-  Trophy
 } from 'lucide-react';
-import { 
-  ArmeyOfficialEmployee, 
-  getOfficialEmployees, 
+import {
+  ArmeyOfficialEmployee,
+  getOfficialEmployees,
   setCurrentLoggedInEmployee,
-  INITIAL_OFFICIAL_EMPLOYEES,
-  syncOfficialEmployeesFromServer,
-  safeSaveToLocalStorage,
   updateEmployeeFingerprint,
-  generateSecureEmployeeAuthId
+  generateSecureEmployeeAuthId,
 } from '@/lib/officialEmployeesData';
 import { UserRole } from '@/lib/types';
 import { saveStoredRoles } from '@/lib/rolePermissionService';

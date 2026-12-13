@@ -7,27 +7,20 @@ import {
   Clock,
   Shuffle,
   Users,
-  AlertTriangle,
   Play,
   Pause,
   StopCircle,
-  CheckCircle2,
-  XCircle,
   Sparkles,
   Smartphone,
   RefreshCw,
-  FileText,
   History,
   Eye,
   Sliders,
   ChevronDown,
   ChevronUp,
-  Award,
-  Filter,
-  Check,
-  HelpCircle
+  HelpCircle,
 } from 'lucide-react';
-import { BlastCustomerContact, BlastCampaignConfig } from '@/lib/whatsappBlastService';
+import { BlastCustomerContact } from '@/lib/whatsappBlastService';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 function getBlastApiHeaders(extra?: Record<string, string>): Record<string, string> {

@@ -1,4 +1,4 @@
-import { getWhatsappGatewayConfig, updateWhatsappGatewayConfig, getSystemSettingsDb } from './dbClient';
+import { getWhatsappGatewayConfig, getSystemSettingsDb } from './dbClient';
 import { getOfficialEmployees } from './officialEmployeesData';
 import { formatRupiah } from './utils';
 import { getProductionCategory } from './productCategory';

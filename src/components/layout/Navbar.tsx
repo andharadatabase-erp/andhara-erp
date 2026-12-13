@@ -1,31 +1,17 @@
 'use client';
 
 import React from 'react';
-import { 
-  Bell, 
-  Search, 
-  Sparkles, 
-  Shirt, 
-  UserCheck, 
-  Plus, 
-  QrCode,
+import {
+  Search,
+  UserCheck,
+  Plus,
   CheckCircle2,
-  PhoneCall,
-  Layers,
-  ArrowRight,
-  Download,
-  ExternalLink,
   Camera,
-  HeartHandshake,
-  Calculator,
   PanelLeftClose,
   PanelLeftOpen,
-  Truck,
   MessageSquare,
   Menu,
   Headphones,
-  Music,
-  Smartphone,
   LogOut,
   Upload,
   RotateCcw,
@@ -34,19 +20,17 @@ import {
   ShieldCheck,
   Eye,
   EyeOff,
-  ChevronDown
+  ChevronDown,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { hasMenuAccess, saveStoredRoles } from '@/lib/rolePermissionService';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
-import { 
-  ArmeyOfficialEmployee, 
-  getOfficialEmployees, 
+import {
+  ArmeyOfficialEmployee,
+  getOfficialEmployees,
   getCurrentLoggedInEmployee,
-  INITIAL_OFFICIAL_EMPLOYEES,
   updateEmployeeAvatar,
   syncOfficialEmployeesFromServer,
-  generateSecureEmployeeAuthId
 } from '@/lib/officialEmployeesData';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';

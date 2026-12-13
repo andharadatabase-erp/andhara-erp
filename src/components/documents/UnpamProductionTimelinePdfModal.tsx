@@ -3,22 +3,15 @@
 import React from 'react';
 import {
   X,
-  Printer,
   Download,
   Share2,
   Calendar,
   Truck,
   ShieldCheck,
   CheckCircle2,
-  Building2,
   FileText,
   Award,
-  Layers,
-  Sparkles,
-  Phone,
-  Mail,
-  MapPin,
-  Clock
+  Clock,
 } from 'lucide-react';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
 import { DirectorSignatureBlock } from '@/components/signatures/DirectorSignatureBlock';

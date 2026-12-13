@@ -1,22 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  MessageSquare, 
-  X, 
-  Send, 
-  CheckCircle2, 
-  AlertCircle, 
-  RefreshCw, 
-  Key, 
-  Link as LinkIcon, 
-  Settings, 
-  Sliders, 
-  Radio, 
-  Clock, 
+import {
+  MessageSquare,
+  X,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  RefreshCw,
+  Key,
+  Link as LinkIcon,
+  Settings,
+  Sliders,
+  Clock,
   Check,
   Smartphone,
-  QrCode
+  QrCode,
 } from 'lucide-react';
 
 import { sendWhatsAppMessageAction } from '@/actions/orders';

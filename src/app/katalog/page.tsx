@@ -13,12 +13,9 @@ import {
   CheckCircle2,
   ExternalLink,
   SlidersHorizontal,
-  Info,
-  Maximize2,
   X,
   Flame,
   Star,
-  Check,
   Package,
   Scissors,
   Eye,
@@ -28,16 +25,14 @@ import {
   RotateCcw,
   Lock,
   Unlock,
-  ShieldAlert,
   Save,
   CheckCircle,
-  AlertCircle,
   Edit3,
   Tag,
   Plus,
   Printer,
   Palette,
-  Calculator
+  Calculator,
 } from 'lucide-react';
 import { WebsiteQuickEstimatorModal } from '@/components/pricing/WebsiteQuickEstimatorModal';
 import {
@@ -57,7 +52,6 @@ import {
   OFFICIAL_PERCETAKAN_CATALOG,
   OFFICIAL_SUBLIME_CATALOG,
   OFFICIAL_FABRIC_CATALOG as FABRIC_CATALOG,
-  ALL_OFFICIAL_CATALOG_PRODUCTS
 } from '@/lib/portalCatalogData';
 export type { CatalogProductItem, ApparelItem, FabricItem };
 

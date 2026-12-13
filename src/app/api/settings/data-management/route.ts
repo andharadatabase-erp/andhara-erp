@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { 
-  getDatabaseStatsDb, 
+import {
+  getDatabaseStatsDb,
   resetCleanSlateDatabase,
   restoreDatabaseFromJson,
-  getDatabaseBackupJson
 } from '@/lib/dbClient';
 import { checkServerAuth } from '@/lib/serverAuthGuard';
 

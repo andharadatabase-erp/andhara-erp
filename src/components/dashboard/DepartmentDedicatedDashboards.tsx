@@ -1,26 +1,16 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Scissors, 
-  Printer, 
-  Layers, 
-  Shirt, 
-  CheckCircle2, 
-  Truck, 
-  Package, 
-  Clock, 
-  AlertTriangle, 
-  Sparkles, 
-  ArrowRight, 
-  TrendingUp, 
-  Target, 
-  Camera, 
-  Barcode, 
-  ShieldCheck,
-  Zap,
+import {
+  Scissors,
+  Printer,
+  Layers,
+  Shirt,
+  CheckCircle2,
+  Truck,
+  Clock,
+  ArrowRight,
   Activity,
-  Award
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole, WorkflowStage, InventoryMaterialItem } from '@/lib/types';

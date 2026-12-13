@@ -1,42 +1,27 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Video,
   Camera,
   Maximize2,
-  Minimize2,
   Settings,
-  ShieldAlert,
   Lock,
   Wifi,
-  WifiOff,
   CircleDot,
   RotateCw,
   Sun,
   Moon,
-  Volume2,
-  VolumeX,
-  Play,
-  Square,
   Sliders,
   ChevronUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Sparkles,
-  Download,
-  AlertTriangle,
-  RefreshCw,
-  Plus,
-  Trash2,
   CheckCircle2,
   ExternalLink,
-  Layers,
   HelpCircle,
-  Eye,
-  Info,
-  Copy
+  Copy,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { hasMenuAccess } from '@/lib/rolePermissionService';

@@ -4,9 +4,7 @@ import {
   getBlastCampaignHistory,
   recordBlastCampaignHistory,
   sendSingleBlastMessage,
-  parseSpintax,
   personalizeMessage,
-  BlastCustomerContact,
 } from '@/lib/whatsappBlastService';
 import { requireServerAuth } from '@/lib/serverAuthGuard';
 

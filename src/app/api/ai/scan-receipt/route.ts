@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getGeminiApiKeyDb, saveGeminiApiKeyDb } from '@/lib/dbClient';
 import { checkRateLimit } from '@/lib/security';
-import { checkServerAuth, createUnauthorizedResponse, requireServerAuth } from '@/lib/serverAuthGuard';
+import { checkServerAuth, createUnauthorizedResponse } from '@/lib/serverAuthGuard';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';

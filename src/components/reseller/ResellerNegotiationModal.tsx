@@ -1,27 +1,21 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { 
-  X, 
-  Send, 
-  Sparkles, 
-  AlertCircle, 
-  CheckCircle2, 
-  HelpCircle, 
-  ArrowRight,
+import {
+  X,
+  Send,
+  Sparkles,
+  CheckCircle2,
+  HelpCircle,
   TrendingDown,
-  DollarSign,
   Package,
-  Layers,
-  MessageSquare,
   Camera,
   Upload,
   Trash2,
-  Image as ImageIcon
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { submitResellerPriceProposalAction } from '@/actions/members_resellers';
-import { ResellerPriceProposal, RESELLER_ADMIN_CLEAN_PHONE, createWhatsAppDirectUrl } from '@/lib/memberResellerHelpers';
+import { ResellerPriceProposal } from '@/lib/memberResellerHelpers';
 import { compressImageClient } from '@/lib/imageCompression';
 
 export interface ResellerNegotiationModalProps {

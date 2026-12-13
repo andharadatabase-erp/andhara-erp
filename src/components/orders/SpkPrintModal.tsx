@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  X, 
-  Printer, 
-  Shirt, 
+import {
+  X,
+  Printer,
+  Shirt,
   FileText,
   Download,
   Layers,
@@ -12,12 +12,11 @@ import {
   Scissors,
   CheckCircle2,
   AlertTriangle,
-  ShieldCheck,
   ZoomIn,
   ZoomOut,
   Maximize2,
   Image as ImageIcon,
-  ExternalLink
+  ExternalLink,
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { OrderItem, DesignPlacementItem } from '@/lib/types';

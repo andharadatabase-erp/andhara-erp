@@ -10,9 +10,8 @@ import {
   Sparkles,
   ShieldCheck,
   Stamp,
-  Sliders,
   Eye,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import {
   getDirectorSignature,

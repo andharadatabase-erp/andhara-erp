@@ -4,24 +4,13 @@ import React, { useState, useEffect } from 'react';
 import {
   X,
   ShoppingCart,
-  Package,
   Plus,
   Trash2,
-  DollarSign,
   CheckCircle2,
   Building2,
-  Tag,
-  Palette,
-  CreditCard,
-  ArrowRight,
-  Sparkles,
-  Info,
   Upload,
   Camera,
   FileText,
-  FileImage,
-  Layers,
-  Image as ImageIcon
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { formatRupiah } from '@/lib/utils';

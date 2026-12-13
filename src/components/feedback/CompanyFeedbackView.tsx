@@ -1,25 +1,19 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  MessageSquare, 
-  Send, 
-  ShieldAlert, 
-  UserCheck, 
-  Building2, 
-  Star, 
-  CheckCircle2, 
-  Clock, 
-  AlertCircle, 
-  Filter, 
-  Plus, 
-  Reply, 
-  Sparkles,
-  HeartHandshake,
-  MessageCircle,
+import {
+  MessageSquare,
+  Send,
+  UserCheck,
+  Building2,
+  Star,
+  CheckCircle2,
+  Clock,
+  Filter,
+  Plus,
+  Reply,
   EyeOff,
   User,
-  ThumbsUp
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 

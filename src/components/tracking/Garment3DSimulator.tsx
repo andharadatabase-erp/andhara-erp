@@ -1,22 +1,15 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { 
-  Sparkles, 
-  Eye, 
-  Layers, 
-  Maximize2, 
-  RefreshCw, 
-  SlidersHorizontal,
-  ChevronLeft,
-  ChevronRight,
+import {
+  Sparkles,
+  RefreshCw,
   Sun,
   Palette,
   ZoomIn,
   ZoomOut,
   Download,
-  CheckCircle2,
-  Image as ImageIcon
+  Image as ImageIcon,
 } from 'lucide-react';
 
 export interface Garment3DSimulatorProps {

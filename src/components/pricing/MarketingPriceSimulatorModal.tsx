@@ -7,23 +7,17 @@ import {
   Shirt,
   Check,
   Copy,
-  Percent,
   Sparkles,
-  ArrowRight,
   ShieldAlert,
   Lock,
   Unlock,
   AlertTriangle,
   CheckCircle2,
   DollarSign,
-  Layers,
   Award,
   FileText,
-  Phone,
   Factory,
-  Users,
   User,
-  Info
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';

@@ -1,30 +1,22 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Palette, 
-  Sparkles, 
-  Clock, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Upload, 
-  Send, 
-  Plus, 
-  X, 
-  ExternalLink, 
-  Tag, 
-  User, 
-  Calendar, 
-  FileText, 
-  Layers, 
-  Search, 
-  CheckSquare, 
-  ArrowRight,
-  Eye,
+import {
+  Palette,
+  Sparkles,
+  Send,
+  Plus,
+  X,
+  ExternalLink,
+  User,
+  Calendar,
+  FileText,
+  Layers,
+  Search,
   Filter,
   Trash2,
   Copy,
-  Paintbrush
+  Paintbrush,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole } from '@/lib/types';

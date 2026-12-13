@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getStoredVouchers, saveVouchersConfig, toggleVoucherActiveState, ArmeyVoucher, DEFAULT_OFFICIAL_VOUCHERS } from '@/lib/voucherService';
+import { getStoredVouchers, saveVouchersConfig, toggleVoucherActiveState, DEFAULT_OFFICIAL_VOUCHERS } from '@/lib/voucherService';
 
 export const dynamic = 'force-dynamic';
 

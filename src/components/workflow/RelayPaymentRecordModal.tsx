@@ -1,23 +1,17 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  CreditCard, 
-  CheckCircle2, 
-  Check, 
-  DollarSign, 
-  Calendar, 
-  FileText, 
-  Upload, 
-  Image as ImageIcon,
-  Building2,
-  Wallet,
-  QrCode,
+import {
+  X,
+  CreditCard,
+  CheckCircle2,
+  Check,
+  DollarSign,
+  Upload,
   ShieldCheck,
   Loader2,
   Sparkles,
-  ArrowRight
+  ArrowRight,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole, WorkflowStage, ProductionPhotoProof } from '@/lib/types';

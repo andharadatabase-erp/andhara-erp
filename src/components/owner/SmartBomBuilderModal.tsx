@@ -4,21 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   X,
   Calculator,
-  Shirt,
-  Scissors,
-  Layers,
-  Sparkles,
-  Check,
   Save,
-  Info,
-  DollarSign,
-  TrendingUp,
-  Percent,
-  Factory,
-  Package,
-  Award,
-  ArrowRight,
-  FileSpreadsheet
 } from 'lucide-react';
 import { MasterProduct, MasterMaterial, ProductBomItem } from '@/lib/masterDataTypes';
 import { formatRupiah } from '@/lib/utils';

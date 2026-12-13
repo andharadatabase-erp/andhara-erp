@@ -1,4 +1,4 @@
-import { getSystemSettings, SystemSettingsConfig } from '@/lib/systemSettings';
+import { getSystemSettings } from '@/lib/systemSettings';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 
 export type InvoiceTemplateType = 'PROFESSIONAL' | 'SIMPLE' | 'STANDARD' | 'COMPLETE';

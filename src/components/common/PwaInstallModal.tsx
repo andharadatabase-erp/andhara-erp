@@ -1,22 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Smartphone, 
-  Download, 
-  Share2, 
-  PlusSquare, 
-  CheckCircle2, 
-  X, 
-  Apple, 
-  Sparkles, 
-  Copy, 
-  Check, 
-  Layers, 
-  Radio, 
+import {
+  Smartphone,
+  Download,
+  Share2,
+  PlusSquare,
+  X,
+  Apple,
+  Sparkles,
+  Copy,
+  Check,
+  Radio,
   ShieldCheck,
-  ExternalLink,
-  AlertCircle
 } from 'lucide-react';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';
 

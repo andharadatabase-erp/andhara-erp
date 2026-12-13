@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   ShieldAlert,
   Sparkles,
-  Building2,
   CheckCircle2,
   AlertCircle,
   User,
@@ -23,20 +22,10 @@ import {
   FileCheck,
   CheckCircle,
   Camera,
-  Crown,
-  Zap,
-  TrendingUp,
   MapPin,
   Compass,
-  Star,
-  Award,
-  Users,
-  Package,
-  Layers,
-  HelpCircle,
-  Phone,
   Maximize2,
-  X
+  X,
 } from 'lucide-react';
 
 export interface ResellerAuthGateViewProps {

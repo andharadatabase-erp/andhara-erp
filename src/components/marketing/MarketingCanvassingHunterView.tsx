@@ -1,22 +1,20 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Target, 
-  MapPin, 
-  Building2, 
-  GraduationCap, 
-  School, 
-  Compass, 
-  Phone, 
-  ExternalLink, 
-  CheckCircle2, 
-  Plus, 
-  Search, 
-  Filter, 
-  TrendingUp, 
-  Clock, 
-  Flame, 
+import {
+  Target,
+  MapPin,
+  Building2,
+  GraduationCap,
+  School,
+  Compass,
+  Phone,
+  ExternalLink,
+  Plus,
+  Search,
+  Filter,
+  TrendingUp,
+  Clock,
   Award,
   Navigation,
   FileText,
@@ -29,12 +27,9 @@ import {
   Send,
   Globe,
   Sparkles,
-  FileCheck,
   BookOpen,
   Landmark,
   Printer,
-  Download,
-  Share2,
   Edit3,
   Save,
   RotateCcw,
@@ -42,10 +37,7 @@ import {
   Square,
   Eye,
   PackageCheck,
-  Package,
-  Layers as LayersIcon,
-  Calculator,
-  Zap
+  Zap,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { CanvassingTargetLead, JabarRegionZone, EducationLevel } from '@/app/api/marketing-canvassing/route';

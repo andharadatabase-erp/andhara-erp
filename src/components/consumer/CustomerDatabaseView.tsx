@@ -1,20 +1,15 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Users, 
-  Search, 
-  Phone, 
-  ShoppingBag, 
-  Calendar, 
-  DollarSign, 
-  ExternalLink, 
-  Download, 
-  Building2, 
-  CheckCircle2, 
-  ShieldAlert, 
+import {
+  Users,
+  Search,
+  Phone,
+  Download,
+  Building2,
+  CheckCircle2,
+  ShieldAlert,
   Sparkles,
-  ArrowUpDown,
   Filter,
   Trash2,
   MoreVertical,
@@ -38,7 +33,7 @@ import {
   FileUp,
   FileDown,
   AlertTriangle,
-  RefreshCw
+  RefreshCw,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole } from '@/lib/types';

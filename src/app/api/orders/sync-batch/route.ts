@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getOrders, saveOrder, getDb, saveDb } from '@/lib/dbClient';
+import { getOrders, getDb, saveDb } from '@/lib/dbClient';
 import { MockOrder } from '@/lib/mockData';
 import { sanitizePayload } from '@/lib/security';
 import { mergeOrderPhotoProofs } from '@/lib/trackingPhotoUtils';

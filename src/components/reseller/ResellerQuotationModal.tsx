@@ -1,23 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  X, 
-  Printer, 
-  Send, 
-  FileText, 
-  ShieldCheck, 
-  Building2, 
-  CheckCircle2, 
-  Calendar, 
-  Clock, 
+import {
+  X,
+  Printer,
+  Send,
+  FileText,
+  ShieldCheck,
   CreditCard,
   Sparkles,
   Phone,
   MapPin,
-  Share2,
-  Copy,
-  Check
+  Check,
 } from 'lucide-react';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';

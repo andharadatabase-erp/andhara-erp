@@ -8,17 +8,9 @@ import {
   Plus,
   Package,
   DollarSign,
-  Calendar,
-  Phone,
   User,
-  Building,
-  CheckCircle2,
-  AlertTriangle,
-  Scissors,
   Palette,
-  Truck,
   FileText,
-  Clock,
   Sparkles,
   Upload,
   Download,
@@ -28,7 +20,7 @@ import {
   ExternalLink,
   ChevronDown,
   ChevronUp,
-  Search
+  Search,
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { 

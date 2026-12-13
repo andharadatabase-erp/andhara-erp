@@ -3,25 +3,15 @@
 import React, { useState } from 'react';
 import {
   Video,
-  Sparkles,
   Flame,
-  Calendar,
   Clock,
   CheckCircle2,
-  Share2,
   ExternalLink,
   Plus,
-  Play,
-  TrendingUp,
   DollarSign,
   Eye,
   Film,
-  Camera,
-  Layers,
-  Heart,
-  MessageCircle,
-  Award,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';

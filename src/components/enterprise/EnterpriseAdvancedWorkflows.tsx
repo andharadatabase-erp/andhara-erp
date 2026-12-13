@@ -1,20 +1,12 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
-import { 
-  Cpu, 
-  Layers, 
-  Wrench, 
-  Calculator, 
-  FolderArchive, 
-  TrendingUp, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Download, 
-  Sparkles, 
-  Shirt, 
+import {
+  Wrench,
+  FolderArchive,
+  TrendingUp,
+  Shirt,
   FileCode,
-  DollarSign
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';

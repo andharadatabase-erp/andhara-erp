@@ -1,23 +1,16 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  ClipboardList, 
-  CheckSquare, 
-  AlertTriangle, 
-  Target, 
-  Star, 
-  Send, 
-  Sparkles, 
-  Calendar, 
-  User, 
-  Clock, 
-  Award, 
-  Filter,
-  CheckCircle2,
-  Layers,
-  MessageSquare,
-  Trash2
+import {
+  ClipboardList,
+  CheckSquare,
+  AlertTriangle,
+  Target,
+  Star,
+  Sparkles,
+  User,
+  Award,
+  Trash2,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 

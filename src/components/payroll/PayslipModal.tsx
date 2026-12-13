@@ -1,25 +1,19 @@
 'use client';
 
 import React from 'react';
-import { 
-  X, 
-  Printer, 
-  Send, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Clock, 
-  Coins, 
-  Briefcase, 
-  Calendar, 
-  Building2, 
-  CreditCard, 
-  UserCheck,
+import {
+  X,
+  Printer,
+  Send,
+  CheckCircle2,
+  ShieldAlert,
+  Clock,
+  Coins,
   FileCheck2,
-  FileText,
   Scissors,
   Pencil,
   Trash2,
-  Plus
+  Plus,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
@@ -30,17 +24,15 @@ import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { createFinancialTransaction } from '@/actions/finance';
 import { calculateProratedBaseSalary } from '@/lib/attendancePenaltyHelper';
-import { 
-  calculateWeeklyBoronganSummary, 
-  getSaturdayOfWeek, 
-  formatSaturdayDisplay, 
+import {
+  calculateWeeklyBoronganSummary,
+  getSaturdayOfWeek,
   getRecentSaturdayOptions,
   markWeeklyBoronganAsPaid,
   saveBoronganWorkRecord,
   deleteBoronganWorkRecord,
   BoronganWorkRecord,
   BoronganWorkType,
-  WeeklyBoronganSummary 
 } from '@/lib/boronganPieceRateService';
 
 export interface EmployeePayrollData {

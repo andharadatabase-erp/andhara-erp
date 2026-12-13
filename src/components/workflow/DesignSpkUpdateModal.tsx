@@ -6,18 +6,14 @@ import {
   Palette,
   Upload,
   Image as ImageIcon,
-  CheckCircle2,
-  AlertTriangle,
   Shirt,
   Sparkles,
   Layers,
   FileCheck,
   RefreshCw,
   Trash2,
-  ArrowRight,
-  Download,
   Info,
-  Send
+  Send,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { DesignPlacements, DesignPlacementItem, WorkflowStage, ProductionPhotoProof } from '@/lib/types';

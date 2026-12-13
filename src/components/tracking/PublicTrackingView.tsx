@@ -1,34 +1,27 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { 
-  CheckCircle2, 
-  Clock, 
-  Scissors, 
-  Paintbrush, 
-  Shirt, 
-  PackageCheck, 
-  Truck, 
-  Sparkles, 
-  ThumbsUp, 
-  MessageSquare, 
-  ChevronRight, 
-  ShieldCheck, 
-  FileDown, 
-  Camera, 
-  Maximize2, 
-  X, 
-  Phone, 
-  Globe, 
-  MapPin, 
-  Search, 
-  Check, 
+import {
+  CheckCircle2,
+  Clock,
+  Scissors,
+  Paintbrush,
+  Shirt,
+  PackageCheck,
+  Truck,
+  Sparkles,
+  ThumbsUp,
+  MessageSquare,
+  ShieldCheck,
+  Camera,
+  Maximize2,
+  X,
+  Phone,
+  Search,
+  Check,
   AlertCircle,
-  Navigation,
   ExternalLink,
-  Rotate3d,
   FileText,
-  Download,
   Printer,
   AlertTriangle,
   Send,
@@ -37,10 +30,8 @@ import {
   Palette,
   Receipt,
   Copy,
-  CreditCard,
-  Upload,
   Calendar,
-  Layers
+  Layers,
 } from 'lucide-react';
 import { initialOrders, MockOrder } from '@/lib/mockData';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
@@ -48,11 +39,10 @@ import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { WorkflowStage, ProductionPhotoProof } from '@/lib/types';
 import { fetchOrderForTracking, updateSpkApproval } from '@/actions/orders';
 import dynamic from 'next/dynamic';
-import { 
-  resolveAllOrderPhotos, 
-  formatTrackingDisplayTimestamp, 
-  resolveStageTimestampsWithPhotos,
-  mergeOrderPhotoProofs
+import {
+  resolveAllOrderPhotos,
+  formatTrackingDisplayTimestamp,
+  mergeOrderPhotoProofs,
 } from '@/lib/trackingPhotoUtils';
 import { compressImageClient } from '@/lib/imageCompression';
 import { playFinanceSuccessSound } from '@/lib/audioNotifications';

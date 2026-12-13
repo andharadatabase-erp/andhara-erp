@@ -1,32 +1,25 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Award, 
-  AlertTriangle, 
-  Clock, 
-  TrendingUp, 
-  Users, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Search, 
-  Filter, 
-  Printer, 
-  Send, 
-  Edit3, 
-  FileText, 
-  Star, 
-  DollarSign, 
+import {
+  Award,
+  AlertTriangle,
+  Clock,
+  CheckCircle2,
+  ShieldAlert,
+  Search,
+  Filter,
+  Send,
+  Edit3,
+  FileText,
+  Star,
   X,
-  AlertCircle,
-  HelpCircle,
-  RotateCcw
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { PayslipModal, EmployeePayrollData } from '@/components/payroll/PayslipModal';
-import { getOfficialEmployees, ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
+import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { calculateEmployeeCommissionForOrders } from '@/lib/hppService';
 import { calculateDesignerBonus } from '@/lib/designBonusService';
 import { calculatePurchasingBonusSummary } from '@/lib/pressBonusService';

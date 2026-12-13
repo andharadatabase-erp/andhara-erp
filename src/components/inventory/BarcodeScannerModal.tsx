@@ -1,21 +1,18 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, 
-  Scan, 
-  CheckCircle, 
-  Package, 
-  AlertCircle, 
-  Camera, 
-  CameraOff, 
-  RotateCcw, 
-  BookOpen, 
-  Usb, 
-  Smartphone, 
+import {
+  X,
+  Scan,
+  CheckCircle,
+  Package,
+  Camera,
+  CameraOff,
+  BookOpen,
+  Usb,
+  Smartphone,
   Info,
-  Check,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { initialInventory } from '@/lib/mockData';
 

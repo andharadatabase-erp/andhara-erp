@@ -1,22 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  X, 
-  Send, 
-  ExternalLink, 
-  Copy, 
-  Check, 
-  Palette, 
-  Scissors, 
-  Shirt, 
-  Coins, 
-  Calendar, 
-  User, 
-  Phone, 
-  FileText, 
-  CheckCircle2, 
-  Layers 
+import {
+  X,
+  Send,
+  Copy,
+  Check,
+  Palette,
+  Scissors,
+  Shirt,
+  Coins,
+  Calendar,
+  User,
+  Phone,
+  FileText,
+  CheckCircle2,
+  Layers,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { INITIAL_PRODUCTION_PARTNERS, MakloonCategory, ProductionPartner } from '@/lib/partnerData';

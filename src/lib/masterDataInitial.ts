@@ -1,21 +1,16 @@
-import { 
-  BusinessCategory, 
-  ProductCategory, 
-  MasterProduct, 
+import {
+  ProductCategory,
+  MasterProduct,
   MasterMaterial,
   MasterSupplier,
   MasterServiceRate,
   MasterCustomer,
   MasterEmployeeLabor,
   MasterLaborRate,
-  MasterCuttingCost, 
-  MasterSewingCost, 
-  MasterDecorationCost, 
-  MasterFinishingCost, 
-  MasterDataArchitectureState
+  MasterDataArchitectureState,
 } from './masterDataTypes';
 import { ALL_MASTER_PRODUCTS } from './masterProductsCatalog';
-import { ALL_MASTER_MATERIALS, OFFICIAL_MASTER_MATERIAL_NAMES } from './masterMaterialsCatalog';
+import { ALL_MASTER_MATERIALS } from './masterMaterialsCatalog';
 export { OFFICIAL_MASTER_MATERIAL_NAMES } from './masterMaterialsCatalog';
 
 export const INITIAL_PRODUCT_CATEGORIES: ProductCategory[] = [

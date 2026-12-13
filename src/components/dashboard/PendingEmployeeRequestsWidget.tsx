@@ -1,30 +1,22 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { 
-  Clock, 
-  Receipt, 
-  Wallet, 
-  CheckCircle2, 
-  AlertCircle, 
-  Calendar, 
-  User, 
-  Check, 
-  X, 
-  ExternalLink, 
-  Eye, 
-  RefreshCw, 
-  ArrowRight, 
-  Sparkles,
-  DollarSign,
-  TrendingUp,
-  ShieldCheck,
-  ChevronRight,
-  Maximize2
+import {
+  Clock,
+  Receipt,
+  Wallet,
+  CheckCircle2,
+  AlertCircle,
+  Check,
+  X,
+  ExternalLink,
+  Eye,
+  RefreshCw,
+  ArrowRight,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { syncEngine } from '@/lib/syncEngine';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { OvertimeRequest, ReimburseRequest, KasbonRequest } from '@/components/hrd/EmployeeRequestsSuite';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
 

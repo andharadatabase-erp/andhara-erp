@@ -1,40 +1,23 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Scissors, 
-  Printer, 
-  Layers, 
-  Shirt, 
-  CheckCircle2, 
-  Truck, 
-  Package, 
-  Clock, 
-  AlertTriangle, 
-  Sparkles, 
-  ArrowRight, 
-  TrendingUp, 
-  Target, 
-  Camera, 
-  Barcode, 
-  ShieldCheck,
-  Zap,
-  Activity,
-  Award,
-  Filter,
-  FileText,
-  Radio,
+import {
+  Scissors,
+  Printer,
+  Layers,
+  Shirt,
+  CheckCircle2,
+  AlertTriangle,
+  ArrowRight,
+  Camera,
   Eye,
   Check,
-  Calendar,
-  ChevronRight,
-  Boxes,
   QrCode,
   Table,
-  LayoutGrid
+  LayoutGrid,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { UserRole, WorkflowStage } from '@/lib/types';
+import { WorkflowStage } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
 import { ProductionSpreadsheetTable } from '@/components/production/ProductionSpreadsheetTable';
 

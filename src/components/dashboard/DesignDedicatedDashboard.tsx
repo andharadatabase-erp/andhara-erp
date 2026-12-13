@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   Clock,
   AlertTriangle,
-  Upload,
   Share2,
-  ExternalLink,
   Eye,
   EyeOff,
   ArrowRight,
@@ -17,25 +15,16 @@ import {
   Image as ImageIcon,
   Copy,
   Check,
-  Phone,
-  MessageSquare,
   FileText,
-  Flame,
   Search,
-  Filter,
-  Layers,
-  Zap,
   Tag,
   Lock,
   Send,
   ListTodo,
   LayoutGrid,
   Coins,
-  Award,
-  TrendingUp,
   Video,
   Compass,
-  Printer
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';
@@ -45,7 +34,6 @@ import {
   DESIGN_BONUS_RATES,
   resolveDesignCategory,
   isDesignMockupApproved,
-  DesignCategoryType
 } from '@/lib/designBonusService';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 

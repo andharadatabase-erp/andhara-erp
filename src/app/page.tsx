@@ -2,13 +2,9 @@
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
-  DollarSign,
-  TrendingUp,
-  ShoppingBag,
   AlertTriangle,
   Clock,
   Layers,
-  Boxes,
   Wallet,
   Users,
   Share2,
@@ -20,12 +16,8 @@ import {
   CheckCircle2,
   Sparkles,
   ArrowUpRight,
-  ArrowDownRight,
   Eye,
-  Send,
   GitMerge,
-  ArrowRight,
-  BellRing,
   Lock,
   Target,
   Filter,
@@ -42,7 +34,7 @@ import {
   Camera,
   Scissors,
   X,
-  Coins
+  Coins,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar, ActiveTab } from '@/components/layout/Sidebar';
@@ -53,7 +45,6 @@ import {
   calculateEmployeeCommissionForOrders,
   getHppForProductType,
   calculateMarginAndCommission,
-  getStoredHppConfigs
 } from '@/lib/hppService';
 import { calculateDesignerBonus } from '@/lib/designBonusService';
 import { calculatePurchasingBonusSummary } from '@/lib/pressBonusService';
@@ -63,7 +54,7 @@ import { AdminFinanceDashboard } from '@/components/admin/AdminFinanceDashboard'
 import { getRevenueTargetConfig, RevenueTargetConfig } from '@/lib/revenueTargetService';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
 import { syncEngine } from '@/lib/syncEngine';
-import { hasRolePermission, hasMenuAccess, hasAnyMenuAccess, fetchRolesFromServer, saveStoredRoles } from '@/lib/rolePermissionService';
+import { hasMenuAccess, hasAnyMenuAccess, fetchRolesFromServer, saveStoredRoles } from '@/lib/rolePermissionService';
 import dynamic from 'next/dynamic';
 
 // =========================================================================
@@ -170,14 +161,13 @@ import { MandatoryLoginGate } from '@/components/auth/MandatoryLoginGate';
 import { ProductCatalogTable } from '@/components/products/ProductCatalogTable';
 
 import {
-  initialOrders,
   initialInventory,
   initialTransactions,
   initialEmployees,
-  MockOrder
+  MockOrder,
 } from '@/lib/mockData';
 import { UserRole, WorkflowStage, ProductionPhotoProof } from '@/lib/types';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import {
   fetchOrders,
   updateOrderStatus,

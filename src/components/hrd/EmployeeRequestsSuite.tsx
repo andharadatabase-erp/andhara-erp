@@ -1,36 +1,20 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Clock, 
-  Receipt, 
-  Wallet, 
-  Plus, 
-  CheckCircle2, 
-  AlertCircle, 
-  Calendar, 
-  FileText, 
-  Upload, 
-  Filter, 
-  Search, 
-  User, 
-  Check, 
-  X, 
-  ChevronRight,
-  Sparkles,
+import {
+  Plus,
+  X,
   ArrowRight,
   Camera,
-  Image as ImageIcon,
   ExternalLink,
   Loader2,
-  Maximize2,
-  Lock
+  Lock,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { ArmeyOfficialEmployee, getCurrentLoggedInEmployee, getOfficialEmployees } from '@/lib/officialEmployeesData';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { compressImageClient } from '@/lib/imageCompression';
-import { uploadFileToServer, uploadDataUrlToServer } from '@/lib/uploadService';
+import { uploadDataUrlToServer } from '@/lib/uploadService';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
 
 export interface OvertimeRequest {

@@ -1,26 +1,22 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { 
-  Bell, 
-  Wallet, 
-  Receipt, 
-  Clock, 
-  ArrowRightLeft, 
-  Sparkles, 
-  AlertCircle, 
-  CheckCheck, 
-  CheckCircle2, 
-  X, 
-  ChevronRight, 
-  ShieldCheck, 
-  User, 
-  Calendar,
-  Layers,
-  ExternalLink,
+import {
+  Bell,
+  Wallet,
+  Receipt,
+  Clock,
+  ArrowRightLeft,
+  Sparkles,
+  AlertCircle,
+  CheckCheck,
+  CheckCircle2,
+  X,
+  ChevronRight,
+  ShieldCheck,
+  User,
   Volume2,
   VolumeX,
-  Filter
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';

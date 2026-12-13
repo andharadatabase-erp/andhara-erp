@@ -1,25 +1,13 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Users, 
-  Layers, 
-  Search, 
-  Plus, 
-  Star, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
-  AlertTriangle, 
-  ExternalLink,
+import {
+  Search,
+  Plus,
+  Star,
   MessageCircle,
-  Scissors,
-  Printer,
-  Sparkles,
-  TrendingUp,
   Briefcase,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import { ProductionPartner, INITIAL_PRODUCTION_PARTNERS } from '@/lib/partnerData';
 

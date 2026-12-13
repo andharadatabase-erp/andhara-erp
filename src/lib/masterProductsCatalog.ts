@@ -1,4 +1,4 @@
-import { MasterProduct, BusinessCategory } from './masterDataTypes';
+import { MasterProduct } from './masterDataTypes';
 
 // Size Chart Standar Konveksi (S sampai 7XL)
 export const STANDARD_CONVECTION_SIZE_CHART = [

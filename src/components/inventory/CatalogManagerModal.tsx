@@ -1,20 +1,17 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Plus, 
-  Trash2, 
-  Edit3, 
-  Save, 
-  RotateCcw, 
-  Shirt, 
-  Layers, 
-  Check, 
-  Sparkles,
+import {
+  X,
+  Plus,
+  Trash2,
+  Edit3,
+  RotateCcw,
+  Shirt,
+  Layers,
+  Check,
   PackageCheck,
   Lock,
-  ShieldAlert
 } from 'lucide-react';
 import {
   getStoredProductTypes,

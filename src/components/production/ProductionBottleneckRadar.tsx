@@ -1,16 +1,10 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { 
-  AlertTriangle, 
-  CheckCircle2, 
-  Layers, 
-  Clock, 
-  Sparkles, 
-  Zap, 
-  ArrowRight,
-  TrendingUp,
-  Boxes
+import {
+  AlertTriangle,
+  Sparkles,
+  Zap,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';

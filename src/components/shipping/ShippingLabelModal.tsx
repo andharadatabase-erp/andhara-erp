@@ -1,29 +1,19 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { 
-  Printer, 
-  X, 
-  Truck, 
-  Package, 
-  Barcode as BarcodeIcon, 
-  ShieldCheck, 
-  Phone, 
-  MapPin, 
-  Building2, 
-  Calendar, 
-  Copy, 
-  Check, 
-  AlertCircle,
+import {
+  Printer,
+  X,
+  Truck,
+  ShieldCheck,
+  MapPin,
+  Copy,
+  Check,
   Scissors,
   Umbrella,
-  Layers,
-  ChevronDown,
-  Search
+  Search,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
-import { CourierOption, ShippingPaymentMethod } from '@/lib/types';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 

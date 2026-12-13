@@ -7,14 +7,7 @@ import {
   RotateCcw,
   Download,
   Film,
-  Sparkles,
-  CheckCircle2,
-  Calendar,
-  Truck,
-  Volume2,
-  VolumeX,
   X,
-  Maximize2
 } from 'lucide-react';
 
 interface UnpamTimelineVideoGeneratorProps {

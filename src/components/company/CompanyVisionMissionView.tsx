@@ -1,29 +1,22 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Target, 
-  Compass, 
-  Flag, 
-  Sparkles, 
-  Edit3, 
-  Save, 
-  RotateCcw, 
-  CheckCircle2, 
-  Heart, 
-  ShieldCheck, 
-  Zap, 
-  TrendingUp, 
-  Award, 
-  Volume2, 
+import {
+  Target,
+  Compass,
+  Flag,
+  Edit3,
+  Save,
+  RotateCcw,
+  CheckCircle2,
+  TrendingUp,
+  Award,
+  Volume2,
   VolumeX,
-  Building2,
-  Users,
   User,
-  Calendar
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
-import { speakAiVoice, stopAiVoice, isAiVoiceMuted } from '@/lib/aiVoice';
+import { speakAiVoice, stopAiVoice } from '@/lib/aiVoice';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface CompanyVisionMissionViewProps {

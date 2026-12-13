@@ -1,35 +1,26 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { 
-  Users, 
-  Clock, 
-  AlertTriangle, 
-  CheckCircle2, 
-  DollarSign, 
-  Search, 
-  Filter, 
-  Calendar, 
-  MapPin, 
-  Download, 
-  Printer, 
-  ShieldCheck, 
-  UserCheck, 
-  Camera, 
-  Info, 
-  AlertCircle,
-  TrendingDown,
-  FileSpreadsheet,
-  ChevronDown,
+import {
+  Clock,
+  CheckCircle2,
+  DollarSign,
+  Search,
+  Calendar,
+  MapPin,
+  Printer,
+  ShieldCheck,
+  UserCheck,
+  Camera,
   RefreshCw,
   Edit3,
   Volume2,
   Sparkles,
   Megaphone,
-  FileText
+  FileText,
 } from 'lucide-react';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
-import { INITIAL_OFFICIAL_EMPLOYEES, ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
+import { INITIAL_OFFICIAL_EMPLOYEES } from '@/lib/officialEmployeesData';
 import { evaluateAttendance, speakAttendanceVoice } from '@/lib/attendanceAudio';
 import { calculateOfficialLatePenalty } from '@/lib/attendancePenaltyHelper';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';

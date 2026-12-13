@@ -1,17 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  X, 
-  Printer, 
-  Send, 
-  Copy, 
-  Check, 
-  Layout, 
-  Sparkles, 
-  FileText, 
-  Share2, 
-  ShieldCheck 
+import {
+  X,
+  Printer,
+  Send,
+  Copy,
+  Check,
+  Layout,
+  FileText,
 } from 'lucide-react';
 import { 
   ArmeyManualInvoice, 

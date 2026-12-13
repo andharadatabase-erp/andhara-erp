@@ -1,26 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  AlertTriangle, 
-  ShieldAlert, 
-  FileText, 
-  Printer, 
-  Send, 
-  X, 
-  CheckCircle2, 
-  Award, 
-  Calendar, 
-  Clock, 
-  User, 
-  Building,
+import {
+  ShieldAlert,
+  Printer,
+  Send,
+  X,
   AlertCircle,
-  HelpCircle
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
-import { getOfficialEmployees, ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
+import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { useOfficialSigners } from '@/lib/officialSignatures';
 

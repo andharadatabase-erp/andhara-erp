@@ -1,24 +1,18 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Video, 
-  Sparkles, 
-  Plus, 
-  Play, 
-  Eye, 
-  Heart, 
-  MessageSquare, 
-  Share2, 
-  Bookmark, 
-  Star, 
-  Calendar, 
-  TrendingUp, 
-  Clock, 
-  CheckCircle2, 
-  Filter, 
-  Tag, 
-  Edit3, 
+import {
+  Video,
+  Plus,
+  Eye,
+  Heart,
+  MessageSquare,
+  Star,
+  Calendar,
+  Clock,
+  CheckCircle2,
+  Filter,
+  Edit3,
   MessageCircle,
   BarChart3,
   Flame,
@@ -34,13 +28,11 @@ import {
   Search,
   User,
   Zap,
-  CheckSquare,
   Copy,
   Check,
   RefreshCw,
   Settings,
   Globe,
-  Activity
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { DataTablePagination } from '@/components/common/DataTablePagination';

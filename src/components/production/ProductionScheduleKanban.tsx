@@ -13,29 +13,19 @@ import {
   Filter,
   Search,
   ExternalLink,
-  Phone,
   FileText,
   Scissors,
   Shirt,
-  Sparkles,
   X,
-  RefreshCw,
   Plus,
-  Sliders,
   ChevronRight,
   ChevronLeft,
   ChevronDown,
   ChevronUp,
-  User,
-  Building2,
-  Package,
   Layers,
-  ArrowUpRight,
-  Zap,
   Info,
   CalendarDays,
   ShieldAlert,
-  ArrowDownRight,
   LayoutGrid,
   Kanban as KanbanIcon,
   Trash2,
@@ -46,19 +36,16 @@ import {
   RotateCcw,
   Tv,
   Maximize2,
-  Minimize2,
-  ZoomIn,
-  ZoomOut,
   Sun,
   Moon,
   MoveHorizontal,
   CalendarRange,
   AlertCircle,
-  UserMinus
+  UserMinus,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { WorkflowStage, UserRole } from '@/lib/types';
-import { formatDateIndo, formatRupiah, generateSpkNumber } from '@/lib/utils';
+import { UserRole } from '@/lib/types';
+import { formatDateIndo, generateSpkNumber } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import {
   getProductionJobAllocations,

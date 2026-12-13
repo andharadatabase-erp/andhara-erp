@@ -1,21 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  FileText, 
-  Download, 
-  Printer, 
-  TrendingUp, 
-  DollarSign, 
-  PieChart, 
-  CheckCircle2, 
-  Building2, 
-  Calendar, 
-  ArrowUpRight, 
-  ArrowDownRight, 
+import {
+  Printer,
+  Calendar,
   Filter,
   ShieldCheck,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { hasMenuAccess } from '@/lib/rolePermissionService';

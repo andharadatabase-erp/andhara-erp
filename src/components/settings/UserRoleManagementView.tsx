@@ -3,8 +3,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   ArrowLeft,
-  Users,
-  Shield,
   Plus,
   Search,
   ChevronLeft,
@@ -17,59 +15,16 @@ import {
   X,
   Eye,
   EyeOff,
-  Lock,
   KeyRound,
-  CheckSquare,
-  Square,
-  ShieldCheck,
   UserCheck,
   UserX,
-  MoreVertical,
   ChevronDown,
-  Layers,
-  LayoutDashboard,
-  GitMerge,
-  Video,
-  Target,
-  Handshake,
-  Share2,
-  Building2,
-  Award,
-  Tag,
-  Shirt,
-  Clock,
-  Table,
-  Calendar,
-  Palette,
-  Camera,
-  Boxes,
-  ShoppingBag,
-  FileText,
-  Truck,
-  Calculator,
-  QrCode,
-  Scissors,
-  Bot,
-  DollarSign,
-  Radio,
-  Database,
-  Settings,
-  Receipt,
-  Wallet,
-  Scale,
-  Sparkles,
-  FileSpreadsheet,
-  Compass,
-  BellRing,
-  ClipboardList,
-  MessageSquare,
 } from 'lucide-react';
 import { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
 import {
   RolePermissionConfig,
   ERP_SIDEBAR_MENUS,
   ERP_SIDEBAR_MENU_CATEGORIES,
-  ErpSidebarMenuItem,
   ErpMenuCategory,
   ALL_MENU_IDS,
   DEFAULT_ROLES,
@@ -366,7 +321,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
     setUserFullName(user.fullName || '');
     setUserEmail(user.email || '');
     setUserPhone(user.phone || '');
-    setUserRole(user.role || user.division || 'admin');
+    setUserRole((user.role || user.division || 'admin').toLowerCase());
     setUserStatus(user.status === 'NONAKTIF' ? 'NONAKTIF' : 'AKTIF');
     setUserUsername(user.username || '');
     setUserPassword(user.password || '');
@@ -444,7 +399,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
       if (res.ok) {
         setActionMessage({
           type: 'success',
-          text: `Pengguna "${userPayload.fullName}" berhasil ${editingUser ? 'diperbarui' : 'dibuat'} dengan role ${userPayload.division}!`,
+          text: `Pengguna "${userPayload.fullName}" berhasil ${editingUser ? 'diperbarui' : 'dibuat'} dengan role ${userPayload.role || userPayload.division}!`,
         });
         setIsUserModalOpen(false);
         loadData();
@@ -905,7 +860,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
                                     : 'bg-slate-100 text-slate-600 border border-slate-200'
                                 }`}
                               >
-                                {isOwner ? 'Semua 46 Menu Diizinkan (100%)' : `${allowedCount} dari ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan`}
+                                {isOwner ? `Semua ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan (100%)` : `${allowedCount} dari ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan`}
                               </span>
 
                               <button

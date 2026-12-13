@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getOrders, updateOrder } from '@/lib/dbClient';
 import { INITIAL_PRODUCTION_PARTNERS, MakloonTaskItem, ProductionPartner } from '@/lib/partnerData';
-import { checkServerAuth, createUnauthorizedResponse, requireServerAuth } from '@/lib/serverAuthGuard';
+import { checkServerAuth, createUnauthorizedResponse } from '@/lib/serverAuthGuard';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;

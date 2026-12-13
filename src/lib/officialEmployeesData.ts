@@ -942,12 +942,6 @@ export function getCurrentLoggedInEmployee(roleFallback?: UserRole): ArmeyOffici
       if (parsed && typeof parsed === 'object' && parsed.id) {
         const matched = all.find((e) => e.id === parsed.id || e.username === parsed.username);
         if (matched) {
-          if (typeof document !== 'undefined' && !document.cookie.includes('armey_session_token')) {
-            const effectiveRole = matched.role || matched.division;
-            document.cookie = `armey_session_token=${matched.id}; path=/; max-age=2592000; SameSite=Lax`;
-            document.cookie = `armey_session_role=${encodeURIComponent(effectiveRole)}; path=/; max-age=2592000; SameSite=Lax`;
-            document.cookie = `armey_is_user_authenticated=true; path=/; max-age=2592000; SameSite=Lax`;
-          }
           return matched;
         }
       }
@@ -966,11 +960,11 @@ export function setCurrentLoggedInEmployee(employee: ArmeyOfficialEmployee) {
   try {
     localStorage.setItem(LOGGED_IN_KEY, JSON.stringify(employee));
     localStorage.setItem('armey_is_user_authenticated', 'true');
+    // Catatan: autentikasi server memakai cookie HttpOnly `armey_sid` yang diset oleh /api/auth/login.
+    // Cookie lama berbasis klien dibersihkan agar tidak disalahartikan sebagai kredensial.
     if (typeof document !== 'undefined') {
-      const effectiveRole = employee.role || employee.division;
-      document.cookie = `armey_session_token=${employee.id}; path=/; max-age=2592000; SameSite=Lax`;
-      document.cookie = `armey_session_role=${encodeURIComponent(effectiveRole)}; path=/; max-age=2592000; SameSite=Lax`;
-      document.cookie = `armey_is_user_authenticated=true; path=/; max-age=2592000; SameSite=Lax`;
+      document.cookie = 'armey_session_token=; path=/; max-age=0; SameSite=Lax';
+      document.cookie = 'armey_session_role=; path=/; max-age=0; SameSite=Lax';
     }
   } catch (err) {
     console.error('Failed to set current logged in user:', err);

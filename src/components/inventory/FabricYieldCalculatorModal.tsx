@@ -1,18 +1,13 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Calculator, 
-  X, 
-  Scissors, 
-  Boxes, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertCircle, 
-  Copy, 
-  Check, 
-  HelpCircle,
-  FileSpreadsheet
+import {
+  Calculator,
+  X,
+  Scissors,
+  Sparkles,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 

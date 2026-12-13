@@ -1,25 +1,22 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Wallet, 
-  Building2, 
-  ArrowUpRight, 
-  ArrowDownRight, 
-  Plus, 
-  Minus, 
-  Sparkles, 
-  Filter, 
-  Search, 
-  Download, 
-  Printer, 
-  CheckCircle2, 
-  Receipt, 
-  Calendar, 
-  FileSpreadsheet, 
-  CreditCard, 
-  TrendingUp, 
-  Layers, 
+import {
+  Wallet,
+  Building2,
+  ArrowUpRight,
+  ArrowDownRight,
+  Plus,
+  Minus,
+  Sparkles,
+  Filter,
+  Search,
+  Printer,
+  CheckCircle2,
+  Receipt,
+  FileSpreadsheet,
+  TrendingUp,
+  Layers,
   AlertCircle,
   Eye,
   Trash2,
@@ -32,12 +29,11 @@ import {
   Boxes,
   Camera,
   Upload,
-  ExternalLink,
   RefreshCw,
   ArrowUpDown,
   ShoppingCart,
   Target,
-  Volume2
+  Volume2,
 } from 'lucide-react';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { playFinanceSuccessSound } from '@/lib/audioNotifications';
@@ -58,7 +54,6 @@ import {
   PL_CATEGORIES_META,
   matchesPlCategory,
   calculatePlBreakdown,
-  PlCategorySummaryItem,
 } from '@/lib/plCategoryMatcher';
 
 export type BankAccountKey = string;

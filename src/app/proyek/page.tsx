@@ -2,33 +2,20 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-  ArrowLeft, 
-  Search, 
-  Filter, 
-  Layers, 
-  Clock, 
-  Calendar, 
-  AlertTriangle, 
-  CheckCircle2, 
-  ChevronRight, 
-  ExternalLink, 
-  MessageSquare, 
-  FileText, 
-  Printer, 
-  Plus, 
-  Download, 
-  Sparkles, 
-  Camera, 
-  Truck, 
-  Shirt, 
-  Scissors, 
-  Palette, 
-  CreditCard,
+import {
+  ArrowLeft,
+  Search,
+  Filter,
+  AlertTriangle,
+  ExternalLink,
+  MessageSquare,
+  FileText,
+  Printer,
+  Plus,
+  Truck,
   Building2,
-  Phone,
   LayoutGrid,
-  List
+  List,
 } from 'lucide-react';
 
 import { initialOrders, MockOrder } from '@/lib/mockData';

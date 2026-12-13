@@ -1,19 +1,18 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { 
-  X, 
-  ZoomIn, 
-  ZoomOut, 
-  RotateCcw, 
-  Download, 
-  User, 
-  Clock, 
-  ChevronLeft, 
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  X,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  Download,
+  User,
+  Clock,
+  ChevronLeft,
   ChevronRight,
-  Maximize2,
   Camera,
-  ShieldCheck
+  ShieldCheck,
 } from 'lucide-react';
 import { formatTrackingDisplayTimestamp } from '@/lib/trackingPhotoUtils';
 

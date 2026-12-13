@@ -1,22 +1,17 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, 
-  Scan, 
-  CheckCircle2, 
-  ArrowRight, 
-  Camera, 
-  RotateCcw, 
-  Flashlight, 
-  Search, 
-  Sparkles, 
-  Clock, 
-  Layers, 
-  User, 
-  Image as ImageIcon,
-  Check,
-  AlertCircle
+import {
+  X,
+  Scan,
+  CheckCircle2,
+  ArrowRight,
+  Camera,
+  RotateCcw,
+  Flashlight,
+  Search,
+  Sparkles,
+  Layers,
 } from 'lucide-react';
 import jsQR from 'jsqr';
 import { MockOrder } from '@/lib/mockData';

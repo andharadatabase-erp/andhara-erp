@@ -6,26 +6,15 @@ import { PublicTrackingView } from '@/components/tracking/PublicTrackingView';
 import { MockOrder } from '@/lib/mockData';
 import {
   Search,
-  ArrowRight,
   ShieldCheck,
   Clock,
   Truck,
   Scissors,
   Shirt,
   Sparkles,
-  Phone,
   MessageCircle,
-  CheckCircle2,
   HelpCircle,
-  RotateCcw,
   FileText,
-  ChevronRight,
-  Package,
-  Layers,
-  MapPin,
-  ExternalLink,
-  Zap,
-  Building2
 } from 'lucide-react';
 import Link from 'next/link';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';

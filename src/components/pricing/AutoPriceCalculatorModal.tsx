@@ -1,21 +1,13 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Calculator, 
-  X, 
-  Shirt, 
-  Check, 
-  Copy, 
-  Share2, 
-  Percent, 
-  DollarSign, 
-  Sparkles, 
-  ArrowRight, 
+import {
+  Calculator,
+  X,
+  Check,
+  Copy,
   PlusCircle,
-  HelpCircle,
-  Layers,
-  Phone
+  Phone,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';

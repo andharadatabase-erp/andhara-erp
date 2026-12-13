@@ -1,43 +1,35 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  X, 
-  Printer, 
-  FileText, 
-  Truck, 
-  Package, 
-  Scissors, 
-  Building2, 
-  User, 
-  Phone, 
-  MapPin, 
-  Calendar,
+import {
+  X,
+  Printer,
+  FileText,
+  Truck,
+  Package,
+  Building2,
+  User,
   CheckCircle2,
-  Download,
   Plus,
   Trash2,
   Edit3,
   Save,
   RotateCcw,
-  ListOrdered,
   Layers,
   Search,
-  ExternalLink
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
 import { useOfficialSigners } from '@/lib/officialSignatures';
 import { OfficialKopSuratLogo } from '@/components/common/OfficialKopSuratLogo';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
-import { 
-  SuratJalanRecord, 
-  SuratJalanItem, 
-  getStoredSuratJalans, 
-  saveSuratJalanRecord, 
-  deleteSuratJalanRecord, 
+import {
+  SuratJalanRecord,
+  SuratJalanItem,
+  getStoredSuratJalans,
+  saveSuratJalanRecord,
+  deleteSuratJalanRecord,
   generateSuratJalanNumber,
-  getDefaultSender
 } from '@/lib/suratJalanService';
 
 interface SuratJalanModalProps {

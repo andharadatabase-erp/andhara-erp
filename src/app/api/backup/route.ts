@@ -1,33 +1,43 @@
 import { NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { getDatabaseBackupJson, restoreDatabaseFromJson, createBackupFile } from '@/lib/dbClient';
-import { checkServerAuth, requireServerAuth } from '@/lib/serverAuthGuard';
+import { checkServerAuth } from '@/lib/serverAuthGuard';
 
 export const dynamic = 'force-dynamic';
 
-// Secret Token Pengaman Cadangan Database Fisik
-const BACKUP_SECURITY_TOKEN = process.env.BACKUP_SECURITY_TOKEN || 'ARMEY_OWNER_SECURE_KEY_2026';
+/**
+ * Token rahasia untuk akses backup otomatis (cron / script) WAJIB diatur lewat env BACKUP_SECURITY_TOKEN
+ * (minimal 24 karakter). Tidak ada lagi nilai default yang tertanam di source code.
+ */
+function hasValidBackupSecret(request: Request): boolean {
+  const secret = (process.env.BACKUP_SECURITY_TOKEN || '').trim();
+  if (secret.length < 24) return false;
+
+  const authHeader = request.headers.get('authorization') || '';
+  const candidates = [
+    authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '',
+    (request.headers.get('x-armey-backup-token') || '').trim(),
+  ].filter(Boolean);
+
+  const secretBuf = crypto.createHash('sha256').update(secret).digest();
+  return candidates.some((c) => crypto.timingSafeEqual(crypto.createHash('sha256').update(c).digest(), secretBuf));
+}
+
+function isAuthorizedForBackup(request: Request): boolean {
+  if (hasValidBackupSecret(request)) return true;
+  // Owner/Admin yang login (sesi server). Navigasi langsung (klik link unduh) diizinkan
+  // karena cookie sesi HttpOnly SameSite=Lax tetap terkirim pada navigasi top-level same-site.
+  const auth = checkServerAuth(request);
+  return auth.isAuthenticated && auth.isOwnerOrHrd;
+}
 
 export async function GET(request: Request) {
   try {
-    const auth = checkServerAuth(request);
-    const url = new URL(request.url);
-    const authHeader = request.headers.get('authorization') || '';
-    const customHeader = request.headers.get('x-armey-backup-token') || '';
-    const queryToken = url.searchParams.get('token') || '';
-
-    const hasSecretKey = 
-      authHeader.includes(BACKUP_SECURITY_TOKEN) ||
-      customHeader === BACKUP_SECURITY_TOKEN ||
-      queryToken === BACKUP_SECURITY_TOKEN;
-
-    // Hanya izinkan jika memiliki token secret atau user adalah Owner/Admin dari aplikasi resmi (bukan direct browser visit)
-    const isAuthorized = hasSecretKey || (!auth.isDirectBrowserAccess && auth.isOwnerOrHrd);
-
-    if (!isAuthorized) {
+    if (!isAuthorizedForBackup(request)) {
       return NextResponse.json(
-        { 
-          success: false, 
-          error: 'Akses Ditolak (401 Unauthorized): Anda tidak memiliki izin untuk mengunduh database ARMEY ERP. Hanya Owner dan Admin resmi yang diizinkan.' 
+        {
+          success: false,
+          error: 'Akses Ditolak (401 Unauthorized): Anda tidak memiliki izin untuk mengunduh database ARMEY ERP. Hanya Owner dan Admin resmi yang diizinkan.',
         },
         { status: 401 }
       );
@@ -56,23 +66,13 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const auth = checkServerAuth(request);
-    const url = new URL(request.url);
-    const authHeader = request.headers.get('authorization') || '';
-    const customHeader = request.headers.get('x-armey-backup-token') || '';
-    const queryToken = url.searchParams.get('token') || '';
-
-    const hasSecretKey = 
-      authHeader.includes(BACKUP_SECURITY_TOKEN) ||
-      customHeader === BACKUP_SECURITY_TOKEN ||
-      queryToken === BACKUP_SECURITY_TOKEN;
-
-    const isAuthorized = hasSecretKey || (!auth.isDirectBrowserAccess && auth.isOwnerOrHrd);
+    const isAuthorized = hasValidBackupSecret(request) || (!auth.isDirectBrowserAccess && auth.isAuthenticated && auth.isOwnerOrHrd);
 
     if (!isAuthorized) {
       return NextResponse.json(
-        { 
-          success: false, 
-          error: 'Akses Ditolak (401 Unauthorized): Membutuhkan otorisasi keamanan Owner resmi untuk memulihkan database.' 
+        {
+          success: false,
+          error: 'Akses Ditolak (401 Unauthorized): Membutuhkan otorisasi keamanan Owner resmi untuk memulihkan database.',
         },
         { status: 401 }
       );
@@ -88,9 +88,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'Format data backup tidak valid' }, { status: 400 });
     }
 
-    return NextResponse.json({ 
-      success: true, 
-      message: 'Database berhasil dipulihkan dari data backup!' 
+    return NextResponse.json({
+      success: true,
+      message: 'Database berhasil dipulihkan dari data backup!',
     });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

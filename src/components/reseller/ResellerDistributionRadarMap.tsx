@@ -6,15 +6,11 @@ import {
   Navigation,
   ExternalLink,
   ShieldCheck,
-  Building2,
   Phone,
   Search,
   Filter,
-  Sparkles,
   Crown,
-  Users,
   Compass,
-  Layers,
   Radio,
   CheckCircle2,
   Globe2,
@@ -24,7 +20,7 @@ import {
   Satellite,
   Award,
   Printer,
-  X
+  X,
 } from 'lucide-react';
 import { ResellerApplicationData } from '@/lib/memberResellerHelpers';
 import { formatRupiah } from '@/lib/utils';

@@ -1,36 +1,30 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Clock, 
-  Check, 
-  Camera, 
-  Maximize2, 
-  Sparkles, 
-  PackageCheck, 
-  Scissors, 
-  Shirt, 
-  Truck, 
-  CheckCircle2, 
+import React, { useState, useMemo } from 'react';
+import {
+  Clock,
+  Check,
+  Camera,
+  Maximize2,
+  Sparkles,
+  PackageCheck,
+  Scissors,
+  Shirt,
+  Truck,
+  CheckCircle2,
   ArrowRight,
   FileText,
-  Search,
   ExternalLink,
-  ChevronRight,
   AlertTriangle,
-  Send,
   Plus,
-  RefreshCw,
   Copy,
-  BadgeCheck,
   Paintbrush,
-  Lock
+  Lock,
 } from 'lucide-react';
-import { MockOrder, getOrderItems } from '@/lib/mockData';
+import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, UserRole, ProductionPhotoProof } from '@/lib/types';
 import { resolveAllOrderPhotos } from '@/lib/trackingPhotoUtils';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
 
 export interface WorkshopTimelineViewProps {
   order: MockOrder;

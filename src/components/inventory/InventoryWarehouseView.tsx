@@ -8,18 +8,14 @@ import {
   Sparkles,
   Scan,
   Search,
-  Filter,
   Plus,
   Edit3,
   Trash2,
   AlertTriangle,
-  CheckCircle2,
   Scissors,
   Tag,
-  Building2,
   Boxes,
   DollarSign,
-  ArrowDownUp,
   FileText,
   Copy,
   Check,
@@ -29,23 +25,21 @@ import {
   Ruler,
   SlidersHorizontal,
   CircleDot,
-  RotateCcw,
   ChevronDown,
   Upload,
   FileSpreadsheet,
   FileUp,
-  FileDown
+  FileDown,
 } from 'lucide-react';
 import { InventoryMaterialItem } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
 import { MockOrder } from '@/lib/mockData';
-import { 
-  addInventoryItem, 
-  updateInventoryItem, 
-  deleteInventoryItem, 
-  recordStockMutation, 
+import {
+  addInventoryItem,
+  updateInventoryItem,
+  deleteInventoryItem,
   clearAllInventory,
-  bulkImportInventoryItems 
+  bulkImportInventoryItems,
 } from '@/actions/inventory';
 import { PurchasingMaterialModal } from './PurchasingMaterialModal';
 

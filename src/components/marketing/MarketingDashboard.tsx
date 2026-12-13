@@ -1,36 +1,32 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  TrendingUp, 
-  Trophy, 
-  Target, 
-  Award, 
-  Plus, 
-  Phone, 
-  UserPlus, 
-  Calendar, 
-  Clock, 
+import {
+  TrendingUp,
+  Trophy,
+  Target,
+  Award,
+  Plus,
+  Phone,
+  UserPlus,
+  Calendar,
+  Clock,
   Sparkles,
   ShoppingBag,
   Flame,
   CheckCircle2,
   AlertCircle,
   ArrowUpRight,
-  Filter,
   DollarSign,
   Wallet,
   Receipt,
-  Layers,
   ChevronRight,
-  ExternalLink,
   Search,
   CheckCircle,
   HelpCircle,
   Compass,
   Zap,
   BarChart3,
-  User,
   Tag,
   Globe,
   Eye,
@@ -38,20 +34,17 @@ import {
   Copy,
   Check,
   Trash2,
-  Edit3,
-  Handshake
+  Handshake,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
 import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { getRevenueTargetConfig, RevenueTargetConfig } from '@/lib/revenueTargetService';
-import { 
-  calculateMarginAndCommission, 
-  getStoredHppConfigs, 
-  getHppForProductType,
+import {
+  getStoredHppConfigs,
   resolveOrderHppAndMargin,
-  isSalesPersonMatch
+  isSalesPersonMatch,
 } from '@/lib/hppService';
 import { 
   getStoredVouchers, 

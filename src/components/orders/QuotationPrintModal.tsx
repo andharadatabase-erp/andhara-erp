@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { X, Printer, Send, QrCode, ShieldCheck, Download, Share2, FileText, Pencil, Building2, CheckCircle2, UserCheck } from 'lucide-react';
+import { X, Printer, Send, QrCode, FileText, Pencil } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { formatRupiah, formatDateIndo, sortSizes } from '@/lib/utils';
 import { createWhatsAppDirectLink, WhatsAppTemplates } from '@/lib/whatsapp';

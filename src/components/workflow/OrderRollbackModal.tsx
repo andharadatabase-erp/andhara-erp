@@ -1,17 +1,10 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  RotateCcw, 
-  X, 
-  AlertTriangle, 
-  CheckCircle2, 
-  ShieldAlert, 
-  ArrowLeft, 
-  FileText, 
-  Layers, 
-  Trash2,
-  Lock
+import {
+  RotateCcw,
+  X,
+  ShieldAlert,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';

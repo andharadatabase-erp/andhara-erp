@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getOrders, saveOrder, deleteOrder, clearAllOrders, getDb } from '@/lib/dbClient';
+import { saveOrder, deleteOrder, clearAllOrders, getDb } from '@/lib/dbClient';
 import { MockOrder } from '@/lib/mockData';
 import { sanitizePayload, checkRateLimit } from '@/lib/security';
 import { requireServerAuth } from '@/lib/serverAuthGuard';

@@ -121,7 +121,6 @@ export async function saveMasterDataToServer(state: MasterDataArchitectureState)
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json',
-        'x-user-role': 'owner',
       },
       body: JSON.stringify({ action: 'save_all', state }),
     });

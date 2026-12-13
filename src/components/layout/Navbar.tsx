@@ -1,31 +1,17 @@
 'use client';
 
 import React from 'react';
-import { 
-  Bell, 
-  Search, 
-  Sparkles, 
-  Shirt, 
-  UserCheck, 
-  Plus, 
-  QrCode,
+import {
+  Search,
+  UserCheck,
+  Plus,
   CheckCircle2,
-  PhoneCall,
-  Layers,
-  ArrowRight,
-  Download,
-  ExternalLink,
   Camera,
-  HeartHandshake,
-  Calculator,
   PanelLeftClose,
   PanelLeftOpen,
-  Truck,
   MessageSquare,
   Menu,
   Headphones,
-  Music,
-  Smartphone,
   LogOut,
   Upload,
   RotateCcw,
@@ -34,18 +20,17 @@ import {
   ShieldCheck,
   Eye,
   EyeOff,
-  ChevronDown
+  ChevronDown,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess, saveStoredRoles } from '@/lib/rolePermissionService';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
-import { 
-  ArmeyOfficialEmployee, 
-  getOfficialEmployees, 
+import {
+  ArmeyOfficialEmployee,
+  getOfficialEmployees,
   getCurrentLoggedInEmployee,
-  INITIAL_OFFICIAL_EMPLOYEES,
   updateEmployeeAvatar,
   syncOfficialEmployeesFromServer,
-  generateSecureEmployeeAuthId
 } from '@/lib/officialEmployeesData';
 import { PwaInstallModal } from '@/components/common/PwaInstallModal';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';
@@ -301,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }, 120);
   };
 
-  const handleManualLogin = (e: React.FormEvent) => {
+  const handleManualLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
     const trimmedUser = loginUsername.trim().toLowerCase();
@@ -318,26 +303,27 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
 
     try {
-      const emps = getOfficialEmployees();
-      const found = emps.find(
-        (u) => u && u.username && u.username.toLowerCase() === trimmedUser && u.password === trimmedPass
-      );
+      // Verifikasi password HANYA di server; server menerbitkan cookie sesi HttpOnly baru
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: trimmedUser, password: trimmedPass }),
+      });
+      const result = await res.json().catch(() => null);
+      const found: ArmeyOfficialEmployee | undefined = res.ok && result?.success ? result.employee : undefined;
       if (found) {
+        if (Array.isArray(result?.roles) && result.roles.length > 0) {
+          saveStoredRoles(result.roles);
+        }
         if (typeof window !== 'undefined') {
           try {
-            const secureAuthToken = found.secureAuthId || (
-              found.id === 'ARM-EMP-001'
-                ? 'x7_Kp9Lm2Q8vR4nZ1wY6tB3cF5hJ0dG-sA8eU2iO4p'
-                : generateSecureEmployeeAuthId()
-            );
-            found.secureAuthId = secureAuthToken;
+            const effectiveRole = String(found.role || found.division);
             sessionStorage.setItem('armey_session_authenticated', 'true');
-            sessionStorage.setItem('armey_authenticated_employee_id', secureAuthToken);
-            sessionStorage.setItem('armey_auth_division', found.role || found.division);
+            if (found.secureAuthId) sessionStorage.setItem('armey_authenticated_employee_id', found.secureAuthId);
+            sessionStorage.setItem('armey_auth_division', effectiveRole);
             localStorage.removeItem('armey_is_user_authenticated');
             localStorage.removeItem('armey_authenticated_employee_id');
-            document.cookie = `armey_session_token=${secureAuthToken}; path=/; SameSite=Lax`;
-            document.cookie = `armey_session_role=${found.role || found.division}; path=/; SameSite=Lax`;
+            localStorage.setItem('armey_session_role', effectiveRole.toLowerCase());
           } catch (e) {
             console.warn(e);
           }
@@ -352,7 +338,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         setLoginPassword('');
         setSelectedTargetEmployee(null);
       } else {
-        setLoginError(`Password salah untuk akun @${trimmedUser}! Akses divisi ditolak demi keamanan data.`);
+        setLoginError(result?.message || `Password salah untuk akun @${trimmedUser}! Akses divisi ditolak demi keamanan data.`);
         passwordInputRef.current?.focus();
       }
     } catch (err) {
@@ -454,8 +440,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <RotateCcw className={`h-3 w-3 shrink-0 text-slate-400 ${isManualSyncing ? 'animate-spin text-indigo-600' : ''}`} />
         </button>
 
-        {/* Pengaturan WhatsApp Gateway API (Owner / Admin) */}
-        {onOpenWhatsAppGateway && (currentRole === 'owner' || currentRole === 'admin') && (
+        {/* Pengaturan WhatsApp Gateway API (Owner / Admin / Role dengan izin WA Blast atau Pengaturan Sistem) */}
+        {onOpenWhatsAppGateway && (currentRole === 'owner' || currentRole === 'admin' || hasMenuAccess(currentRole, 'wa_blast') || hasMenuAccess(currentRole, 'system_settings')) && (
           <button
             type="button"
             onClick={onOpenWhatsAppGateway}

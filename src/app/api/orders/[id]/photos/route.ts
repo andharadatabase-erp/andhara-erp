@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getOrderById, updateOrder } from '@/lib/dbClient';
 import { ProductionPhotoProof } from '@/lib/types';
 import { deleteOrderPhotoAction } from '@/actions/orders';
-import { checkServerAuth, createUnauthorizedResponse, requireServerAuth } from '@/lib/serverAuthGuard';
+import { checkServerAuth, createUnauthorizedResponse } from '@/lib/serverAuthGuard';
 
 export const dynamic = 'force-dynamic';
 

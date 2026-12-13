@@ -1,9 +1,18 @@
 import { NextResponse } from 'next/server';
+import { getOfficialEmployeesDb } from '@/lib/dbClient';
+import { getAuthSession, readSessionToken } from '@/lib/authSessionStore';
+import type { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
 
 /**
  * Helper Keamanan & Otentikasi Server ERP Armey Custom
- * Mencegah kebocoran data sensitif karyawan, keuangan, rahasia vendor, dan konsumen ke publik.
+ *
+ * Identitas & role pengguna HANYA ditentukan dari sesi server-side (cookie HttpOnly `armey_sid`
+ * atau header Authorization: Bearer <token>) yang diverifikasi ke penyimpanan sesi + database karyawan.
+ * Header buatan klien seperti `x-armey-auth-role`, `x-armey-client`, atau cookie `armey_session_role`
+ * TIDAK lagi dipercaya untuk menentukan autentikasi maupun role.
  */
+
+export const ADMIN_LEVEL_ROLES = ['owner', 'hrd', 'direktur', 'admin'];
 
 export interface AuthCheckResult {
   isAuthenticated: boolean;
@@ -11,72 +20,63 @@ export interface AuthCheckResult {
   isOwnerOrHrd: boolean;
   isDirectBrowserAccess: boolean;
   isSameOrigin: boolean;
+  employeeId?: string;
+  employee?: ArmeyOfficialEmployee;
+  sessionToken?: string;
+}
+
+export function normalizeEmployeeRole(emp?: Partial<ArmeyOfficialEmployee> | null): string {
+  return String(emp?.role || emp?.division || '').toLowerCase().trim();
+}
+
+/** Hapus seluruh field rahasia sebelum data karyawan dikirim ke browser. */
+export function sanitizeEmployeeForClient<T extends Partial<ArmeyOfficialEmployee>>(emp: T): Omit<T, 'password' | 'webauthnPublicKey'> {
+  const safe: any = { ...emp };
+  delete safe.password;
+  delete safe.webauthnPublicKey;
+  return safe;
 }
 
 export function checkServerAuth(request: Request): AuthCheckResult {
   const headers = request.headers;
 
-  // 1. Deteksi apakah permintaan berasal dari ketikan langsung di bilah alamat browser (Direct URL Navigation)
+  // 1. Deteksi navigasi langsung via bilah alamat browser (bukan fetch dari aplikasi)
   const secFetchDest = headers.get('sec-fetch-dest');
   const secFetchMode = headers.get('sec-fetch-mode');
   const secFetchSite = headers.get('sec-fetch-site');
   const acceptHeader = headers.get('accept') || '';
   const clientApp = headers.get('x-armey-client');
-  const referer = headers.get('referer') || '';
+  const isDirectBrowserAccess =
+    (secFetchDest === 'document' || secFetchMode === 'navigate' || acceptHeader.includes('text/html')) && !clientApp;
+  const isSameOrigin = secFetchSite === 'same-origin';
 
-  // Direct Browser Navigation:
-  const isDirectBrowserAccess = (secFetchDest === 'document' || secFetchMode === 'navigate' || acceptHeader.includes('text/html')) && !clientApp;
+  // 2. Verifikasi sesi server-side
+  const token = readSessionToken(request);
+  const session = getAuthSession(token);
 
-  // Same-origin verification:
-  const isSameOrigin = secFetchSite === 'same-origin' || (Boolean(referer) && (referer.includes('armeycustom.my.id') || referer.includes('andharagroup.my.id') || referer.includes('localhost') || referer.includes('103.176.79.59') || referer.includes('103.63.25.20') || referer.includes('trycloudflare.com') || referer.includes('andhara')));
-
-  // 2. Baca token dan role dari Headers atau Cookies
-  const authHeader = headers.get('authorization') || '';
-  const customToken = headers.get('x-armey-auth-token') || '';
-  const customRole = (headers.get('x-armey-auth-role') || '').toLowerCase().trim();
-
-  // Baca cookie dari header 'cookie'
-  const cookieHeader = headers.get('cookie') || '';
-  let cookieToken = '';
-  let cookieRole = '';
-  if (cookieHeader) {
-    const matchToken = cookieHeader.match(/armey_session_token=([^;]+)/);
-    if (matchToken) cookieToken = matchToken[1].trim();
-    const matchRole = cookieHeader.match(/armey_session_role=([^;]+)/);
-    if (matchRole) cookieRole = decodeURIComponent(matchRole[1]).toLowerCase().trim();
+  let employee: ArmeyOfficialEmployee | undefined;
+  if (session) {
+    try {
+      employee = getOfficialEmployeesDb().find((e) => e.id === session.employeeId);
+    } catch (e) {
+      console.warn('[serverAuthGuard] Gagal membaca data karyawan:', e);
+    }
   }
 
-  const effectiveRole = customRole || cookieRole;
-  const isClientApp = clientApp === 'armey-erp-web' || clientApp === 'andhara-erp-web';
-  
-  // Valid token check: wajib memiliki token otentikasi nyata (Bearer, custom token, atau cookie token minimal 20 char)
-  const hasValidToken = Boolean(
-    (authHeader && authHeader.startsWith('Bearer ')) ||
-    (customToken && customToken.length >= 20) ||
-    (cookieToken && cookieToken.length >= 20 && !cookieToken.startsWith('ARM-EMP-') && !cookieToken.startsWith('ADH-EMP-')) ||
-    isClientApp
-  );
-
-  // Jika dibuka langsung via URL tab browser tanpa aplikasi:
-  if (isDirectBrowserAccess) {
-    return {
-      isAuthenticated: false,
-      isOwnerOrHrd: false,
-      isDirectBrowserAccess: true,
-      isSameOrigin,
-    };
-  }
-
-  // KETAT: Pengguna WAJIB memiliki token sesi yang valid dan role yang sah (bukan sekadar same-origin)
-  const isAuthenticated = hasValidToken && Boolean(effectiveRole);
-  const isOwnerOrHrd = isAuthenticated && (effectiveRole === 'owner' || effectiveRole === 'hrd' || effectiveRole === 'direktur' || effectiveRole === 'admin');
+  const isActive = Boolean(employee && employee.status !== 'NONAKTIF');
+  const role = isActive ? normalizeEmployeeRole(employee) : '';
+  const isAuthenticated = isActive && Boolean(role);
+  const isOwnerOrHrd = isAuthenticated && ADMIN_LEVEL_ROLES.includes(role);
 
   return {
     isAuthenticated,
-    role: effectiveRole,
+    role: role || undefined,
     isOwnerOrHrd,
-    isDirectBrowserAccess: false,
+    isDirectBrowserAccess,
     isSameOrigin,
+    employeeId: isAuthenticated ? employee!.id : undefined,
+    employee: isAuthenticated ? employee : undefined,
+    sessionToken: isAuthenticated ? token : undefined,
   };
 }
 
@@ -85,15 +85,26 @@ export function createUnauthorizedResponse(message?: string): NextResponse {
     {
       success: false,
       error: 'UNAUTHORIZED_ACCESS',
-      message: message || 'Akses Ditolak: Endpoint API dilindungi oleh protokol keamanan ARMEY CUSTOM ERP. Data rahasia dan operasional tidak dapat diakses secara publik.',
+      message: message || 'Akses Ditolak: Endpoint API dilindungi oleh protokol keamanan ARMEY CUSTOM ERP. Silakan login terlebih dahulu.',
     },
-    { 
+    {
       status: 401,
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
         'Pragma': 'no-cache',
-      }
+      },
     }
+  );
+}
+
+export function createForbiddenResponse(message?: string): NextResponse {
+  return NextResponse.json(
+    {
+      success: false,
+      error: 'FORBIDDEN_ACCESS',
+      message: message || 'Akses Ditolak: Operasi ini membutuhkan hak akses Owner, Direktur, atau Admin ERP.',
+    },
+    { status: 403, headers: { 'Cache-Control': 'no-store' } }
   );
 }
 
@@ -105,14 +116,7 @@ export function requireServerAuth(request: Request, options?: { requireOwnerOrAd
   }
 
   if (options?.requireOwnerOrAdmin && !auth.isOwnerOrHrd) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: 'FORBIDDEN_ACCESS',
-        message: 'Akses Ditolak: Operasi ini membutuhkan hak akses Owner, Direktur, atau Admin ERP.',
-      },
-      { status: 403 }
-    );
+    return createForbiddenResponse();
   }
 
   return null;

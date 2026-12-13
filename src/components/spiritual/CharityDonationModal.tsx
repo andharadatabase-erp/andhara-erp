@@ -1,18 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  HeartHandshake, 
-  X, 
-  Sparkles, 
-  CheckCircle2, 
-  Users, 
-  Building2, 
-  Calendar, 
-  History, 
+import {
+  HeartHandshake,
+  X,
+  CheckCircle2,
+  History,
   CreditCard,
-  Gift,
-  Coins
+  Coins,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 import { UserRole } from '@/lib/types';

@@ -2,27 +2,24 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { 
-  Search, 
-  Tag, 
-  Printer, 
-  Copy, 
-  Check, 
-  PlusCircle, 
-  Shirt, 
-  Palette, 
-  Layers, 
+import {
+  Search,
+  Tag,
+  Printer,
+  Copy,
+  Check,
+  PlusCircle,
+  Shirt,
+  Palette,
+  Layers,
   ArrowUpDown,
-  Sparkles,
   ExternalLink,
   Info,
   Maximize2,
   X,
   Camera,
-  Upload,
   Image as ImageIcon,
   Loader2,
-  Trash2
 } from 'lucide-react';
 import { MasterProduct, BusinessCategory } from '@/lib/masterDataTypes';
 import { ALL_MASTER_PRODUCTS } from '@/lib/masterProductsCatalog';

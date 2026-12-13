@@ -1,23 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Plus, 
-  Trash2, 
-  DollarSign, 
-  User, 
-  Calendar, 
-  CreditCard, 
-  FileText, 
-  Sparkles, 
+import {
+  X,
+  Plus,
+  Trash2,
+  DollarSign,
+  User,
+  Calendar,
+  CreditCard,
+  Sparkles,
   Layers,
   Building2,
   Phone,
   Mail,
   MapPin,
   CheckCircle2,
-  AlertCircle,
   Hash,
   RefreshCw,
   Stamp,
@@ -26,7 +24,6 @@ import {
   Receipt,
   FileCheck,
   Check,
-  HelpCircle
 } from 'lucide-react';
 import { 
   ArmeyManualInvoice, 

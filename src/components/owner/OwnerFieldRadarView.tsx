@@ -1,24 +1,16 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Navigation, 
-  MapPin, 
-  Users, 
-  RefreshCw, 
-  Clock, 
-  Building2, 
-  Truck, 
-  ShoppingBag, 
-  ExternalLink, 
-  Search, 
-  Filter, 
+import {
+  Navigation,
+  MapPin,
+  Users,
+  RefreshCw,
+  Building2,
+  Truck,
+  ExternalLink,
+  Search,
   Activity,
-  Layers,
-  Palette,
-  ShieldCheck,
-  Video,
-  Sparkles
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 

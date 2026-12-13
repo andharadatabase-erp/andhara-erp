@@ -1,21 +1,20 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Calendar as CalendarIcon, 
-  Clock, 
-  Coffee, 
-  Sunset, 
-  Zap, 
-  ChevronLeft, 
-  ChevronRight, 
-  CheckCircle2, 
-  AlertCircle, 
-  Flag, 
-  ShieldCheck, 
+import {
+  Calendar as CalendarIcon,
+  Clock,
+  Coffee,
+  Sunset,
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  AlertCircle,
+  Flag,
   Info,
   CalendarCheck,
-  CalendarX
+  CalendarX,
 } from 'lucide-react';
 
 interface HolidayInfo {

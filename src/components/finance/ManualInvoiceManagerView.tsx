@@ -1,38 +1,26 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  FileText, 
-  Plus, 
-  Search, 
-  Filter, 
-  Printer, 
-  Send, 
-  Copy, 
-  Check, 
-  Edit3, 
-  Trash2, 
-  DollarSign, 
-  CreditCard, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle, 
-  Download, 
-  Layout, 
-  Sparkles,
-  ExternalLink,
-  ChevronRight
+import {
+  FileText,
+  Plus,
+  Search,
+  Printer,
+  Send,
+  Copy,
+  Check,
+  Edit3,
+  Trash2,
 } from 'lucide-react';
-import { 
-  ArmeyManualInvoice, 
-  InvoiceStatus, 
-  InvoiceTemplateType,
-  getManualInvoices, 
-  saveManualInvoice, 
-  deleteManualInvoice, 
+import {
+  ArmeyManualInvoice,
+  InvoiceStatus,
+  getManualInvoices,
+  saveManualInvoice,
+  deleteManualInvoice,
   updateInvoiceStatus,
   resetManualInvoicesToFresh,
-  generateInvoiceWhatsAppMessage 
+  generateInvoiceWhatsAppMessage,
 } from '@/lib/manualInvoiceService';
 import { ManualInvoicePrintModal } from '@/components/finance/ManualInvoicePrintModal';
 import { ManualInvoiceFormModal } from '@/components/finance/ManualInvoiceFormModal';

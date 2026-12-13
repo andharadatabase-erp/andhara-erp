@@ -1,22 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  FileText, 
-  Award, 
-  CheckCircle2, 
-  Clock, 
-  Briefcase, 
-  TrendingUp, 
-  Star, 
-  Search, 
-  Download, 
-  Printer, 
-  Sparkles,
-  ChevronRight,
-  Filter
+import {
+  UserPlus,
+  FileText,
+  Award,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';

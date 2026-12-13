@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       employeeName: body.employeeName || body.username,
       division: body.division,
       username: body.username,
-      passwordHint: body.passwordHint || '',
+      passwordHint: '', // Password tidak pernah dikirim / disimpan di tiket bantuan
       message: body.message || 'Lupa password login workstation',
     });
 

@@ -1,14 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { 
-  initialOrders, 
-  initialInventory, 
-  initialTransactions, 
-  initialEmployees, 
-  MockOrder 
+import {
+  initialOrders,
+  initialInventory,
+  initialTransactions,
+  MockOrder,
 } from './mockData';
-import { generateUniqueSpkCode, generateSpkNumber, getNextSpkSequence } from './utils';
+import { generateSpkNumber, getNextSpkSequence } from './utils';
 import { ArmeyOfficialEmployee, INITIAL_OFFICIAL_EMPLOYEES, inferRoleFromDivision, generateSecureEmployeeAuthId } from './officialEmployeesData';
 
 import { ResellerApplicationData, MemberApplicationData, ResellerPriceProposal } from './memberResellerHelpers';
@@ -21,6 +20,8 @@ import { syncStateToPostgres } from './postgresSync';
 import { deduplicateTransactionsList, extractImageSignature, normalizeExpenseText } from './orderFinanceReconciler';
 import { cleanupCompletedOrderPhotos } from './completedOrderPhotoCleanup';
 import { RolePermissionConfig, DEFAULT_ROLES } from './rolePermissionService';
+import { hashPassword, isPasswordHashed, verifyPassword } from './passwordHash';
+import { revokeSessionsForEmployee } from './authSessionStore';
 
 // Lokasi file database lokal persisten
 const DATA_DIR = path.join(process.cwd(), '.data');
@@ -2560,6 +2561,11 @@ export function getOfficialEmployeesDb(): ArmeyOfficialEmployee[] {
     needsDbSave = true;
   }
 
+  // Migrasi keamanan satu kali: hash seluruh password lama yang masih plaintext
+  if (list.some((e) => typeof e.password === 'string' && e.password.length > 0 && !isPasswordHashed(e.password))) {
+    needsDbSave = true;
+  }
+
   if (needsDbSave) {
     saveOfficialEmployeesDb(list);
   }
@@ -2593,10 +2599,29 @@ export function saveOfficialEmployeesDb(employees: ArmeyOfficialEmployee[]): boo
     }
 
     // Proteksi Kredensial: Jangan pernah hapus password / token / WebAuthn yang sudah tersimpan saat frontend melakukan sinkronisasi data
-    const preservedPassword =
-      typeof emp.password === 'string' && emp.password.trim().length > 0
-        ? emp.password.trim()
-        : (existing?.password || '');
+    // Password SELALU disimpan dalam bentuk hash scrypt (tidak pernah plaintext).
+    const incomingPassword = typeof emp.password === 'string' ? emp.password.trim() : '';
+    const existingPassword = existing?.password || '';
+    let preservedPassword = existingPassword;
+    if (incomingPassword.length > 0 && incomingPassword !== existingPassword) {
+      if (isPasswordHashed(incomingPassword)) {
+        preservedPassword = incomingPassword;
+      } else if (isPasswordHashed(existingPassword) && verifyPassword(incomingPassword, existingPassword).ok) {
+        preservedPassword = existingPassword; // password sama, tidak perlu hash ulang
+      } else {
+        preservedPassword = hashPassword(incomingPassword);
+      }
+      if (existing && preservedPassword !== existingPassword && existing.id) {
+        // Password berubah: cabut seluruh sesi login lama milik karyawan ini
+        revokeSessionsForEmployee(existing.id);
+      }
+    } else if (existingPassword && !isPasswordHashed(existingPassword)) {
+      preservedPassword = hashPassword(existingPassword);
+    }
+
+    if (emp.status === 'NONAKTIF' && existing?.status !== 'NONAKTIF' && (emp.id || existing?.id)) {
+      revokeSessionsForEmployee(emp.id || existing!.id);
+    }
 
     return {
       ...emp,

@@ -1,13 +1,12 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Table, 
-  Search, 
-  Plus, 
-  Copy, 
-  Check, 
-  Truck, 
+import {
+  Search,
+  Plus,
+  Copy,
+  Check,
+  Truck,
   Package,
   FileSpreadsheet,
   ChevronDown,
@@ -18,7 +17,6 @@ import {
   ExternalLink,
   Target,
   Printer,
-  Zap,
   Layers,
   Edit3,
   TrendingUp,
@@ -26,7 +24,7 @@ import {
   Boxes,
   Sparkles,
   Flame,
-  Image as ImageIcon
+  Image as ImageIcon,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';

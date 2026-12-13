@@ -1,39 +1,26 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { 
-  Bot, 
-  Send, 
-  Sparkles, 
-  TrendingUp, 
-  AlertTriangle, 
-  DollarSign, 
-  Shirt, 
-  Users, 
-  CheckCircle2, 
-  ShieldAlert, 
-  RefreshCw, 
-  HelpCircle,
-  Clock,
-  Boxes,
-  Briefcase,
+import {
+  Bot,
+  Send,
+  Sparkles,
+  ShieldAlert,
   Volume2,
   VolumeX,
   Mic,
   MicOff,
-  Radio
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole } from '@/lib/types';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
-import { 
-  speakAiVoice, 
-  stopAiVoice, 
-  isAiVoiceMuted, 
-  toggleAiVoiceMute, 
-  formatRupiahSpoken, 
-  unlockAudioContext, 
-  cleanTextForSpeech 
+import { formatRupiah } from '@/lib/utils';
+import {
+  speakAiVoice,
+  stopAiVoice,
+  isAiVoiceMuted,
+  toggleAiVoiceMute,
+  formatRupiahSpoken,
+  unlockAudioContext,
 } from '@/lib/aiVoice';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 

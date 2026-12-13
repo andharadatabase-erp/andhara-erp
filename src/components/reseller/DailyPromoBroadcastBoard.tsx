@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
   Download,
-  Share2,
   Copy,
   Check,
   ChevronLeft,
@@ -14,10 +13,8 @@ import {
   MessageSquare,
   Smartphone,
   Square,
-  Calendar,
-  Layers,
   Tag,
-  Info
+  Info,
 } from 'lucide-react';
 import { formatDateIndo } from '@/lib/utils';
 import { ArmeyVoucher, DEFAULT_OFFICIAL_VOUCHERS } from '@/lib/voucherService';

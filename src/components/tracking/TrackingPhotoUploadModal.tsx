@@ -1,24 +1,23 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Camera, 
-  Upload, 
-  X, 
-  CheckCircle2, 
-  Sparkles, 
-  User, 
-  FileText, 
+import {
+  Camera,
+  Upload,
+  X,
+  CheckCircle2,
+  User,
+  FileText,
   Loader2,
   AlertCircle,
-  Pencil
+  Pencil,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, ProductionPhotoProof } from '@/lib/types';
 import { STAGE_MILESTONE_DOCS, formatTrackingDisplayTimestamp } from '@/lib/trackingPhotoUtils';
 import { saveOrderProgressPhotos } from '@/actions/orders';
 import { getCurrentLoggedInEmployee } from '@/lib/officialEmployeesData';
-import { uploadFileToServer, uploadDataUrlToServer } from '@/lib/uploadService';
+import { uploadDataUrlToServer } from '@/lib/uploadService';
 import { compressImageClient } from '@/lib/imageCompression';
 
 interface TrackingPhotoUploadModalProps {

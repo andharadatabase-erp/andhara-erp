@@ -1,25 +1,15 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Building2, 
-  Search, 
-  Plus, 
-  Star, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
-  ExternalLink,
+import {
+  Building2,
+  Search,
+  Plus,
+  Star,
   MessageCircle,
   Truck,
-  CreditCard,
-  Package,
-  Layers,
-  Sparkles,
-  ShoppingBag
 } from 'lucide-react';
-import { SupplierPartner, INITIAL_SUPPLIER_PARTNERS } from '@/lib/partnerData';
+import { SupplierPartner } from '@/lib/partnerData';
 
 export const SupplierPartnersView: React.FC = () => {
   const [suppliers, setSuppliers] = useState<SupplierPartner[]>(() => {

@@ -1,13 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Lightbulb, 
-  RotateCw, 
-  Volume2, 
-  VolumeX, 
-  Sparkles, 
-  Check 
+import {
+  Lightbulb,
+  RotateCw,
+  Volume2,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { speakAiVoice, stopAiVoice, isAiVoiceMuted, toggleAiVoiceMute } from '@/lib/aiVoice';

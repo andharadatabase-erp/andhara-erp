@@ -242,6 +242,10 @@ export function normalizeRoleKey(roleName?: string): string {
   return roleName.trim().toLowerCase();
 }
 
+function normalizeRoleSlug(roleName?: string): string {
+  return normalizeRoleKey(roleName).replace(/[\s_-]+/g, ' ').trim();
+}
+
 /**
  * Otomatis migrasi jika data lama masih menggunakan 12 modul generik
  */
@@ -333,13 +337,17 @@ export function saveStoredRoles(roles: RolePermissionConfig[]): void {
 }
 
 /**
- * Mengambil konfigurasi role berdasarkan nama
+ * Mengambil konfigurasi role berdasarkan nama atau ID (mendukung nama dengan spasi/underscore/hyphen)
  */
 export function getRoleByName(roleName?: string): RolePermissionConfig | undefined {
   if (!roleName) return undefined;
   const key = normalizeRoleKey(roleName);
+  const slug = normalizeRoleSlug(roleName);
   const roles = getStoredRoles();
-  return roles.find((r) => normalizeRoleKey(r.name) === key);
+  return (
+    roles.find((r) => normalizeRoleKey(r.name) === key || normalizeRoleKey(r.id) === key) ||
+    roles.find((r) => normalizeRoleSlug(r.name) === slug)
+  );
 }
 
 const TAB_ALIAS_MAP: Record<string, string[]> = {
@@ -422,14 +430,21 @@ export const hasRolePermission = (roleName: string | undefined, moduleOrMenu: st
 };
 
 /**
- * Mengambil data Roles dari Server API
+ * Memeriksa apakah suatu role memiliki setidaknya salah satu hak akses menu dari daftar
+ */
+export function hasAnyMenuAccess(roleName: string | undefined, menuIds: string[]): boolean {
+  if (!roleName || !Array.isArray(menuIds) || menuIds.length === 0) return false;
+  return menuIds.some((id) => hasMenuAccess(roleName, id));
+}
+
+/**
+ * Mengambil data Roles dari Server API (terotentikasi melalui cookie sesi HttpOnly)
  */
 export async function fetchRolesFromServer(): Promise<RolePermissionConfig[]> {
   try {
-    const res = await fetch('/api/roles', {
+    const res = await fetch(`/api/roles?t=${Date.now()}`, {
       headers: {
         'x-armey-client': 'armey-erp-web',
-        'x-armey-auth-role': 'owner',
       },
       cache: 'no-store',
     });
@@ -454,10 +469,6 @@ export async function fetchRolesFromServer(): Promise<RolePermissionConfig[]> {
  */
 export async function saveRoleToServer(role: RolePermissionConfig): Promise<{ success: boolean; data?: RolePermissionConfig; message?: string }> {
   try {
-    const current = getStoredRoles();
-    const existingIdx = current.findIndex((r) => r.id === role.id || normalizeRoleKey(r.name) === normalizeRoleKey(role.name));
-    let nextRoles: RolePermissionConfig[];
-
     const now = new Date().toISOString();
     const roleWithTimestamps: RolePermissionConfig = {
       ...role,
@@ -465,33 +476,35 @@ export async function saveRoleToServer(role: RolePermissionConfig): Promise<{ su
       createdAt: role.createdAt || now,
     };
 
-    if (existingIdx >= 0) {
-      nextRoles = [...current];
-      nextRoles[existingIdx] = { ...current[existingIdx], ...roleWithTimestamps };
-    } else {
-      nextRoles = [...current, roleWithTimestamps];
-    }
-
-    saveStoredRoles(nextRoles);
-
     const res = await fetch('/api/roles', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-armey-client': 'armey-erp-web',
-        'x-armey-auth-role': 'owner',
       },
       body: JSON.stringify(roleWithTimestamps),
     });
 
-    if (res.ok) {
-      const json = await res.json();
-      if (json.success && json.data) {
-        return { success: true, data: json.data };
-      }
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json?.success) {
+      return {
+        success: false,
+        message: json?.message || `Gagal menyimpan role ke server (HTTP ${res.status}).`,
+      };
     }
 
-    return { success: true, data: roleWithTimestamps };
+    const savedRole: RolePermissionConfig = json.data || roleWithTimestamps;
+    const current = getStoredRoles();
+    const existingIdx = current.findIndex(
+      (r) => r.id === savedRole.id || normalizeRoleKey(r.name) === normalizeRoleKey(savedRole.name)
+    );
+    const nextRoles =
+      existingIdx >= 0
+        ? current.map((r, idx) => (idx === existingIdx ? { ...r, ...savedRole } : r))
+        : [...current, savedRole];
+
+    saveStoredRoles(nextRoles);
+    return { success: true, data: savedRole };
   } catch (e: any) {
     console.warn('[rolePermissionService] Gagal simpan role ke server:', e);
     return { success: false, message: e?.message || 'Gagal menyimpan role ke server.' };
@@ -507,24 +520,29 @@ export async function deleteRoleFromServer(roleId: string): Promise<{ success: b
     const target = current.find((r) => r.id === roleId);
 
     if (target && (target.isSystem || normalizeRoleKey(target.name) === 'owner')) {
-      return { success: false, message: 'Role sistem Owner tidak dapat dihapus.' };
+      return { success: false, message: `Role sistem "${target.name}" tidak dapat dihapus.` };
     }
-
-    const nextRoles = current.filter((r) => r.id !== roleId);
-    saveStoredRoles(nextRoles);
 
     const res = await fetch(`/api/roles?id=${encodeURIComponent(roleId)}`, {
       method: 'DELETE',
       headers: {
         'x-armey-client': 'armey-erp-web',
-        'x-armey-auth-role': 'owner',
       },
     });
 
-    if (res.ok) {
-      return { success: true };
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json?.success) {
+      return {
+        success: false,
+        message: json?.message || `Gagal menghapus role dari server (HTTP ${res.status}).`,
+      };
     }
 
+    if (Array.isArray(json.data) && json.data.length > 0) {
+      saveStoredRoles(json.data.map(sanitizeAndMigrateRole));
+    } else {
+      saveStoredRoles(current.filter((r) => r.id !== roleId));
+    }
     return { success: true };
   } catch (e: any) {
     console.warn('[rolePermissionService] Gagal hapus role dari server:', e);

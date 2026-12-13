@@ -1,19 +1,15 @@
 'use client';
 
 import React from 'react';
-import { 
-  Building2, 
-  Phone, 
-  Mail, 
-  Globe, 
-  MapPin, 
-  QrCode, 
-  ShieldCheck, 
-  CreditCard, 
-  Calendar,
+import {
+  Phone,
+  Mail,
+  MapPin,
+  QrCode,
+  CreditCard,
   CheckCircle2,
   Clock,
-  AlertCircle
+  AlertCircle,
 } from 'lucide-react';
 import { ArmeyManualInvoice, InvoiceTemplateType, terbilangRupiah } from '@/lib/manualInvoiceService';
 import { getSystemSettings } from '@/lib/systemSettings';

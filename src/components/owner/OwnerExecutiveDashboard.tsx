@@ -1,20 +1,17 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import {
   TrendingUp,
-  TrendingDown,
   Target,
   Trophy,
-  Award,
   Clock,
   Calendar,
-  Filter,
   Eye,
   EyeOff,
   CheckCircle2,
   AlertTriangle,
-  ArrowUpRight,
   ArrowRight,
   Sparkles,
   Layers,
@@ -27,52 +24,35 @@ import {
   ChevronDown,
   X,
   SlidersHorizontal,
-  ChevronRight,
-  Flame,
-  AlertCircle,
   Download,
-  Copy,
-  Check,
   ExternalLink,
-  Share2,
   Tag,
-  ShieldCheck,
-  Percent,
   Truck,
-  MapPin,
-  Navigation,
   Scissors,
   Palette,
   Package,
   Search,
-  RefreshCw,
   Crown,
-  Briefcase,
   Shirt,
-  Zap,
   Activity,
   BarChart3,
-  QrCode,
-  UserCheck,
   Wallet,
   Receipt,
-  Send,
-  Boxes,
   Pencil,
   Calculator,
   Compass,
   Globe,
   HelpCircle,
   RotateCcw,
-  FileSpreadsheet
+  FileSpreadsheet,
 } from 'lucide-react';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { MockOrder } from '@/lib/mockData';
 import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { UserRole, WorkflowStage } from '@/lib/types';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
-import { getStoredVouchers, toggleVoucherActiveState, saveVouchersConfig, ArmeyVoucher, DEFAULT_OFFICIAL_VOUCHERS } from '@/lib/voucherService';
+import { getStoredVouchers, toggleVoucherActiveState, ArmeyVoucher, DEFAULT_OFFICIAL_VOUCHERS } from '@/lib/voucherService';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { ProductionBottleneckRadar } from '@/components/production/ProductionBottleneckRadar';
 import { AnnualPerformanceGradientChart } from '@/components/owner/AnnualPerformanceGradientChart';
@@ -84,12 +64,11 @@ import {
   setEmployeeTarget, 
   RevenueTargetConfig 
 } from '@/lib/revenueTargetService';
-import { 
-  getStoredHppConfigs, 
-  getHppForProductType, 
+import {
+  getStoredHppConfigs,
   calculateMarginAndCommission,
   resolveOrderHppAndMargin,
-  isSalesPersonMatch
+  isSalesPersonMatch,
 } from '@/lib/hppService';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
 import { WebsiteVisitorAnalyticsSuite } from '@/components/analytics/WebsiteVisitorAnalyticsSuite';
@@ -154,7 +133,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
     }
   }, [initialTab]);
 
-  const isOwner = currentRole === 'owner';
+  const isOwner = currentRole === 'owner' || hasMenuAccess(currentRole, 'owner_commission') || hasMenuAccess(currentRole, 'finance_pnl');
   const hppConfigs = useMemo(() => getStoredHppConfigs(), []);
 
   // 2. Filter Tanggal & Periode Laporan

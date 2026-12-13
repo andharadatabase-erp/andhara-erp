@@ -1,37 +1,29 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Calculator, 
-  Sparkles, 
-  CheckCircle, 
-  AlertTriangle, 
-  Scissors, 
-  Palette, 
-  Tag, 
-  Percent, 
-  Plus, 
-  X, 
-  Check, 
-  Upload, 
-  Image as ImageIcon, 
-  Send, 
+import {
+  Sparkles,
+  CheckCircle,
+  AlertTriangle,
+  Scissors,
+  Palette,
+  Tag,
+  Plus,
+  X,
+  Check,
+  Upload,
+  Image as ImageIcon,
+  Send,
   ExternalLink,
   Phone,
-  Clock,
-  ShieldCheck,
   Building,
-  CheckCircle2,
-  Download,
-  FileText,
   Truck,
-  Package,
   FileSpreadsheet,
   Trash2,
-  Scale
+  Scale,
 } from 'lucide-react';
 import { calculateOrderPrice } from '@/lib/pricing';
-import { formatRupiah, generateSpkNumber, generateQuotationNumber, formatDateIndo, sortMemberRoster } from '@/lib/utils';
+import { formatRupiah, sortMemberRoster } from '@/lib/utils';
 import { MockOrder } from '@/lib/mockData';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
@@ -42,14 +34,13 @@ import {
   DesignPlacementItem, 
   MemberSizeItem 
 } from '@/lib/types';
-import { 
-  COURIER_OPTIONS, 
-  INDONESIA_SHIPPING_REGIONS, 
-  calculateEstimatedWeight, 
-  calculateShippingCost, 
-  downloadRosterTemplateCsv, 
+import {
+  COURIER_OPTIONS,
+  INDONESIA_SHIPPING_REGIONS,
+  calculateEstimatedWeight,
+  calculateShippingCost,
   downloadRosterTemplateExcel,
-  parseRosterCsv 
+  parseRosterCsv,
 } from '@/lib/shippingCalculator';
 import { 
   getStoredProductTypes, 

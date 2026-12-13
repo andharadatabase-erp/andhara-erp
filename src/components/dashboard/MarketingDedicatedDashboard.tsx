@@ -5,36 +5,26 @@ import {
   TrendingUp,
   Target,
   Trophy,
-  Award,
   Plus,
   Phone,
   MessageSquare,
   Calendar,
   Clock,
-  Sparkles,
-  ShoppingBag,
   Flame,
-  CheckCircle2,
-  AlertCircle,
   ArrowUpRight,
   ArrowRight,
-  Filter,
-  FileText,
-  ExternalLink,
-  Users,
   Layers,
   Shirt,
   DollarSign,
   Share2,
-  Copy,
   Check,
   Table,
   Camera,
   Globe,
-  Video
+  Video,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { getOfficialEmployees } from '@/lib/officialEmployeesData';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';

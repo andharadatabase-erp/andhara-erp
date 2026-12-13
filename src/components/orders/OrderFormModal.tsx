@@ -1,17 +1,16 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  X, 
-  Calculator, 
-  AlertTriangle, 
-  CheckCircle, 
-  Info, 
-  Sparkles, 
-  Printer, 
-  FileText, 
-  FileCheck, 
-  ArrowRight,
+import {
+  X,
+  Calculator,
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  Sparkles,
+  Printer,
+  FileText,
+  FileCheck,
   Send,
   Scissors,
   Tag,
@@ -19,10 +18,7 @@ import {
   Plus,
   Trash2,
   Check,
-  Disc,
   Layers,
-  Radio,
-  Share2,
   Palette,
   Upload,
   Image as ImageIcon,
@@ -30,20 +26,18 @@ import {
   Package,
   Download,
   FileSpreadsheet,
-  MapPin,
   Scale,
   Shirt,
   ExternalLink,
   Edit3,
-  Users,
   CheckCircle2,
   Search,
   ChevronDown,
   ShieldCheck,
-  RefreshCw
+  RefreshCw,
 } from 'lucide-react';
 import { calculateOrderPrice, getJumboSizeSurcharge } from '@/lib/pricing';
-import { formatRupiah, generateSpkNumber, generateQuotationNumber, sortMemberRoster, sortSizes } from '@/lib/utils';
+import { formatRupiah, generateSpkNumber, generateQuotationNumber, sortMemberRoster } from '@/lib/utils';
 import { MockOrder, initialResellers } from '@/lib/mockData';
 import { getOfficialEmployees, ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
 import { 
@@ -55,22 +49,21 @@ import {
   OrderItem,
   ProductionPhotoProof
 } from '@/lib/types';
-import { 
-  COURIER_OPTIONS, 
-  INDONESIA_SHIPPING_REGIONS, 
-  calculateEstimatedWeight, 
-  calculateShippingCost, 
+import {
+  COURIER_OPTIONS,
+  INDONESIA_SHIPPING_REGIONS,
+  calculateEstimatedWeight,
+  calculateShippingCost,
   downloadRosterTemplateExcel,
-  downloadRosterTemplateCsv, 
   parseRosterCsv,
-  parseRosterFromMatrix 
+  parseRosterFromMatrix,
 } from '@/lib/shippingCalculator';
 import { getStoredVouchers, ArmeyVoucher } from '@/lib/voucherService';
 import { PublicTrackingView } from '@/components/tracking/PublicTrackingView';
 import { compressImageClient } from '@/lib/imageCompression';
 import { getStoredProductTypes, getStoredFabricOptions } from '@/lib/catalogService';
 import { CatalogManagerModal } from '@/components/inventory/CatalogManagerModal';
-import { BusinessCategory, MasterProduct, MasterRawMaterial, MasterCustomer, MasterMaterial } from '@/lib/masterDataTypes';
+import { BusinessCategory, MasterCustomer } from '@/lib/masterDataTypes';
 import { getStoredMasterData, saveStoredMasterData, saveMasterDataToServer } from '@/lib/masterDataService';
 import { STANDARD_CONVECTION_SIZE_CHART, OFFICIAL_MASTER_MATERIAL_NAMES } from '@/lib/masterDataInitial';
 import { calculateDynamicOrderHpp, HppBreakdownResult } from '@/lib/hppCalculationEngine';

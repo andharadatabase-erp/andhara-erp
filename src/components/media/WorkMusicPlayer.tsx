@@ -1,24 +1,21 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Play, 
-  Pause, 
-  SkipForward, 
-  SkipBack, 
-  Volume2, 
-  VolumeX, 
-  Music, 
-  Radio, 
-  Headphones, 
-  X, 
-  Sparkles, 
-  ChevronUp, 
-  ChevronDown,
+import {
+  Play,
+  Pause,
+  SkipForward,
+  SkipBack,
+  Volume2,
+  VolumeX,
+  Music,
+  Radio,
+  Headphones,
+  X,
+  Sparkles,
   Minimize2,
-  Maximize2,
   Flame,
-  Zap
+  Zap,
 } from 'lucide-react';
 
 export type MusicGenre = 'dangdut' | 'pop' | 'campursari' | 'lofi' | 'acoustic' | 'murottal' | 'upbeat';

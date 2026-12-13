@@ -1,30 +1,28 @@
 'use client';
 
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Clock, 
-  Palette, 
-  ShoppingCart, 
-  Scissors, 
-  Shirt, 
-  CheckCheck, 
-  CreditCard, 
-  Truck, 
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Palette,
+  ShoppingCart,
+  Scissors,
+  Shirt,
+  CheckCheck,
+  CreditCard,
+  Truck,
   BellRing,
   Sparkles,
   ChevronRight,
   MessageSquare,
   AlertCircle,
-  Eye,
   Maximize2,
   X,
   Image as ImageIcon,
   FileText,
   Camera,
   Layers,
-  Phone,
   Search,
   Check,
   Copy,
@@ -33,23 +31,18 @@ import {
   Upload,
   Pencil,
   AlertTriangle,
-  BadgeCheck,
   Printer,
-  Calendar,
   Filter,
   CheckSquare,
-  Rotate3d,
   Download,
-  ShieldCheck,
-  Lock,
   RotateCcw,
   Loader2,
   ShoppingBag,
-  Package
+  Package,
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
-import { UserRole, WorkflowStage, OrderItem, ProductionPhotoProof, DesignPlacements, DesignPlacementItem, ProductionDelayIssue, InventoryMaterialItem } from '@/lib/types';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { UserRole, WorkflowStage, ProductionPhotoProof, DesignPlacements, ProductionDelayIssue, InventoryMaterialItem } from '@/lib/types';
+import { formatRupiah } from '@/lib/utils';
 import { WhatsAppTemplates, createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { mergeOrderPhotoProofs } from '@/lib/trackingPhotoUtils';
 import { recordSpkNotificationSent, updateFullOrder, rollbackOrderStageAction } from '@/actions/orders';

@@ -2,44 +2,32 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { 
-  Shirt, 
-  Scissors, 
-  Layers, 
-  Users, 
-  Calendar, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle, 
-  Search, 
-  Plus, 
-  Edit3, 
+import {
+  Shirt,
+  Users,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+  Search,
+  Plus,
+  Edit3,
   Pencil,
-  Trash2, 
-  Send, 
-  Wallet, 
-  ExternalLink, 
-  X, 
-  ChevronRight, 
+  Trash2,
+  Send,
+  Wallet,
+  ExternalLink,
+  X,
   ChevronUp,
   ChevronDown,
-  Tag, 
-  Package, 
+  Tag,
+  Package,
   FileText,
-  Filter,
   Check,
   Sparkles,
-  ArrowRight,
   TrendingUp,
   Table,
-  CheckCheck,
   Play,
-  RotateCw,
-  Share2,
-  Sliders,
-  DollarSign,
   ArrowRightLeft,
-  Flame,
   LayoutGrid,
   Coins,
   HandCoins,
@@ -47,23 +35,23 @@ import {
   Eye,
   Image as ImageIcon,
   Maximize2,
-  Tv
+  Tv,
 } from 'lucide-react';
 import { WorkshopLiveTvBoard } from '@/components/production/WorkshopLiveTvBoard';
-import { 
-  ProductionJobAllocation, 
-  ProductionFloorStage, 
+import {
+  ProductionJobAllocation,
+  ProductionFloorStage,
   ProductionWorkstation,
-  PRODUCTION_STAGES_CONFIG, 
+  PRODUCTION_STAGES_CONFIG,
   DEFAULT_WORKSTATIONS,
   getProductionWorkstations,
   saveProductionWorkstation,
   updateProductionWorkstation,
   deleteProductionWorkstation,
-  getProductionJobAllocations, 
-  saveProductionJobAllocation, 
-  deleteProductionJobAllocation, 
-  toggleJobAllocationStatus, 
+  getProductionJobAllocations,
+  saveProductionJobAllocation,
+  deleteProductionJobAllocation,
+  toggleJobAllocationStatus,
   clearAllProductionJobAllocations,
   activateJobOnMachine,
   changeJobQueueOrder,
@@ -73,8 +61,6 @@ import {
   formatIndoDayDate,
   formatOrderSizeBreakdown,
   getOrderSizesList,
-  parseSizeToken,
-  parseSizeBreakdownList,
   calculateParsedTotalQty,
   isSizeSelectedInBreakdown,
   handleSizeChipToggle,
@@ -86,7 +72,7 @@ import {
 } from '@/lib/productionFloorService';
 import { formatRupiah } from '@/lib/utils';
 import { getOfficialEmployees, ArmeyOfficialEmployee, syncOfficialEmployeesFromServer } from '@/lib/officialEmployeesData';
-import { getSaturdayOfWeek, formatSaturdayDisplay } from '@/lib/boronganPieceRateService';
+import { getSaturdayOfWeek } from '@/lib/boronganPieceRateService';
 import { createFinancialTransaction } from '@/actions/finance';
 
 /**

@@ -2,23 +2,19 @@
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
-  MapPin,
   Building2,
   Phone,
   ShieldCheck,
   Award,
   Sparkles,
-  ExternalLink,
   Search,
-  Filter,
   CheckCircle2,
   ZoomIn,
   ZoomOut,
   RotateCcw,
-  Maximize2,
   X,
   Compass,
-  ArrowRight
+  ArrowRight,
 } from 'lucide-react';
 import { INDONESIA_PROVINCES_SVG } from '@/lib/indonesiaMapSvgData';
 import { ResellerMapPoint, ARMEY_HQ_COORDS } from './ResellerDistributionRadarMap';

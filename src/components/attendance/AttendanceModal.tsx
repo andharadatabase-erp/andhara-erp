@@ -1,31 +1,29 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { 
-  X, 
-  Camera, 
-  MapPin, 
-  CheckCircle2, 
+import {
+  X,
+  Camera,
+  MapPin,
+  CheckCircle2,
   User,
-  UserCheck, 
-  AlertTriangle, 
-  ShieldCheck, 
-  RefreshCw, 
-  RotateCcw, 
-  Upload, 
-  AlertCircle, 
-  Sparkles, 
-  SwitchCamera, 
-  UserPlus, 
-  ShieldAlert, 
-  Building2, 
-  Clock, 
+  UserCheck,
+  AlertTriangle,
+  ShieldCheck,
+  RefreshCw,
+  RotateCcw,
+  Upload,
+  SwitchCamera,
+  UserPlus,
+  ShieldAlert,
+  Building2,
+  Clock,
   Ban,
   Check,
   Navigation,
   ExternalLink,
   Zap,
-  Crosshair
+  Crosshair,
 } from 'lucide-react';
 import { 
   INITIAL_OFFICIAL_EMPLOYEES, 
@@ -34,7 +32,7 @@ import {
   updateEmployeeBiometrics,
   syncOfficialEmployeesFromServer
 } from '@/lib/officialEmployeesData';
-import { evaluateAttendance, playSynthesizedChime } from '@/lib/attendanceAudio';
+import { playSynthesizedChime } from '@/lib/attendanceAudio';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { getSystemSettingsClient } from '@/lib/systemSettings';
 

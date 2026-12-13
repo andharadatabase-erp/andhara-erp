@@ -1,34 +1,29 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { 
-  Camera, 
-  Upload, 
-  X, 
+import {
+  Camera,
+  Upload,
+  X,
   Check,
-  CheckCircle2, 
-  AlertTriangle, 
-  User, 
-  FileText, 
+  CheckCircle2,
+  AlertTriangle,
+  User,
+  FileText,
   ArrowRight,
   Plus,
   Trash2,
   Maximize2,
-  ShieldCheck,
-  Sparkles,
-  HelpCircle,
   Truck,
-  Package,
   Boxes,
   DollarSign,
-  ShoppingBag,
   Receipt,
-  AlertCircle
+  AlertCircle,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, ProductionPhotoProof } from '@/lib/types';
 import { compressImageClient } from '@/lib/imageCompression';
-import { uploadFileToServer, uploadDataUrlToServer } from '@/lib/uploadService';
+import { uploadDataUrlToServer } from '@/lib/uploadService';
 import { getCurrentLoggedInEmployee } from '@/lib/officialEmployeesData';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
 import { savePurchasedMaterialsBatch } from '@/actions/inventory';

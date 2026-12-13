@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getRolesDb, saveRolesDb, saveSingleRoleDb, deleteRoleDb } from '@/lib/dbClient';
 import { checkServerAuth } from '@/lib/serverAuthGuard';
-import { RolePermissionConfig, DEFAULT_ROLES } from '@/lib/rolePermissionService';
+import { RolePermissionConfig } from '@/lib/rolePermissionService';
 
 export const dynamic = 'force-dynamic';
 

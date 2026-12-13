@@ -9,24 +9,19 @@ import {
   Calendar,
   Filter,
   RotateCcw,
-  TrendingUp,
   Smartphone,
   Monitor,
   Share2,
   ExternalLink,
   Flame,
   Activity,
-  CheckCircle2,
-  Sparkles,
-  ArrowUpRight,
   MapPin,
-  Layers,
   Trash2,
   Copy,
   Check,
-  Code
+  Code,
 } from 'lucide-react';
-import { AnalyticsSummary, AnalyticsFilterParams, WebVisitorRecord } from '@/lib/analyticsService';
+import { AnalyticsSummary, WebVisitorRecord } from '@/lib/analyticsService';
 
 const TARGET_WEBSITE_URL = 'https://www.andharagroup.com/';
 const TARGET_WEBSITE_HOST = 'www.andharagroup.com';

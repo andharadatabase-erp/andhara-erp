@@ -1,37 +1,21 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  MessageSquare, 
-  Send, 
-  X, 
-  Users, 
-  Hash, 
-  Sparkles, 
-  Paperclip, 
-  Maximize2, 
-  Minimize2, 
-  CheckCheck,
-  ChevronDown,
+import {
+  MessageSquare,
+  Send,
+  X,
+  Hash,
+  Paperclip,
   AtSign,
-  Layers,
   Smile,
   Volume2,
   VolumeX,
   Bell,
-  Camera,
   Image as ImageIcon,
   Video as VideoIcon,
   Mic,
-  MicOff,
-  Square,
-  Play,
-  Pause,
   Trash2,
-  Heart,
-  ThumbsUp,
-  Flame,
-  Download
 } from 'lucide-react';
 import { syncEngine } from '@/lib/syncEngine';
 import { UserRole } from '@/lib/types';

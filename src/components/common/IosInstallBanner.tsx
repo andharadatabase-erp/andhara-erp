@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Share2, PlusSquare, X, ExternalLink, Copy, Check, Smartphone, Sparkles, AlertCircle } from 'lucide-react';
+import { Share2, X } from 'lucide-react';
 import Image from 'next/image';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 

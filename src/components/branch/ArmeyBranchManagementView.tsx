@@ -1,24 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Building2, 
-  MapPin, 
-  TrendingUp, 
-  Boxes, 
-  ArrowRightLeft, 
-  Plus, 
-  CheckCircle2, 
-  Users, 
-  Layers, 
-  DollarSign, 
-  ShieldCheck, 
-  Sparkles, 
+import {
+  Building2,
+  MapPin,
+  ArrowRightLeft,
+  Plus,
+  Users,
+  Sparkles,
   Truck,
-  ExternalLink,
-  ChevronRight,
   Phone,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';

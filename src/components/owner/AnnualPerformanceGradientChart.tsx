@@ -1,17 +1,9 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  BarChart3, 
-  TrendingUp, 
-  TrendingDown, 
-  Calendar, 
-  Percent, 
-  DollarSign, 
-  ArrowUpRight, 
+import {
+  BarChart3,
   Sparkles,
-  Layers,
-  ChevronDown
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { formatRupiah } from '@/lib/utils';

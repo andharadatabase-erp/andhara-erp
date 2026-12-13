@@ -1,20 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Megaphone, 
-  X, 
-  Filter, 
-  Send, 
-  Copy, 
-  Check, 
-  Users, 
-  Phone, 
-  Sparkles,
-  ShoppingBag,
-  ExternalLink,
-  MessageCircle,
-  Clock
+import {
+  Megaphone,
+  X,
+  Copy,
+  Check,
+  Phone,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { buildClassifiedCustomers, CustomerSegmentKey, CUSTOMER_SEGMENTS } from '@/lib/customerSegmentHelper';

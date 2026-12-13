@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -13,29 +14,19 @@ import {
   Filter,
   Search,
   ExternalLink,
-  Phone,
   FileText,
   Scissors,
   Shirt,
-  Sparkles,
   X,
-  RefreshCw,
   Plus,
-  Sliders,
   ChevronRight,
   ChevronLeft,
   ChevronDown,
   ChevronUp,
-  User,
-  Building2,
-  Package,
   Layers,
-  ArrowUpRight,
-  Zap,
   Info,
   CalendarDays,
   ShieldAlert,
-  ArrowDownRight,
   LayoutGrid,
   Kanban as KanbanIcon,
   Trash2,
@@ -46,19 +37,16 @@ import {
   RotateCcw,
   Tv,
   Maximize2,
-  Minimize2,
-  ZoomIn,
-  ZoomOut,
   Sun,
   Moon,
   MoveHorizontal,
   CalendarRange,
   AlertCircle,
-  UserMinus
+  UserMinus,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { WorkflowStage, UserRole } from '@/lib/types';
-import { formatDateIndo, formatRupiah, generateSpkNumber } from '@/lib/utils';
+import { UserRole } from '@/lib/types';
+import { formatDateIndo, generateSpkNumber } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import {
   getProductionJobAllocations,
@@ -714,6 +702,12 @@ export const ProductionScheduleKanban: React.FC<ProductionScheduleKanbanProps> =
   isStandaloneTv = false,
 }) => {
   // Primary View Mode: Default to 'TIMELINE_SPK' (Timeline Produksi Keseluruhan)
+  const branding = useCompanyBranding();
+  const brandInitials = useMemo(() => {
+    const words = (branding.brandName || 'ERP').trim().split(/\s+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    return (words[0] || 'ER').slice(0, 2).toUpperCase();
+  }, [branding.brandName]);
   const [viewMode, setViewMode] = useState<'TIMELINE_SPK' | 'TIMELINE_MEJA' | 'KANBAN'>('TIMELINE_SPK');
 
   // Mode TV Monitor Workshop (Layar TV Penjahit)
@@ -3133,7 +3127,7 @@ export const ProductionScheduleKanban: React.FC<ProductionScheduleKanbanProps> =
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-2 border-b border-slate-100">
             <div>
               <h2 className="text-base md:text-lg font-black text-slate-900 tracking-wider uppercase">
-                SCHEDULE SEWING ARMEY CUSTOM
+                SCHEDULE SEWING {branding.brandName}
               </h2>
               <p className="text-xs text-slate-500 font-semibold">
                 Bagan Distribusi Jadwal Meja Jahit (Khusus SPK yang Sedang Dijahit)
@@ -5310,14 +5304,14 @@ export const ProductionScheduleKanban: React.FC<ProductionScheduleKanbanProps> =
             {/* Sisi Kiri: Branding & Live Workshop Indicator */}
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center font-black text-xl text-white shadow-lg ring-2 ring-indigo-400">
-                AC
+                {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.brandName} className="w-full h-full object-contain rounded-xl bg-white p-1" /> : brandInitials}
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className={`text-base md:text-lg font-black tracking-wider uppercase ${
                     tvTheme === 'LIGHT' ? 'text-slate-900' : 'text-white'
                   }`}>
-                    ARMEY CUSTOM • MONITOR MEJA JAHIT
+                    {branding.brandName} • MONITOR MEJA JAHIT
                   </h1>
                   <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 animate-pulse">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>

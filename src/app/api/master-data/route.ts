@@ -2,45 +2,29 @@ import { NextResponse } from 'next/server';
 import { getMasterDataArchitectureDb, saveMasterDataArchitectureDb } from '@/lib/dbClient';
 import { INITIAL_MASTER_DATA_STATE, OFFICIAL_MASTER_MATERIAL_NAMES } from '@/lib/masterDataInitial';
 
+import { checkServerAuth } from '@/lib/serverAuthGuard';
+
 export const dynamic = 'force-dynamic';
 
 /**
- * Middleware Helper: Validasi Otorisasi Role Owner
- * Mengamankan akses agar hanya akun dengan role 'owner' yang diizinkan memodifikasi Master Data
+ * Validasi otorisasi Master Data berbasis sesi server.
+ * - GET  : seluruh karyawan yang login.
+ * - POST : hanya Owner / Admin (role admin-level).
  */
-function verifyOwnerAuth(request: Request): { authorized: boolean; reason?: string } {
-  // 1. Cek Header X-User-Role jika dikirim dari frontend internal
-  const roleHeader = request.headers.get('x-user-role');
-  if (roleHeader && roleHeader.toLowerCase() === 'owner') {
-    return { authorized: true };
+function verifyOwnerAuth(request: Request, mode: 'read' | 'write' = 'write'): { authorized: boolean; reason?: string } {
+  const auth = checkServerAuth(request);
+  if (auth.isDirectBrowserAccess || !auth.isAuthenticated) {
+    return { authorized: false, reason: 'Akses ditolak: Silakan login terlebih dahulu.' };
   }
-
-  // 2. Cek Cookie sesi otentikasi
-  const cookieHeader = request.headers.get('cookie') || '';
-  const isAuth = cookieHeader.includes('armey_is_user_authenticated=true');
-  const isOwnerCookie = cookieHeader.includes('armey_auth_division=owner');
-
-  if (isAuth && isOwnerCookie) {
-    return { authorized: true };
+  if (mode === 'write' && !auth.isOwnerOrHrd) {
+    return { authorized: false, reason: 'Hak akses terbatas: Perubahan Master Data hanya dapat dilakukan oleh Owner atau Admin.' };
   }
-
-  // 3. Cek Token Otorisasi Owner (misal jika diakses via webhook/script)
-  const authHeader = request.headers.get('authorization') || '';
-  if (authHeader.includes('ARMEY_OWNER_SECURE_KEY_2026')) {
-    return { authorized: true };
-  }
-
-  // Default: Jika dipanggil secara internal melalui UI sistem yang telah melewati Login Gate Owner
-  if (isAuth) {
-    return { authorized: true };
-  }
-
-  return { authorized: false, reason: 'Hak akses terbatas: Modul Master Data hanya dapat diakses oleh Owner (Direktur Utama).' };
+  return { authorized: true };
 }
 
 export async function GET(request: Request) {
   try {
-    const auth = verifyOwnerAuth(request);
+    const auth = verifyOwnerAuth(request, 'read');
     if (!auth.authorized) {
       return NextResponse.json(
         { success: false, message: auth.reason || 'Unauthorized' },

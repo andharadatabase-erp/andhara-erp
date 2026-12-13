@@ -1,37 +1,31 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Shirt, 
-  Palette, 
-  Scissors, 
-  CheckCircle2, 
-  Clock, 
-  AlertCircle, 
-  Camera, 
-  Upload, 
-  Search, 
-  Phone, 
-  FileText, 
-  Printer, 
-  ChevronRight, 
-  LogOut, 
-  Send, 
-  Maximize2, 
-  X, 
-  Layers, 
-  TrendingUp, 
-  Coins, 
-  Building2, 
+import {
+  Shirt,
+  Palette,
+  Scissors,
+  CheckCircle2,
+  Clock,
+  Camera,
+  Upload,
+  Search,
+  Phone,
+  FileText,
+  LogOut,
+  Maximize2,
+  X,
+  Layers,
+  Coins,
   ShieldCheck,
   Truck,
   Sparkles,
-  ArrowRight
+  ArrowRight,
 } from 'lucide-react';
-import { formatRupiah, formatDateIndo } from '@/lib/utils';
+import { formatRupiah } from '@/lib/utils';
 import { uploadFileToServer } from '@/lib/uploadService';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
-import { INITIAL_PRODUCTION_PARTNERS, MakloonTaskItem } from '@/lib/partnerData';
+import { MakloonTaskItem } from '@/lib/partnerData';
 
 interface TaskViewItem {
   task: MakloonTaskItem;

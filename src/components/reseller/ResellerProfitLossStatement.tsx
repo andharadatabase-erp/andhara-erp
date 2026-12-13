@@ -3,16 +3,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   FileText,
-  Download,
   Printer,
   TrendingUp,
-  DollarSign,
-  PieChart,
   CheckCircle2,
   Calendar,
-  ArrowUpRight,
-  ArrowDownRight,
-  Filter,
   RefreshCw,
   ShoppingBag,
   Receipt,
@@ -23,13 +17,7 @@ import {
   PlusCircle,
   Share2,
   Search,
-  Check,
-  AlertCircle,
-  Clock,
-  ExternalLink,
-  ChevronRight,
-  ShieldCheck,
-  X
+  X,
 } from 'lucide-react';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { MockOrder } from '@/lib/mockData';

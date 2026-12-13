@@ -7,13 +7,9 @@ import {
   Camera,
   CheckCircle2,
   ArrowRight,
-  Package,
   Layers,
-  AlertCircle,
   Upload,
-  Sparkles,
-  Info,
-  Loader2
+  Loader2,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { InventoryMaterialItem } from '@/lib/types';

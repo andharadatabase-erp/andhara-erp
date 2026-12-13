@@ -6,8 +6,8 @@ import {
   deleteSponsorshipProposalDb,
   clearAllSponsorshipProposalsDb
 } from '@/lib/dbClient';
-import { INITIAL_SAMPLE_SPONSORSHIPS, SponsorshipProposal } from '@/lib/sponsorship';
-import { checkServerAuth, createUnauthorizedResponse, requireServerAuth } from '@/lib/serverAuthGuard';
+import { SponsorshipProposal } from '@/lib/sponsorship';
+import { requireServerAuth } from '@/lib/serverAuthGuard';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',

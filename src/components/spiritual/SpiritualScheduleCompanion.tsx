@@ -1,15 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  HeartHandshake, 
-  Clock, 
-  Bell, 
-  MapPin, 
-  Sparkles,
-  ChevronRight,
-  Sun,
-  Moon
+import {
+  HeartHandshake,
+  MapPin,
 } from 'lucide-react';
 
 interface SpiritualScheduleCompanionProps {

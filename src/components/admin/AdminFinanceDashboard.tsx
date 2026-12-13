@@ -3,15 +3,11 @@
 import React, { useState, useMemo } from 'react';
 import {
   DollarSign,
-  TrendingUp,
-  TrendingDown,
   Clock,
   CheckCircle2,
-  AlertTriangle,
   AlertCircle,
   FileText,
   Printer,
-  MessageSquare,
   QrCode,
   UserCheck,
   Package,
@@ -21,19 +17,13 @@ import {
   ShieldCheck,
   Users,
   Search,
-  Filter,
   ExternalLink,
-  ArrowUpRight,
   Download,
   Plus,
   Receipt,
   Layers,
-  Sparkles,
-  ChevronRight,
-  Eye,
   Check,
   Copy,
-  Calendar,
   Phone,
   BarChart3,
   Flame,
@@ -41,9 +31,9 @@ import {
   Send,
   Pencil,
   Compass,
-  Globe
+  Globe,
 } from 'lucide-react';
-import { MockOrder, initialMarketing } from '@/lib/mockData';
+import { MockOrder } from '@/lib/mockData';
 import { UserRole, WorkflowStage } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';

@@ -1,30 +1,20 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  X, 
-  UploadCloud, 
-  Camera, 
-  Sparkles, 
-  CheckCircle, 
-  FileText, 
-  DollarSign, 
-  ArrowRight, 
-  RefreshCw, 
-  Image as ImageIcon, 
-  AlertCircle, 
-  Building2, 
-  Calendar, 
-  CreditCard, 
-  Check, 
-  Eye,
+import {
+  X,
+  UploadCloud,
+  Camera,
+  Sparkles,
+  CheckCircle,
+  AlertCircle,
+  Check,
   Key,
   ExternalLink,
-  ShieldCheck,
   Save,
   PenTool,
   Upload,
-  Trash2
+  Trash2,
 } from 'lucide-react';
 import { parseReceiptImage } from '@/lib/ocr';
 import { formatRupiah } from '@/lib/utils';

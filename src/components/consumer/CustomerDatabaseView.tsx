@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
@@ -263,7 +264,7 @@ export const CustomerDatabaseView: React.FC<CustomerDatabaseViewProps> = ({
     };
   }, []);
 
-  const isOwnerOrAdmin = ['owner', 'admin'].includes(currentRole);
+  const isOwnerOrAdmin = ['owner', 'admin'].includes(currentRole) || (hasMenuAccess(currentRole, 'customer_database') && hasMenuAccess(currentRole, 'finance_pnl'));
 
   const effectiveEmployeeName = useMemo(() => {
     if (currentEmployee?.fullName) return currentEmployee.fullName;
@@ -461,8 +462,8 @@ export const CustomerDatabaseView: React.FC<CustomerDatabaseViewProps> = ({
   const repeatCustomerCount = customers.filter((c) => c.totalOrders > 1).length;
   const vipCount = customers.filter((c) => c.tier === 'VIP').length;
 
-  // Proteksi Hak Akses: Diizinkan untuk Owner, Admin & Tim Marketing
-  if (!['owner', 'admin', 'marketing', 'digital_marketing'].includes(currentRole)) {
+  // Proteksi Hak Akses: Diizinkan untuk Owner, Admin, Tim Marketing, atau role dengan izin customer_database
+  if (!['owner', 'admin', 'marketing', 'digital_marketing'].includes(currentRole) && !hasMenuAccess(currentRole, 'customer_database')) {
     return (
       <div className="rounded-2xl border-2 border-rose-200 bg-rose-50/70 p-8 text-center space-y-3 my-6">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">

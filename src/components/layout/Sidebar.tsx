@@ -225,8 +225,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const handleRolesUpdated = () => {
       setRolePermissionsVersion((v) => v + 1);
     };
+    const handleStorageRoles = (e: StorageEvent) => {
+      if (e.key === 'armey_roles_permissions_v2') {
+        setRolePermissionsVersion((v) => v + 1);
+      }
+    };
     window.addEventListener('armey_roles_updated', handleRolesUpdated);
-    return () => window.removeEventListener('armey_roles_updated', handleRolesUpdated);
+    window.addEventListener('storage', handleStorageRoles);
+    return () => {
+      window.removeEventListener('armey_roles_updated', handleRolesUpdated);
+      window.removeEventListener('storage', handleStorageRoles);
+    };
   }, []);
 
   // Evaluator hak akses per menu sidebar
@@ -1009,15 +1018,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onLogout) {
                   onLogout();
                 } else if (typeof window !== 'undefined') {
-                  sessionStorage.removeItem('armey_session_authenticated');
-                  sessionStorage.removeItem('armey_authenticated_employee_id');
-                  sessionStorage.removeItem('armey_auth_division');
-                  localStorage.removeItem('armey_is_user_authenticated');
-                  localStorage.removeItem('armey_authenticated_employee_id');
-                  localStorage.removeItem('armey_auth_division');
-                  document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
-                  document.cookie = 'armey_session_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
-                  window.location.reload();
+                  fetch('/api/auth/logout', { method: 'POST', cache: 'no-store' }).finally(() => {
+                    sessionStorage.removeItem('armey_session_authenticated');
+                    sessionStorage.removeItem('armey_authenticated_employee_id');
+                    sessionStorage.removeItem('armey_auth_division');
+                    localStorage.removeItem('armey_is_user_authenticated');
+                    localStorage.removeItem('armey_authenticated_employee_id');
+                    localStorage.removeItem('armey_auth_division');
+                    document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
+                    document.cookie = 'armey_session_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+                    window.location.reload();
+                  });
                 }
               }
             }}

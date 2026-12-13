@@ -366,7 +366,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
     setUserFullName(user.fullName || '');
     setUserEmail(user.email || '');
     setUserPhone(user.phone || '');
-    setUserRole(user.role || user.division || 'admin');
+    setUserRole((user.role || user.division || 'admin').toLowerCase());
     setUserStatus(user.status === 'NONAKTIF' ? 'NONAKTIF' : 'AKTIF');
     setUserUsername(user.username || '');
     setUserPassword(user.password || '');
@@ -444,7 +444,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
       if (res.ok) {
         setActionMessage({
           type: 'success',
-          text: `Pengguna "${userPayload.fullName}" berhasil ${editingUser ? 'diperbarui' : 'dibuat'} dengan role ${userPayload.division}!`,
+          text: `Pengguna "${userPayload.fullName}" berhasil ${editingUser ? 'diperbarui' : 'dibuat'} dengan role ${userPayload.role || userPayload.division}!`,
         });
         setIsUserModalOpen(false);
         loadData();
@@ -905,7 +905,7 @@ export const UserRoleManagementView: React.FC<UserRoleManagementViewProps> = ({
                                     : 'bg-slate-100 text-slate-600 border border-slate-200'
                                 }`}
                               >
-                                {isOwner ? 'Semua 46 Menu Diizinkan (100%)' : `${allowedCount} dari ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan`}
+                                {isOwner ? `Semua ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan (100%)` : `${allowedCount} dari ${ERP_SIDEBAR_MENUS.length} Menu Diizinkan`}
                               </span>
 
                               <button

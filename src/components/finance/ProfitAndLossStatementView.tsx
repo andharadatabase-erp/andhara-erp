@@ -18,6 +18,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah } from '@/lib/utils';
 import { MockOrder } from '@/lib/mockData';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';
@@ -174,7 +175,7 @@ export const ProfitAndLossStatementView: React.FC<ProfitAndLossStatementViewProp
   const branding = useCompanyBranding();
   const brandSlug = (branding.brandName || 'ANDHARA').replace(/[^a-zA-Z0-9]+/g, '_');
   const companyLocation = [branding.city, branding.province].filter(Boolean).join(', ') || 'Indonesia';
-  const isCeoOrFinance = ['owner', 'admin'].includes(currentRole);
+  const isCeoOrFinance = ['owner', 'admin'].includes(currentRole) || hasMenuAccess(currentRole, 'finance_pnl');
 
   // Otomatis tentukan bulan berjalan saat ini sebagai default periode aktif
   const currentRunningMonthLabel = useMemo(() => {

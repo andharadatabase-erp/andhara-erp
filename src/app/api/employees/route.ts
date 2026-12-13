@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getOfficialEmployeesDb, saveOfficialEmployeesDb } from '@/lib/dbClient';
 import { ArmeyOfficialEmployee, INITIAL_OFFICIAL_EMPLOYEES } from '@/lib/officialEmployeesData';
-import { checkServerAuth } from '@/lib/serverAuthGuard';
+import { checkServerAuth, sanitizeEmployeeForClient } from '@/lib/serverAuthGuard';
+import { revokeSessionsForEmployee } from '@/lib/authSessionStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -177,7 +178,7 @@ export async function DELETE(request: Request) {
   try {
     const auth = checkServerAuth(request);
 
-    if (!auth.isAuthenticated) {
+    if (auth.isDirectBrowserAccess || !auth.isAuthenticated) {
       return NextResponse.json(
         { success: false, message: 'Akses Ditolak: Anda tidak memiliki izin untuk mengelola data staf.' },
         { status: 401 }
@@ -200,11 +201,12 @@ export async function DELETE(request: Request) {
 
       const updated = current.filter((e) => e.id !== empId);
       saveOfficialEmployeesDb(updated);
+      if (target) revokeSessionsForEmployee(target.id);
 
       return NextResponse.json({
         success: true,
         message: `Karyawan "${target?.fullName || empId}" berhasil dihapus.`,
-        data: updated,
+        data: updated.map((emp) => sanitizeEmployeeForClient(emp)),
       });
     }
 
@@ -221,7 +223,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({
       success: true,
       message: 'Data karyawan berhasil di-reset ke akun master owner',
-      data: INITIAL_OFFICIAL_EMPLOYEES,
+      data: INITIAL_OFFICIAL_EMPLOYEES.map((emp) => sanitizeEmployeeForClient(emp)),
       count: INITIAL_OFFICIAL_EMPLOYEES.length,
       timestamp: Date.now(),
     });

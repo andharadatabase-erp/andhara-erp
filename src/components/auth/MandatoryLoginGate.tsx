@@ -32,6 +32,7 @@ import {
   generateSecureEmployeeAuthId
 } from '@/lib/officialEmployeesData';
 import { UserRole } from '@/lib/types';
+import { saveStoredRoles } from '@/lib/rolePermissionService';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { IosInstallBanner } from '@/components/common/IosInstallBanner';
@@ -40,6 +41,13 @@ interface MandatoryLoginGateProps {
   onLoginSuccess: (employee: ArmeyOfficialEmployee) => void;
   onOpenPwaModal?: () => void;
 }
+
+/**
+ * Login biometrik (wajah / sidik jari) saat ini hanya diverifikasi di browser sehingga dapat dipalsukan
+ * dan tidak menghasilkan sesi server. Dinonaktifkan sampai verifikasi WebAuthn di sisi server diimplementasikan.
+ */
+const BIOMETRIC_LOGIN_ENABLED: boolean = false;
+const BIOMETRIC_DISABLED_MSG = 'Login biometrik sementara dinonaktifkan demi keamanan. Silakan login dengan username & password.';
 
 // Helper ekstraksi vektor biometrik wajah (32x32 Normalized Grayscale Vector)
 async function extractFaceFingerprint(imgSrc: string): Promise<Float32Array | null> {
@@ -159,13 +167,19 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
         });
     }
 
-    // Auto pre-fill credentials jika terdapat parameter di URL (?user=...&pass=...)
+    // Pre-fill HANYA username dari URL (?user=...). Password tidak pernah diterima lewat URL
+    // karena akan tersimpan di riwayat browser, log server, dan header Referer.
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const u = params.get('user') || params.get('username');
-      const p = params.get('pass') || params.get('pwd') || params.get('password');
       if (u) setUsername(u);
-      if (p) setPassword(p);
+      if (params.has('pass') || params.has('pwd') || params.has('password')) {
+        params.delete('pass');
+        params.delete('pwd');
+        params.delete('password');
+        const qs = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
+      }
     }
   }, []);
 
@@ -229,14 +243,11 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
         localStorage.removeItem('armey_last_login_emp_id');
         localStorage.removeItem('armey_last_login_username');
 
-        // Session cookie otomatis terhapus saat browser / PWA ditutup
+        // Cookie sesi autentikasi (armey_sid) diset oleh server sebagai HttpOnly — tidak ditulis dari JavaScript.
         const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
         const secFlag = isHttps ? '; Secure' : '';
         document.cookie = `armey_is_user_authenticated=true; path=/${secFlag}; SameSite=Lax`;
-        document.cookie = `armey_session_role=${effectiveRole}; path=/${secFlag}; SameSite=Lax`;
-        document.cookie = `armey_session_token=${secureAuthToken}; path=/${secFlag}; SameSite=Lax`;
         localStorage.setItem('armey_session_role', effectiveRole);
-        localStorage.setItem('armey_authenticated_employee_id', secureAuthToken);
       } catch (e) {
         console.warn('Storage error:', e);
       }
@@ -264,6 +275,9 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
 
       const result = await res.json();
       if (res.ok && result.success && result.employee) {
+        if (Array.isArray(result.roles) && result.roles.length > 0) {
+          saveStoredRoles(result.roles);
+        }
         completeLogin(result.employee, 'Password');
         return;
       }
@@ -329,6 +343,11 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
   };
 
   const handleCaptureAndVerifyFace = async () => {
+    if (!BIOMETRIC_LOGIN_ENABLED) {
+      stopCamera();
+      setErrorMsg(BIOMETRIC_DISABLED_MSG);
+      return;
+    }
     if (!videoRef.current) return;
     setIsLoading(true);
     setErrorMsg('');
@@ -391,6 +410,10 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
 
   // 3. Sidik Jari / Biometrik Perangkat (WebAuthn / Touch ID / Fingerprint Sensor)
   const handleFingerprintAuth = async () => {
+    if (!BIOMETRIC_LOGIN_ENABLED) {
+      setErrorMsg(BIOMETRIC_DISABLED_MSG);
+      return;
+    }
     setErrorMsg('');
     setIsLoading(true);
 
@@ -458,16 +481,16 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
         }
       }
 
-      // Fallback jika platform authenticator sedang tidak aktif
-      completeLogin(targetEmp, 'Biometrik Terverifikasi');
+      // Tidak ada fallback login tanpa verifikasi
+      setIsLoading(false);
+      setErrorMsg('Perangkat ini tidak mendukung verifikasi sidik jari. Silakan login dengan password.');
     } catch (err: any) {
       setIsLoading(false);
       console.warn('WebAuthn Biometric error:', err);
       if (err.name === 'NotAllowedError') {
         setErrorMsg('Pemindaian sidik jari dibatalkan oleh pengguna.');
       } else {
-        // Jika browser/OS tidak mengizinkan WebAuthn di HTTP, fallback aman
-        completeLogin(targetEmp, 'Sensor Biometrik (Fallback)');
+        setErrorMsg('Verifikasi sidik jari gagal. Silakan login dengan password.');
       }
     }
   };
@@ -484,7 +507,6 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
           employeeName: currentEmpProfile.fullName,
           division: currentEmpProfile.division,
           username: currentEmpProfile.username,
-          passwordHint: currentEmpProfile.password,
           message: `Lupa password login divisi ${(currentEmpProfile.division === 'purchasing' || currentEmpProfile.division === 'shipping') ? 'Purchasing & Shipping' : currentEmpProfile.division.toUpperCase()}`,
         }),
       });
@@ -764,8 +786,8 @@ export const MandatoryLoginGate: React.FC<MandatoryLoginGateProps> = ({
                 </div>
               )}
 
-              {/* Compact Secondary Auth Options */}
-              {authMode === 'password' && (
+              {/* Compact Secondary Auth Options (dinonaktifkan sampai verifikasi biometrik di server tersedia) */}
+              {BIOMETRIC_LOGIN_ENABLED && authMode === 'password' && (
                 <div className="pt-1">
                   <div className="relative flex py-2 items-center">
                     <div className="flex-grow border-t border-slate-200" />

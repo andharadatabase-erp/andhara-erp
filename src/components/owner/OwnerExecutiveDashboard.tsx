@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import {
   TrendingUp,
   TrendingDown,
@@ -154,7 +155,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
     }
   }, [initialTab]);
 
-  const isOwner = currentRole === 'owner';
+  const isOwner = currentRole === 'owner' || hasMenuAccess(currentRole, 'owner_commission') || hasMenuAccess(currentRole, 'finance_pnl');
   const hppConfigs = useMemo(() => getStoredHppConfigs(), []);
 
   // 2. Filter Tanggal & Periode Laporan

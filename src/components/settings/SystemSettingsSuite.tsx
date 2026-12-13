@@ -41,6 +41,7 @@ import {
   BankAccountConfig
 } from '@/lib/systemSettings';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { ArmeyOfficialEmployee } from '@/lib/officialEmployeesData';
 import { UserRoleManagementView } from './UserRoleManagementView';
 
@@ -49,8 +50,8 @@ interface SystemSettingsSuiteProps {
 }
 
 export const SystemSettingsSuite: React.FC<SystemSettingsSuiteProps> = ({ currentRole }) => {
-  // Hanya role owner dan admin yang berhak mengakses
-  const isAuthorized = ['owner', 'admin'].includes(currentRole);
+  // Hanya role owner, admin, atau role yang memiliki izin menu system_settings
+  const isAuthorized = ['owner', 'admin'].includes(currentRole) || hasMenuAccess(currentRole, 'system_settings');
 
   const [activeTab, setActiveTab] = useState<'company' | 'banks' | 'finance' | 'hrd' | 'employees' | 'database'>('company');
   const [settings, setSettings] = useState<SystemSettingsConfig>(DEFAULT_SYSTEM_SETTINGS);

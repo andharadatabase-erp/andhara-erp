@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { UserRole, WorkflowStage } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { WhatsAppTemplates, createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { updateOrderMockup } from '@/actions/orders';
@@ -75,7 +76,7 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
   const [activeLogoPreview, setActiveLogoPreview] = useState<{ url: string; title: string; downloadName?: string } | null>(null);
   const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
 
-  const canSeeInvoice = ['owner', 'admin', 'marketing'].includes(currentRole);
+  const canSeeInvoice = ['owner', 'admin', 'marketing'].includes(currentRole) || hasMenuAccess(currentRole, 'orders') || hasMenuAccess(currentRole, 'finance_invoice');
 
   const handleDownloadPlacementLogo = (fileUrl: string, spkNumber: string, positionLabel: string, originalFileName?: string) => {
     const ext = originalFileName?.split('.').pop()?.toLowerCase() || 'png';
@@ -180,6 +181,15 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
       }
       if (currentRole === 'finishing') {
         return o.productionStatus === 'QC_PACKING';
+      }
+      // Role kustom: tampilkan antrean estafet sesuai izin modul yang dimiliki
+      if (hasMenuAccess(currentRole, 'relay')) {
+        if (hasMenuAccess(currentRole, 'ruang_produksi') || hasMenuAccess(currentRole, 'production') || hasMenuAccess(currentRole, 'orders')) {
+          return true;
+        }
+        if (hasMenuAccess(currentRole, 'design_studio') && o.productionStatus === 'WAITING_DESIGN') return true;
+        if (hasMenuAccess(currentRole, 'purchasing_expenses') && o.productionStatus === 'WAITING_PURCHASING') return true;
+        if (hasMenuAccess(currentRole, 'shipping_label') && o.productionStatus === 'WAITING_SHIPPING') return true;
       }
       return false;
     });

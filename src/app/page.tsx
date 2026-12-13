@@ -63,7 +63,7 @@ import { AdminFinanceDashboard } from '@/components/admin/AdminFinanceDashboard'
 import { getRevenueTargetConfig, RevenueTargetConfig } from '@/lib/revenueTargetService';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
 import { syncEngine } from '@/lib/syncEngine';
-import { hasRolePermission, hasMenuAccess } from '@/lib/rolePermissionService';
+import { hasRolePermission, hasMenuAccess, hasAnyMenuAccess, fetchRolesFromServer, saveStoredRoles } from '@/lib/rolePermissionService';
 import dynamic from 'next/dynamic';
 
 // =========================================================================
@@ -325,6 +325,8 @@ export default function ArmeyErpMainPage() {
     const effectiveRole = (emp.role ? emp.role.toLowerCase() : emp.division) as UserRole;
     setCurrentRole(effectiveRole);
     setCurrentLoggedInEmployee(emp);
+    // Sinkronkan daftar role & permission terbaru dari server saat login
+    void fetchRolesFromServer();
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem('armey_user_role', effectiveRole);
@@ -350,6 +352,10 @@ export default function ArmeyErpMainPage() {
 
   // Logout handler
   const handleLogout = () => {
+    // Cabut sesi server-side (cookie HttpOnly) terlebih dahulu
+    if (typeof window !== 'undefined') {
+      fetch('/api/auth/logout', { method: 'POST', cache: 'no-store' }).catch(() => { });
+    }
     if (typeof window !== 'undefined') {
       try {
         sessionStorage.removeItem('armey_session_authenticated');
@@ -384,9 +390,37 @@ export default function ArmeyErpMainPage() {
     const handleRolesUpdated = () => {
       setRolePermissionsVersion((v) => v + 1);
     };
+    const handleStorageRoles = (e: StorageEvent) => {
+      if (e.key === 'armey_roles_permissions_v2') {
+        setRolePermissionsVersion((v) => v + 1);
+      }
+    };
     window.addEventListener('armey_roles_updated', handleRolesUpdated);
-    return () => window.removeEventListener('armey_roles_updated', handleRolesUpdated);
+    window.addEventListener('storage', handleStorageRoles);
+    return () => {
+      window.removeEventListener('armey_roles_updated', handleRolesUpdated);
+      window.removeEventListener('storage', handleStorageRoles);
+    };
   }, []);
+
+  // Hak akses dinamis untuk cetak label pengiriman thermal (termasuk role kustom)
+  const canOpenShippingLabel = useMemo(() => {
+    return ['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) || hasMenuAccess(currentRole, 'shipping_label');
+  }, [currentRole, rolePermissionsVersion]);
+
+  // Penentuan jenis Dashboard untuk role kustom (tidak mengubah perilaku role bawaan)
+  const customRoleDashboardMode = useMemo<'EXECUTIVE' | 'ADMIN' | 'GENERIC'>(() => {
+    if (
+      hasAnyMenuAccess(currentRole, ['owner_commission', 'armey_ai', 'bardi_cctv']) ||
+      (hasMenuAccess(currentRole, 'finance_pnl') && hasMenuAccess(currentRole, 'hr_payroll') && hasMenuAccess(currentRole, 'ruang_produksi'))
+    ) {
+      return 'EXECUTIVE';
+    }
+    if (hasAnyMenuAccess(currentRole, ['finance_pnl', 'finance_cashflow', 'finance_accounting', 'finance_neraca'])) {
+      return 'ADMIN';
+    }
+    return 'GENERIC';
+  }, [currentRole, rolePermissionsVersion]);
 
   // Check if current tab is allowed for current role (Strict Dynamic RBAC Guard)
   const isAllowedTab = useMemo(() => {
@@ -407,39 +441,42 @@ export default function ArmeyErpMainPage() {
       // Bersihkan flag auth permanen di localStorage agar wajib selalu memasukkan password saat membuka aplikasi
       localStorage.removeItem('armey_is_user_authenticated');
 
-      // Sesi hanya aktif selama browser / tab belum ditutup (sessionStorage)
+      // Sesi hanya aktif selama browser / tab belum ditutup (sessionStorage),
+      // dan WAJIB diverifikasi ulang ke server (cookie sesi HttpOnly) setiap kali halaman dimuat.
       const isSessionAuth = sessionStorage.getItem('armey_session_authenticated') === 'true';
-      const storedEmpId = sessionStorage.getItem('armey_authenticated_employee_id');
-      const emps = getOfficialEmployees();
 
-      if (isSessionAuth && storedEmpId) {
-        // PERLINDUNGAN ANTI-TAMPERING & BRUTE-FORCE:
-        // Tolak secara tegas apabila data di armey_authenticated_employee_id berupa ID sekuensial (ARM-EMP-)
-        if (storedEmpId.startsWith('ARM-EMP-')) {
-          console.warn('[Security Guard] Percobaan manipulasi autentikasi sekuensial (ARM-EMP-) ditolak.');
-          sessionStorage.removeItem('armey_authenticated_employee_id');
-          sessionStorage.removeItem('armey_session_authenticated');
-          setIsAuthenticated(false);
-          document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
-          return;
-        }
+      const clearLocalSession = () => {
+        setIsAuthenticated(false);
+        sessionStorage.removeItem('armey_authenticated_employee_id');
+        sessionStorage.removeItem('armey_session_authenticated');
+        document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
+      };
 
-        // Cari berdasarkan token acak kriptografis secureAuthId
-        const found = emps.find((e) => e.secureAuthId && e.secureAuthId === storedEmpId);
-        if (found) {
-          setIsAuthenticated(true);
-          setCurrentEmployee(found);
-          const effectiveRole = (found.role ? found.role.toLowerCase() : found.division) as UserRole;
-          setCurrentRole(effectiveRole);
-          localStorage.setItem('armey_user_role', effectiveRole);
-          localStorage.setItem('armey_current_user_name', found.fullName);
-          import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => { }));
-        } else {
-          setIsAuthenticated(false);
-          sessionStorage.removeItem('armey_authenticated_employee_id');
-          sessionStorage.removeItem('armey_session_authenticated');
-          document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
-        }
+      if (isSessionAuth) {
+        fetch('/api/auth/session', { cache: 'no-store' })
+          .then(async (res) => {
+            const json = res.ok ? await res.json() : null;
+            const found: ArmeyOfficialEmployee | undefined = json?.success ? json.employee : undefined;
+            if (!found) {
+              clearLocalSession();
+              return;
+            }
+            // Simpan daftar role & izin dari server SEBELUM mengaktifkan UI agar Sidebar & Dashboard langsung akurat
+            if (Array.isArray(json?.roles) && json.roles.length > 0) {
+              saveStoredRoles(json.roles);
+            }
+            setIsAuthenticated(true);
+            setCurrentEmployee(found);
+            setCurrentLoggedInEmployee(found);
+            const effectiveRole = (found.role ? found.role.toLowerCase() : found.division) as UserRole;
+            setCurrentRole(effectiveRole);
+            sessionStorage.setItem('armey_auth_division', effectiveRole);
+            localStorage.setItem('armey_user_role', effectiveRole);
+            localStorage.setItem('armey_session_role', effectiveRole);
+            localStorage.setItem('armey_current_user_name', found.fullName);
+            import('@/lib/webPushClient').then(m => m.registerServiceWorkerAndPush().catch(() => { }));
+          })
+          .catch(() => clearLocalSession());
       } else {
         setIsAuthenticated(false);
         document.cookie = 'armey_is_user_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
@@ -884,6 +921,9 @@ export default function ArmeyErpMainPage() {
       void syncOfficialEmployeesFromServer()
         .then(() => syncProductionFloorFromServer())
         .catch(() => false);
+      if (includeAuxiliary) {
+        void fetchRolesFromServer();
+      }
 
       const apiHeaders = getEmployeeApiHeaders(false);
       const fetchPromises: Promise<any>[] = [
@@ -3639,7 +3679,7 @@ export default function ArmeyErpMainPage() {
         onOpenAttendance={() => setIsAttendanceModalOpen(true)}
         onOpenSedekah={() => setIsSedekahModalOpen(true)}
         onOpenFabricCalc={() => setIsFabricCalcModalOpen(true)}
-        onOpenShippingLabel={['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) ? () => {
+        onOpenShippingLabel={canOpenShippingLabel ? () => {
           if (unifiedOrders.length > 0) {
             setSelectedShippingOrder(unifiedOrders[0]);
           }
@@ -3684,7 +3724,7 @@ export default function ArmeyErpMainPage() {
             setIsSuratJalanModalOpen(true);
           }}
           onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
-          onOpenShippingLabel={['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) ? () => {
+          onOpenShippingLabel={canOpenShippingLabel ? () => {
             if (unifiedOrders.length > 0) {
               setSelectedShippingOrder(unifiedOrders[0]);
             }
@@ -3951,6 +3991,60 @@ export default function ArmeyErpMainPage() {
                     setBarcodeTargetOrderId(orderId);
                     setIsBarcodeModalOpen(true);
                   }}
+                />
+              ) : ((activeTab as string) === 'owner_commission' && hasMenuAccess(currentRole, 'owner_commission')) || customRoleDashboardMode === 'EXECUTIVE' ? (
+                <OwnerExecutiveDashboard
+                  orders={unifiedOrders}
+                  transactions={transactions}
+                  currentRole={currentRole}
+                  initialTab={(activeTab as string) === 'owner_commission' ? 'COMMISSION' : undefined}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                  onOpenAttendance={() => setIsAttendanceModalOpen(true)}
+                  onOpenSuratJalan={(ord) => {
+                    setSelectedSuratJalanOrder(ord || null);
+                    setIsSuratJalanModalOpen(true);
+                  }}
+                  onEditOrder={(ord) => setEditingOrder(ord)}
+                  onSelectStage={() => setActiveTab('production_calendar')}
+                  onOpenHppPricing={() => setIsHppModalOpen(true)}
+                  onOpenMasterData={() => setIsMasterDataModalOpen(true)}
+                  onNavigateTab={(tab: string) => setActiveTab(tab as any)}
+                  onRefreshFinance={() => loadDataFromDb(true)}
+                />
+              ) : customRoleDashboardMode === 'ADMIN' ? (
+                <AdminFinanceDashboard
+                  orders={unifiedOrders}
+                  transactions={transactions}
+                  currentRole={currentRole}
+                  employees={employees}
+                  recentAttendances={recentAttendances}
+                  onAdvanceRelay={handleAdvanceRelay}
+                  onViewInvoice={(ord) => setSelectedInvoiceOrder(ord)}
+                  onViewSpk={(ord) => setSelectedSpkOrder(ord)}
+                  onOpenBarcodeScanner={(orderId) => {
+                    setBarcodeTargetOrderId(orderId);
+                    setIsBarcodeModalOpen(true);
+                  }}
+                  onOpenNewOrder={() => setIsOrderModalOpen(true)}
+                  onOpenRelayPipeline={() => setActiveTab('relay')}
+                  onOpenReceiptOcr={() => setIsReceiptOcrModalOpen(true)}
+                  onOpenAttendance={() => setIsAttendanceModalOpen(true)}
+                  onOpenSuratJalan={(ord) => {
+                    setSelectedSuratJalanOrder(ord || null);
+                    setIsSuratJalanModalOpen(true);
+                  }}
+                  onEditOrder={(ord) => setEditingOrder(ord)}
+                  onNavigateTab={(tab: string) => setActiveTab(tab as any)}
+                  onRefreshFinance={() => loadDataFromDb(true)}
                 />
               ) : (
                 <div className="space-y-6">
@@ -4220,7 +4314,7 @@ export default function ArmeyErpMainPage() {
                                     <FileText className="h-3 w-3" />
                                     <span>SPK A4</span>
                                   </button>
-                                  {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
+                                  {canOpenShippingLabel && (
                                     <button
                                       onClick={() => setSelectedShippingOrder(ord)}
                                       className="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 px-2 py-1 text-[11px] font-semibold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
@@ -4422,7 +4516,7 @@ export default function ArmeyErpMainPage() {
                     {/* Tombol Unduh Backup Database (Hanya Owner & Admin) */}
                     {['owner', 'admin'].includes(currentRole) && (
                       <a
-                        href="/api/backup?token=ARMEY_OWNER_SECURE_KEY_2026"
+                        href="/api/backup"
                         download
                         className="flex items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 px-3 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
                         title="Unduh seluruh data cadangan database (JSON snapshot) ke komputer"
@@ -4633,7 +4727,7 @@ export default function ArmeyErpMainPage() {
                                   </button>
 
                                   {/* Cetak Label Resi Thermal 10x15cm (Khusus Owner, Admin, Purchasing, Shipping) */}
-                                  {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
+                                  {canOpenShippingLabel && (
                                     <button
                                       onClick={() => setSelectedShippingOrder(ord)}
                                       className="rounded-lg bg-teal-500 hover:bg-teal-600 text-white px-2.5 py-1 text-[11px] font-bold transition-colors shadow-2xs flex items-center gap-1"
@@ -6538,7 +6632,7 @@ export default function ArmeyErpMainPage() {
       />
 
       {/* MODAL CETAK LABEL PENGIRIMAN THERMAL (10x15 CM) */}
-      {selectedShippingOrder && ['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
+      {selectedShippingOrder && canOpenShippingLabel && (
         <ShippingLabelModal
           isOpen={!!selectedShippingOrder}
           onClose={() => setSelectedShippingOrder(null)}

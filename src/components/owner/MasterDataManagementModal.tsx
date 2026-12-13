@@ -21,6 +21,7 @@ import {
   Info
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah } from '@/lib/utils';
 import {
   BusinessCategory,
@@ -53,7 +54,7 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
   onClose,
   currentRole,
 }) => {
-  const isOwner = currentRole === 'owner';
+  const isOwner = currentRole === 'owner' || hasMenuAccess(currentRole, 'master_data');
 
   // 5 Menu Utama sesuai spesifikasi sistem konveksi
   const [activeTab, setActiveTab] = useState<'PRODUCTS' | 'MATERIALS_SUPPLIERS' | 'SERVICES' | 'CUSTOMERS' | 'LABOR'>('PRODUCTS');

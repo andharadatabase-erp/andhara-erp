@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole, WorkflowStage, ProductionPhotoProof } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { getCurrentLoggedInEmployee } from '@/lib/officialEmployeesData';
 import { uploadFileToServer, uploadDataUrlToServer } from '@/lib/uploadService';
@@ -108,7 +109,7 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
   if (!isOpen) return null;
 
   // RBAC check
-  const isAuthorized = ['owner', 'admin', 'marketing'].includes(currentRole);
+  const isAuthorized = ['owner', 'admin', 'marketing'].includes(currentRole) || hasMenuAccess(currentRole, 'orders') || hasMenuAccess(currentRole, 'finance_cashflow');
   if (!isAuthorized) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">

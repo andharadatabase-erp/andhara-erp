@@ -3,6 +3,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { fetchRolesFromServer } from '@/lib/rolePermissionService';
 
 export type RealtimeSyncStatus = 'connected' | 'connecting' | 'disconnected';
 
@@ -76,7 +77,9 @@ export function useRealtimeSync({ onSyncTrigger, enabled = true }: UseRealtimeSy
           if (!event.data) return;
           const data = JSON.parse(event.data);
 
-          if (data.type === 'DB_MUTATED' || data.type === 'inventory_updated' || data.type === 'orders_updated' || data.type === 'transactions_updated') {
+          if (data.type === 'ROLES_UPDATED' || data.entity === 'roles') {
+            void fetchRolesFromServer();
+          } else if (data.type === 'DB_MUTATED' || data.type === 'inventory_updated' || data.type === 'orders_updated' || data.type === 'transactions_updated') {
             const ver = Number(data.version || Date.now());
             if (ver !== lastKnownVersionRef.current) {
               lastKnownVersionRef.current = ver;

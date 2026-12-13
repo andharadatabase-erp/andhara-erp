@@ -39,6 +39,7 @@ import {
   Copy
 } from 'lucide-react';
 import { UserRole } from '@/lib/types';
+import { hasMenuAccess } from '@/lib/rolePermissionService';
 
 export interface BardiCameraConfig {
   id: string;
@@ -124,8 +125,8 @@ interface BardiCctvWorkshopViewProps {
 }
 
 export const BardiCctvWorkshopView: React.FC<BardiCctvWorkshopViewProps> = ({ currentRole }) => {
-  // Verifikasi Keras: Khusus Role Owner
-  const isOwner = currentRole === 'owner';
+  // Verifikasi RBAC Dinamis: Owner atau role yang memiliki izin menu bardi_cctv
+  const isOwner = currentRole === 'owner' || hasMenuAccess(currentRole, 'bardi_cctv');
 
   const [cameras, setCameras] = useState<BardiCameraConfig[]>(DEFAULT_BARDI_CAMERAS);
   const [selectedCameraId, setSelectedCameraId] = useState<string>('bardi-cam-01');

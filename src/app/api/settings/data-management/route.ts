@@ -12,10 +12,16 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   try {
     const auth = checkServerAuth(request);
-    if (!auth.isOwnerOrHrd && auth.isDirectBrowserAccess) {
+    if (auth.isDirectBrowserAccess || !auth.isAuthenticated) {
+      return NextResponse.json(
+        { success: false, error: 'Akses ditolak: Silakan login terlebih dahulu.' },
+        { status: 401 }
+      );
+    }
+    if (!auth.isOwnerOrHrd) {
       return NextResponse.json(
         { success: false, error: 'Akses ditolak: Hanya Administrator atau Pemilik Sistem yang berwenang.' },
-        { status: 401 }
+        { status: 403 }
       );
     }
 
@@ -29,10 +35,16 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const auth = checkServerAuth(request);
-    if (!auth.isOwnerOrHrd && auth.isDirectBrowserAccess) {
+    if (auth.isDirectBrowserAccess || !auth.isAuthenticated) {
+      return NextResponse.json(
+        { success: false, error: 'Akses ditolak: Silakan login terlebih dahulu.' },
+        { status: 401 }
+      );
+    }
+    if (!auth.isOwnerOrHrd) {
       return NextResponse.json(
         { success: false, error: 'Akses ditolak: Operasi basis data hanya dapat dilakukan oleh Administrator atau Pemilik Sistem.' },
-        { status: 401 }
+        { status: 403 }
       );
     }
 

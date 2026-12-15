@@ -1,5 +1,6 @@
 import { CourierOption, MemberSizeItem } from './types';
 import { sortMemberRoster } from './utils';
+import { getSystemSettingsClient } from './systemSettings';
 
 export const COURIER_OPTIONS: CourierOption[] = [
   'J&T Express',
@@ -9,7 +10,7 @@ export const COURIER_OPTIONS: CourierOption[] = [
   'Lalamove',
   'GoSend',
   'Travel',
-  'Ambil ke Kantor'
+  'Ambil di Kantor CV. Andhara'
 ];
 
 /**
@@ -82,7 +83,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'Lalamove': { ratePerKg: 0, flatRate: 35000, etd: 'Same Day (Instan Motor/Mobil)' },
       'GoSend': { ratePerKg: 0, flatRate: 25000, etd: 'Instan 2 Jam' },
       'Travel': { ratePerKg: 0, flatRate: 30000, etd: 'Pool to Pool' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri ke Workshop Cigending' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -95,7 +96,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'J&T Cargo': { ratePerKg: 3000, minKg: 10, etd: '2-3 Hari', notes: 'Kargo partai besar' },
       'Lalamove': { ratePerKg: 0, flatRate: 150000, etd: 'Same Day Antar Kota' },
       'Travel': { ratePerKg: 0, flatRate: 50000, etd: '1 Hari (Pool Travel)' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -107,7 +108,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 11000, etd: '1-2 Hari' },
       'J&T Cargo': { ratePerKg: 3000, minKg: 10, etd: '2-3 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 45000, etd: '1 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -119,7 +120,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 16000, etd: '2-3 Hari' },
       'J&T Cargo': { ratePerKg: 4000, minKg: 10, etd: '3-4 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 85000, etd: 'Pool to Pool 1 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -131,7 +132,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 19000, etd: '2-3 Hari' },
       'J&T Cargo': { ratePerKg: 4500, minKg: 10, etd: '3-5 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 110000, etd: 'Pool Travel' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -142,7 +143,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 27000, etd: '3-4 Hari' },
       'SiCepat': { ratePerKg: 26000, etd: '3-4 Hari' },
       'J&T Cargo': { ratePerKg: 6000, minKg: 10, etd: '4-6 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -153,7 +154,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 25000, etd: '3-4 Hari' },
       'SiCepat': { ratePerKg: 24000, etd: '3-4 Hari' },
       'J&T Cargo': { ratePerKg: 5500, minKg: 10, etd: '4-6 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -164,7 +165,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 36000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 35000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 7500, minKg: 10, etd: '5-7 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -175,7 +176,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 40000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 38000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 8500, minKg: 10, etd: '5-8 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -186,7 +187,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 44000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 42000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 9500, minKg: 10, etd: '6-9 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
   {
@@ -197,7 +198,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 72000, etd: '5-7 Hari' },
       'SiCepat': { ratePerKg: 70000, etd: '5-7 Hari' },
       'J&T Cargo': { ratePerKg: 16000, minKg: 10, etd: '8-14 Hari' },
-      'Ambil ke Kantor': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri' },
+      'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
 ];
@@ -213,12 +214,12 @@ export function calculateShippingCost(
   etd: string;
   notes?: string;
 } {
-  if (courier === 'Ambil ke Kantor') {
+  if (courier === 'Ambil di Kantor CV. Andhara' || courier === 'Ambil ke Kantor') {
     return {
       totalCost: 0,
       ratePerKg: 0,
       chargeableKg: 0,
-      etd: 'Langsung Ambil ke Workshop Cigending',
+      etd: 'Langsung Ambil di Kantor CV. Andhara',
       notes: 'Bebas ongkos kirim (Rp 0)'
     };
   }
@@ -307,6 +308,11 @@ export function generateBlankRosterExcelHtml(): string {
     }
   }
 
+  const sysCompany = getSystemSettingsClient().company;
+  const brandUpper = (sysCompany.brandName || 'CV ANDHARA GROUP').toUpperCase();
+  const legalUpper = (sysCompany.legalName || brandUpper).toUpperCase();
+  const csPhone = sysCompany.phone || sysCompany.whatsapp || '0812-2000-0001';
+
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -371,12 +377,12 @@ export function generateBlankRosterExcelHtml(): string {
     <thead>
       <tr>
         <th colspan="8" class="title-row" style="border: 1pt solid #000000; background-color: #0f172a; color: #ffffff; text-align: center; font-size: 11pt; font-weight: bold; height: 32pt;">
-          FORMAT DATA NAMA DAN UKURAN PEMESANAN SERAGAM DI ARMEY CUSTOM DARI PERUSAHAAN/INTANSI
+          FORMAT DATA NAMA DAN UKURAN PEMESANAN SERAGAM DI ${brandUpper} DARI PERUSAHAAN/INSTANSI
         </th>
       </tr>
       <tr>
         <th colspan="8" class="sub-row" style="border: 1pt solid #000000; background-color: #334155; color: #f8fafc; text-align: center; font-size: 8.5pt; font-weight: bold; height: 18pt;">
-          PT ARMEY DIGITAMA NUSANTARA &bull; Konveksi & Manufaktur Pakaian Custom Standar Distro &bull; Kontak CS: 0831-7310-3143 / 0821-2563-3154
+          ${legalUpper} &bull; Konveksi & Manufaktur Pakaian Custom &bull; Kontak CS: ${csPhone}
         </th>
       </tr>
       <tr>
@@ -404,8 +410,12 @@ export function generateBlankRosterExcelHtml(): string {
  * Natively dibuka dengan sempurna di Microsoft Excel, WPS Office (PC & Tablet), serta Google Sheets.
  */
 export function generateBlankRosterCsv(): string {
-  const title = 'FORMAT DATA NAMA DAN UKURAN PEMESANAN SERAGAM DI ARMEY CUSTOM DARI PERUSAHAAN/INTANSI';
-  const subtitle = 'PT ARMEY DIGITAMA NUSANTARA - Kontak CS: 0831-7310-3143 / 0821-2563-3154';
+  const sysCompany = getSystemSettingsClient().company;
+  const brandUpper = (sysCompany.brandName || 'CV ANDHARA GROUP').toUpperCase();
+  const legalUpper = (sysCompany.legalName || brandUpper).toUpperCase();
+  const csPhone = sysCompany.phone || sysCompany.whatsapp || '0812-2000-0001';
+  const title = `FORMAT DATA NAMA DAN UKURAN PEMESANAN SERAGAM DI ${brandUpper} DARI PERUSAHAAN/INSTANSI`;
+  const subtitle = `${legalUpper} - Kontak CS: ${csPhone}`;
   const headers = ['NO', 'NAMA LENGKAP', 'UKURAN (S/M/L/XL/XXL/3XL/4XL)', 'JABATAN / DIVISI', 'NIM / NIP / ID ANGGOTA', 'CATATAN KHUSUS (BORDIR NAMA / REQUEST)', 'LENGAN (PENDEK/PANJANG)', 'KETERANGAN TAMBAHAN'];
   
   const sampleRows: string[][] = [
@@ -430,15 +440,15 @@ export function generateBlankRosterCsv(): string {
 
 export function downloadRosterTemplateExcel() {
   if (typeof window === 'undefined') return;
+  const safeBrand = (getSystemSettingsClient().company.brandName || 'ANDHARA').toUpperCase().replace(/[^A-Z0-9]+/g, '_');
 
   try {
-    // Unduh instan (0ms) menggunakan Blob HTML-Excel resmi dengan all borders & kop PT ARMEY
     const htmlContent = generateBlankRosterExcelHtml();
     const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'FORMAT_DATA_NAMA_UKURAN_SERAGAM_ARMEY_CUSTOM.xls';
+    link.download = `FORMAT_DATA_NAMA_UKURAN_SERAGAM_${safeBrand}.xls`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -448,7 +458,7 @@ export function downloadRosterTemplateExcel() {
     try {
       const link = document.createElement('a');
       link.href = '/api/download/format-roster-excel';
-      link.download = 'FORMAT_DATA_NAMA_UKURAN_SERAGAM_ARMEY_CUSTOM.xls';
+      link.download = `FORMAT_DATA_NAMA_UKURAN_SERAGAM_${safeBrand}.xls`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -460,13 +470,14 @@ export function downloadRosterTemplateExcel() {
 
 export function downloadRosterTemplateCsv() {
   if (typeof window === 'undefined') return;
+  const safeBrand = (getSystemSettingsClient().company.brandName || 'ANDHARA').toUpperCase().replace(/[^A-Z0-9]+/g, '_');
 
   const content = generateBlankRosterCsv();
   const blob = new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'FORMAT_DATA_NAMA_UKURAN_SERAGAM_ARMEY_CUSTOM.csv';
+  link.download = `FORMAT_DATA_NAMA_UKURAN_SERAGAM_${safeBrand}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

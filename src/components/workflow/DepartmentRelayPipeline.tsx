@@ -774,7 +774,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
       if (!isSpkAcc) {
         alert(
           `🎨 TAHAP DESAIN BELUM DI-ACC:\n\nSPK ${order.spkNumber} (${order.customerName}) masih dalam proses pengerjaan Studio Desain.\n\n` +
-          `SOP Workshop ARMEY mewajibkan:\n` +
+          `SOP Workshop ${branding.brandName} mewajibkan:\n` +
           `1. Selesaikan rancangan visual mockup & titik logo pada form 'Edit Mockup'.\n` +
           `2. Klik tombol resmi '🎨 Selesai Desain & Oper ke Konsumen (Kirim WA Otomatis)' jika visual desain sudah siap dikirim ke konsumen.\n\n` +
           `Pesanan dilarang diteruskan ke antrean Purchasing sebelum konsumen memeriksa dan menyetujui (ACC) lembar SPK.`
@@ -3007,7 +3007,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                                 <option value="SiCepat Cargo">SiCepat Cargo</option>
                                 <option value="Indah Logistik">Indah Logistik</option>
                                 <option value="Dakota Cargo">Dakota Cargo</option>
-                                <option value="Kurir Toko / Ambil Sendiri">Kurir Toko</option>
+                                <option value="Ambil di Kantor CV. Andhara">Ambil di Kantor CV. Andhara</option>
                               </select>
                               <button
                                 type="button"

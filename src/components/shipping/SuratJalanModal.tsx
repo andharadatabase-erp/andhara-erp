@@ -688,7 +688,7 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                     type="text"
                     value={expeditionCourier}
                     onChange={(e) => setExpeditionCourier(e.target.value)}
-                    placeholder="J&T Cargo / Lalamove / Ambil Langsung"
+                    placeholder="J&T Cargo / Lalamove / Ambil di Kantor CV. Andhara"
                     className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
                 </div>

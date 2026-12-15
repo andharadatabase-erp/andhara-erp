@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ArmeyAppLogo } from '@/components/common/ArmeyAppLogo';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface PwaInstallModalProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ interface PwaInstallModalProps {
 }
 
 export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClose }) => {
+  const branding = useCompanyBranding();
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isStandalone, setIsStandalone] = useState(false);
   const [activeTab, setActiveTab] = useState<'android' | 'ios' | 'pc'>('android');
@@ -99,7 +101,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase tracking-wider border border-amber-400/30">
-                    Aplikasi Resmi ARMEY ERP
+                    Aplikasi Resmi {branding.brandName} ERP
                   </span>
                   {isStandalone && (
                     <span className="px-1.5 py-0.2 rounded-md bg-emerald-500 text-white text-[9px] font-bold">
@@ -233,8 +235,8 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                   <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
                     <span className="h-6 w-6 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center shrink-0">3</span>
                     <div>
-                      <p className="font-bold text-slate-900">Selesai! Ikon ARMEY ERP Siap Digunakan</p>
-                      <p className="text-slate-600 text-[11px]">Ikon aplikasi ARMEY ERP akan muncul di layar menu HP layaknya aplikasi Play Store.</p>
+                      <p className="font-bold text-slate-900">Selesai! Ikon {branding.brandName} ERP Siap Digunakan</p>
+                      <p className="text-slate-600 text-[11px]">Ikon aplikasi {branding.brandName} ERP akan muncul di layar menu HP layaknya aplikasi Play Store.</p>
                     </div>
                   </div>
                 </div>
@@ -247,7 +249,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                   <span>Jika Muncul "Aplikasi Yang Tidak Aman Diblokir (Google Play Protect)":</span>
                 </div>
                 <p className="text-[11px] text-amber-950 leading-relaxed">
-                  Hal ini <strong>sangat normal</strong> karena aplikasi ERP ini adalah sistem internal workshop ARMEY (bukan didaftarkan di toko komersial Google Play Store).
+                  Hal ini <strong>sangat normal</strong> karena aplikasi ERP ini adalah sistem internal workshop {branding.brandName} (bukan didaftarkan di toko komersial Google Play Store).
                 </p>
                 <div className="p-2.5 rounded-xl bg-white/95 border border-amber-200 text-[11px] text-slate-800 space-y-1 font-medium">
                   <p>1. Ketuk tulisan <strong className="text-indigo-600">"Detail selengkapnya ∨"</strong></p>
@@ -366,7 +368,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                   <div className="flex-1">
                     <p className="font-bold text-emerald-950">Ketuk "Tambah" (Add) di Pojok Kanan Atas</p>
                     <p className="text-emerald-800 text-[11px] mt-0.5">
-                      Selesai! Ikon ungu ARMEY ERP langsung terpasang di layar utama iPhone dan siap digunakan layar penuh.
+                      Selesai! Ikon {branding.brandName} ERP langsung terpasang di layar utama iPhone dan siap digunakan layar penuh.
                     </p>
                   </div>
                 </div>
@@ -398,7 +400,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                   Ikon Install di Address Bar Browser
                 </p>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Pada bilah alamat (URL bar) di atas, lihat di sebelah kanan akan ada ikon <strong>Komputer dengan tanda panah bawah (Install ARMEY ERP)</strong>. Klik tombol tersebut dan pilih "Install".
+                  Pada bilah alamat (URL bar) di atas, lihat di sebelah kanan akan ada ikon <strong>Komputer dengan tanda panah bawah (Install {branding.brandName} ERP)</strong>. Klik tombol tersebut dan pilih "Install".
                 </p>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
                   Aplikasi akan langsung memiliki jendela tersendiri dan ikon shortcut di Desktop Windows / Mac.

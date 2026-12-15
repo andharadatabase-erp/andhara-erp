@@ -151,15 +151,16 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
   const handlePrint = () => {
     if (!order) return;
     const cleanCust = order.customerName.replace(/[^a-zA-Z0-9]/g, '_');
-    let docTitle = `SPK_${order.spkNumber}_${cleanCust}_ARMEY_CUSTOM`;
+    const safeBrandSlug = (branding.brandName || 'ANDHARA').toUpperCase().replace(/[^A-Z0-9]+/g, '_');
+    let docTitle = `SPK_${order.spkNumber}_${cleanCust}_${safeBrandSlug}`;
 
     if (orderItems.length > 1 && typeof selectedItemView === 'number') {
       const activeItem = orderItems[selectedItemView];
       const subCode = String.fromCharCode(65 + selectedItemView);
       const cleanProd = (activeItem?.productType || 'ITEM').replace(/[^a-zA-Z0-9]/g, '_');
-      docTitle = `SPK_${order.spkNumber}_${subCode}_${cleanProd}_${cleanCust}_ARMEY_CUSTOM`;
+      docTitle = `SPK_${order.spkNumber}_${subCode}_${cleanProd}_${cleanCust}_${safeBrandSlug}`;
     } else if (orderItems.length > 1 && selectedItemView === 'ALL') {
-      docTitle = `SPK_ALL_${orderItems.length}ITEMS_${order.spkNumber}_${cleanCust}_ARMEY_CUSTOM`;
+      docTitle = `SPK_ALL_${orderItems.length}ITEMS_${order.spkNumber}_${cleanCust}_${safeBrandSlug}`;
     }
 
     triggerPrintDocument('printable-spk', docTitle);
@@ -430,9 +431,10 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
               : `${baseNotes} • Tanpa bordir nama individu (polos).`;
 
             // URL resmi pelacakan pesanan (Shop-Floor Live Tracking)
-            const qrTrackingUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin.includes('armey')
+            const fallbackBaseUrl = (branding.website || 'https://andharagroup.my.id').replace(/\/+$/, '');
+            const qrTrackingUrl = typeof window !== 'undefined' && window.location.origin
               ? `${window.location.origin}/track/${encodeURIComponent(order.spkNumber || order.id)}`
-              : `https://app.armeycustom.my.id/track/${encodeURIComponent(order.spkNumber || order.id)}`;
+              : `${fallbackBaseUrl}/track/${encodeURIComponent(order.spkNumber || order.id)}`;
 
             return (
               <div 
@@ -529,7 +531,7 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
                           Sales PIC / Marketing:
                         </span>
                         <p className="font-black text-slate-950 text-xs truncate leading-tight">{salesPersonDisplay}</p>
-                        <p className="text-[10px] text-slate-600 truncate mt-0.5">Ekspedisi: <b className="text-slate-800">{order.shippingCourier || 'Ambil ke Kantor'}</b></p>
+                        <p className="text-[10px] text-slate-600 truncate mt-0.5">Ekspedisi: <b className="text-slate-800">{order.shippingCourier || 'Ambil di Kantor CV. Andhara'}</b></p>
                         <p className="text-[9px] text-slate-500 truncate">{order.destinationRegion ? order.destinationRegion.replace(/_/g, ' ') : 'Standar'}</p>
                       </div>
 

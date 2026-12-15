@@ -35,6 +35,7 @@ import {
   Calculator,
 } from 'lucide-react';
 import { WebsiteQuickEstimatorModal } from '@/components/pricing/WebsiteQuickEstimatorModal';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   getStoredProductTypes,
   saveStoredProductTypes,
@@ -268,6 +269,7 @@ function DefaultFabricVisual({ item }: { item: FabricItem }) {
 // KOMPONEN UTAMA KATALOG
 // ============================================================================
 function KatalogContent() {
+  const branding = useCompanyBranding();
   const searchParams = useSearchParams();
   const initialTabParam = searchParams.get('tab');
   const initialTab: 'pakaian' | 'percetakan' | 'sublime' | 'kain' =
@@ -952,7 +954,7 @@ function KatalogContent() {
 
             <div className="flex items-center gap-2">
               <span className="brand-gradient-text text-lg sm:text-xl font-black tracking-tight drop-shadow-xs select-none">
-                ARMEY CUSTOM
+                {branding.brandName}
               </span>
               <span className="hidden md:inline-flex rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
                 Katalog Resmi
@@ -1467,7 +1469,7 @@ function KatalogContent() {
               <div>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Shirt className="h-5 w-5 text-indigo-400" />
-                  <span>Koleksi {unifiedApparelList.length} Model Pakaian ARMEY CUSTOM</span>
+                  <span>Koleksi {unifiedApparelList.length} Model Pakaian {branding.brandName}</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Menampilkan {filteredApparel.length} model busana custom berkualitas konveksi pabrik
@@ -2136,7 +2138,7 @@ function KatalogContent() {
               <div>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Layers className="h-5 w-5 text-emerald-400" />
-                  <span>Koleksi Lengkap Bahan Kain ARMEY CUSTOM</span>
+                  <span>Koleksi Lengkap Bahan Kain {branding.brandName}</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Menampilkan {filteredFabrics.length} bahan tekstil bersertifikat dan standar garment berkualitas
@@ -3328,7 +3330,7 @@ function KatalogContent() {
 
       {/* FOOTER */}
       <footer className="mt-auto border-t border-slate-800 py-6 px-4 sm:px-6 text-center text-xs text-slate-500">
-        <p>© 2026 ARMEY CUSTOM — Pabrik Konveksi & Garment Terpercaya. Seluruh Hak Cipta Dilindungi.</p>
+        <p>© {new Date().getFullYear()} {branding.brandName} — {branding.tagline || 'Pabrik Konveksi & Garment Terpercaya'}. Seluruh Hak Cipta Dilindungi.</p>
         <p className="mt-1">Melayani Pengiriman ke Seluruh Indonesia via JNE, J&T, Lion Parcel, Dakota Cargo, & Wahana.</p>
       </footer>
     </div>
@@ -3342,7 +3344,7 @@ export default function KatalogPage() {
         <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">
           <div className="flex items-center gap-3">
             <div className="h-6 w-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-            <span className="text-sm font-bold">Memuat Katalog ARMEY CUSTOM...</span>
+            <span className="text-sm font-bold">Memuat Katalog...</span>
           </div>
         </div>
       }

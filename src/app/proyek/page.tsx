@@ -26,6 +26,7 @@ import { SpkPrintModal } from '@/components/orders/SpkPrintModal';
 import { QuotationPrintModal } from '@/components/orders/QuotationPrintModal';
 import { ShippingLabelModal } from '@/components/shipping/ShippingLabelModal';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 const TODAY_STR = '2026-09-19';
 
@@ -60,6 +61,7 @@ function getStageProgress(stage: WorkflowStage): { percent: number; label: strin
 }
 
 export default function LatestProjectsPage() {
+  const branding = useCompanyBranding();
   const [orders, setOrders] = useState<MockOrder[]>(initialOrders);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -199,7 +201,7 @@ export default function LatestProjectsPage() {
               <h1 className="text-base sm:text-lg font-black tracking-tight text-slate-900 flex items-center gap-2">
                 <span>📁 Halaman Proyek Terbaru</span>
                 <span className="hidden md:inline-flex rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
-                  ARMEY CUSTOM
+                  {branding.brandName}
                 </span>
               </h1>
             </div>

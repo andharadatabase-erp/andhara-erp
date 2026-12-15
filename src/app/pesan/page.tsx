@@ -49,6 +49,7 @@ import {
   DEFAULT_PRODUCT_TYPES,
   DEFAULT_FABRIC_OPTIONS
 } from '@/lib/catalogService';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 // Pilihan Master Jenis Pakaian (Fallback)
 const PRODUCT_TYPES = DEFAULT_PRODUCT_TYPES;
@@ -116,6 +117,15 @@ const POPULAR_ACCESSORIES = [
 ];
 
 export default function ClientSelfOrderPage() {
+  const branding = useCompanyBranding();
+  const waDigits = (branding.whatsapp || branding.phone || '628122000001').replace(/\D/g, '').replace(/^0/, '62');
+  const displayPhone = branding.phone || branding.whatsapp || '0812-2000-0001';
+  const primaryBank =
+    branding.settings?.banks?.find((b) => b.isDefaultInvoice && b.isActive !== false) ||
+    branding.settings?.banks?.find((b) => b.isActive !== false) ||
+    branding.settings?.banks?.[0];
+  const fullAddress = [branding.address, branding.city, branding.province].filter(Boolean).join(', ');
+
   // 1. Identitas Pelanggan
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
@@ -531,7 +541,7 @@ export default function ClientSelfOrderPage() {
       shippingInfo = `Ekspedisi: ${ord.shippingCourier || 'J&T Express'} (Ongkir COD / Bayar Saat Tiba, Est. Berat: ${ord.estimatedWeightKg || 1} Kg)`;
     }
 
-    const text = `Halo Admin ARMEY CUSTOM, saya telah mengisi formulir pesanan custom di website:\n\n` +
+    const text = `Halo Admin ${branding.brandName}, saya telah mengisi formulir pesanan custom di website:\n\n` +
       `*Nama Pemesan:* ${ord.customerName}\n` +
       `*Brand/Instansi:* ${ord.organization || '-'}\n` +
       `*No. SPK/Ref:* ${ord.spkNumber}\n` +
@@ -542,6 +552,7 @@ export default function ClientSelfOrderPage() {
       `*Total Estimasi:* ${formatRupiah(ord.totalPrice)}\n` +
       `*Kewajiban DP 50%:* ${formatRupiah(ord.dpAmount)}\n\n` +
       `Mohon info validasi & konfirmasi rekening pembayaran ya min. Terima kasih!`;
+    return encodeURIComponent(text);
   };
 
   return (
@@ -554,20 +565,28 @@ export default function ClientSelfOrderPage() {
       <header className="border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md sticky top-0 z-40 shadow-lg shadow-slate-950/40">
         <div className="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 font-black text-white text-base shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20">
-              A
-            </span>
+            {branding.logoUrl ? (
+              <img
+                src={branding.logoUrl}
+                alt={branding.brandName}
+                className="h-10 w-10 rounded-2xl object-cover shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20 bg-white"
+              />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 font-black text-white text-base shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20">
+                {(branding.brandName || 'A').charAt(0).toUpperCase()}
+              </span>
+            )}
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-black tracking-tight text-white">
-                  ARMEY <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">CUSTOM</span>
+                  {branding.brandName}
                 </h1>
                 <span className="hidden sm:inline-block rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-black px-2 py-0.5">
                   Portal Mandiri Konsumen
                 </span>
               </div>
               <p className="text-[10px] text-slate-400 font-semibold">
-                PT ARMEY DIGITAMA NUSANTARA &bull; Konveksi & Manufaktur Pakaian
+                {branding.legalName} &bull; {branding.tagline || 'Konveksi & Manufaktur Pakaian'}
               </p>
             </div>
           </div>
@@ -575,14 +594,14 @@ export default function ClientSelfOrderPage() {
           <div className="flex items-center gap-2">
 
             <a
-              href="https://wa.me/6282125633154"
+              href={`https://wa.me/${waDigits}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 hover:from-emerald-600/30 hover:to-teal-600/30 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 text-xs font-bold transition-all shadow-sm"
             >
               <Phone className="h-3.5 w-3.5 text-emerald-400" />
               <span className="hidden sm:inline">WhatsApp CS:</span>
-              <span>0821-2563-3154</span>
+              <span>{displayPhone}</span>
             </a>
           </div>
         </div>
@@ -650,10 +669,10 @@ export default function ClientSelfOrderPage() {
                   Rekening Resmi Pembayaran DP 50%:
                 </span>
                 <div className="rounded-xl bg-slate-950/80 border border-amber-500/30 p-2.5">
-                  <p className="text-xs text-slate-400">BANK BCA:</p>
-                  <p className="text-base font-mono font-black text-amber-300">2833-303-856</p>
+                  <p className="text-xs text-slate-400">BANK {primaryBank?.bankName || 'BCA'}:</p>
+                  <p className="text-base font-mono font-black text-amber-300">{primaryBank?.accountNumber || '123-456-7890'}</p>
                   <p className="text-[11px] font-bold text-slate-200 mt-0.5">
-                    A.N: PT ARMEY DIGITAMA NUSANTARA
+                    A.N: {primaryBank?.accountHolder || branding.legalName}
                   </p>
                 </div>
                 <p className="text-[10px] text-amber-200/80 italic">
@@ -665,13 +684,13 @@ export default function ClientSelfOrderPage() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <a
-                href={`https://wa.me/6282125633154?text=${buildWhatsAppMessage(submittedOrder)}`}
+                href={`https://wa.me/${waDigits}?text=${buildWhatsAppMessage(submittedOrder)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-xs font-bold text-white transition-all shadow-lg shadow-emerald-600/30"
               >
                 <Send className="h-4 w-4" />
-                <span>Kirim Konfirmasi ke WhatsApp ARMEY CUSTOM</span>
+                <span>Kirim Konfirmasi ke WhatsApp {branding.brandName}</span>
               </a>
 
               <a
@@ -769,7 +788,7 @@ export default function ClientSelfOrderPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">Mengetahui ARMEY Dari *</label>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1">Mengetahui {branding.brandName} Dari *</label>
                     <select
                       value={orderSource}
                       onChange={(e) => setOrderSource(e.target.value)}
@@ -1359,7 +1378,7 @@ export default function ClientSelfOrderPage() {
                     4. Kebutuhan 5 Posisi Desain Grafis & Upload Logo Spesifik
                   </h3>
                   <span className="text-[11px] text-indigo-300 bg-indigo-500/20 border border-indigo-500/30 px-2 py-0.5 rounded-full font-semibold">
-                    Data Khusus Tim Desain ARMEY
+                    Data Khusus Tim Desain {branding.brandName}
                   </span>
                 </div>
 
@@ -1787,7 +1806,7 @@ export default function ClientSelfOrderPage() {
                           setVoucherCodeInput(e.target.value.toUpperCase());
                           if (voucherMsg) setVoucherMsg(null);
                         }}
-                        placeholder="KODE REFERRAL (Contoh: ARMEY5)"
+                        placeholder="Masukkan Kode Promo / Referral"
                         className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono font-bold text-white uppercase focus:border-emerald-500 focus:outline-none"
                       />
                       <button
@@ -1943,10 +1962,10 @@ export default function ClientSelfOrderPage() {
       {/* Footer */}
       <footer className="max-w-4xl mx-auto px-4 mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-400">
         <p className="font-bold text-slate-300">
-          ARMEY CUSTOM &bull; PT ARMEY DIGITAMA NUSANTARA
+          {branding.brandName}{branding.legalName && branding.legalName !== branding.brandName ? ` • ${branding.legalName}` : ''}
         </p>
         <p className="text-[11px] mt-0.5">
-          Jl. Kp. Baru No. 38, RT/RW 003/005, Kel. Cigending, Kec. Ujungberung, Kota Bandung &bull; 0821-2563-3154
+          {fullAddress} &bull; {displayPhone}
         </p>
       </footer>
 

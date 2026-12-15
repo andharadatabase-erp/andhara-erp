@@ -992,7 +992,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }
             }}
             className="group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium"
-            title="Pasang Aplikasi ARMEY ERP di HP Android / iPhone"
+            title={`Pasang Aplikasi ${branding.brandName} ERP di HP Android / iPhone`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Smartphone className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-600" />
@@ -1029,7 +1029,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }
             }}
             className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-rose-700 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer text-left shadow-2xs group mt-1"
-            title="Keluar dari akun aplikasi ARMEY ERP"
+            title={`Keluar dari akun aplikasi ${branding.brandName} ERP`}
           >
             <span className="flex items-center gap-2">
               <LogOut className="h-3.5 w-3.5 text-rose-600 shrink-0 group-hover:-translate-x-0.5 transition-transform" />

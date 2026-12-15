@@ -125,6 +125,7 @@ export type CourierOption =
   | 'Lalamove'
   | 'GoSend'
   | 'Travel'
+  | 'Ambil di Kantor CV. Andhara'
   | 'Ambil ke Kantor';
 
 export interface DesignPlacementItem {

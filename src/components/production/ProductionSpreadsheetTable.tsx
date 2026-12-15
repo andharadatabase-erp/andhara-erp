@@ -1480,7 +1480,7 @@ export const ProductionSpreadsheetTable: React.FC<ProductionSpreadsheetTableProp
                   <option value="Shopee Xpress">Shopee Xpress (SPX)</option>
                   <option value="Lalamove">Lalamove Instant</option>
                   <option value="GoSend">GoSend / GrabExpress</option>
-                  <option value="Ambil ke Kantor">Ambil Langsung ke Kantor</option>
+                  <option value="Ambil di Kantor CV. Andhara">Ambil di Kantor CV. Andhara</option>
                 </select>
               </div>
 

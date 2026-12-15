@@ -26,6 +26,7 @@ import { formatRupiah } from '@/lib/utils';
 import { uploadFileToServer } from '@/lib/uploadService';
 import { triggerPrintDocument } from '@/lib/printPdfHelper';
 import { MakloonTaskItem } from '@/lib/partnerData';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface TaskViewItem {
   task: MakloonTaskItem;
@@ -49,6 +50,7 @@ interface TaskViewItem {
 }
 
 export const PartnerPortalClient: React.FC = () => {
+  const branding = useCompanyBranding();
   const [phoneInput, setPhoneInput] = useState('');
   const [tokenInput, setTokenInput] = useState('');
   const [authenticatedPhone, setAuthenticatedPhone] = useState<string>(() => {
@@ -144,7 +146,7 @@ export const PartnerPortalClient: React.FC = () => {
       });
       const data = await res.json();
       if (data.success) {
-        alert('✅ Konfirmasi berhasil! Tim ARMEY telah menerima sinyal bahwa bahan sudah Anda terima.');
+        alert(`✅ Konfirmasi berhasil! Tim ${branding.brandName} telah menerima sinyal bahwa bahan sudah Anda terima.`);
         fetchTasks(authenticatedPhone);
         if (selectedTaskView) {
           setSelectedTaskView(prev => prev ? {
@@ -183,7 +185,7 @@ export const PartnerPortalClient: React.FC = () => {
       });
       const data = await res.json();
       if (data.success) {
-        alert('📸 Foto sampel berhasil diunggah! Tim Desain & QC ARMEY akan segera memeriksa hasil fisik.');
+        alert(`📸 Foto sampel berhasil diunggah! Tim Desain & QC ${branding.brandName} akan segera memeriksa hasil fisik.`);
         setIsUploadingSample(false);
         setSampleFile(null);
         setSampleNotes('');
@@ -197,7 +199,7 @@ export const PartnerPortalClient: React.FC = () => {
   };
 
   const handleCompleteTask = async (taskItem: TaskViewItem) => {
-    if (!confirm(`Tandai pengerjaan ${taskItem.orderInfo.spkNumber} telah SELESAI dan dikirim balik ke workshop ARMEY?`)) return;
+    if (!confirm(`Tandai pengerjaan ${taskItem.orderInfo.spkNumber} telah SELESAI dan dikirim balik ke workshop ${branding.brandName}?`)) return;
     try {
       const res = await fetch('/api/mitra', {
         method: 'POST',
@@ -275,15 +277,23 @@ export const PartnerPortalClient: React.FC = () => {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-amber-400 p-0.5 shadow-lg shadow-indigo-500/20 flex items-center justify-center">
-              <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-                <Shirt className="h-5 w-5 text-amber-400" />
+            {branding.logoUrl ? (
+              <img
+                src={branding.logoUrl}
+                alt={branding.brandName}
+                className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-indigo-500/20 ring-2 ring-indigo-500/30 bg-white"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-amber-400 p-0.5 shadow-lg shadow-indigo-500/20 flex items-center justify-center">
+                <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                  <Shirt className="h-5 w-5 text-amber-400" />
+                </div>
               </div>
-            </div>
+            )}
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-black text-base sm:text-lg tracking-tight text-white">
-                  ARMEY CUSTOM
+                  {branding.brandName}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-400/10 text-amber-300 border border-amber-400/30">
                   Portal Mitra
@@ -328,11 +338,21 @@ export const PartnerPortalClient: React.FC = () => {
         {!authenticatedPhone ? (
           <div className="max-w-md mx-auto my-12 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="text-center space-y-2">
-              <div className="inline-flex p-3 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 mb-1">
-                <Layers className="h-8 w-8" />
-              </div>
+              {branding.logoUrl ? (
+                <div className="inline-flex p-1.5 rounded-3xl bg-white/10 border border-indigo-500/30 shadow-xl mb-1">
+                  <img
+                    src={branding.logoUrl}
+                    alt={branding.brandName}
+                    className="h-16 w-16 rounded-2xl object-cover bg-white"
+                  />
+                </div>
+              ) : (
+                <div className="inline-flex p-3 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 mb-1">
+                  <Layers className="h-8 w-8" />
+                </div>
+              )}
               <h1 className="text-2xl font-black text-white tracking-tight">
-                Portal Mitra Produksi ARMEY
+                Portal Mitra Produksi {branding.brandName}
               </h1>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Akses lembar SPK digital, mockup HD, panduan ukuran, dan laporkan progres pengerjaan maklon Anda langsung ke workshop pusat.
@@ -356,7 +376,7 @@ export const PartnerPortalClient: React.FC = () => {
                     className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-hidden focus:border-indigo-500 font-mono"
                   />
                   <p className="text-[10px] text-slate-500">
-                    Masukkan nomor WhatsApp yang telah didaftarkan oleh tim ARMEY.
+                    Masukkan nomor WhatsApp yang telah didaftarkan oleh tim {branding.brandName}.
                   </p>
                 </div>
 
@@ -516,7 +536,7 @@ export const PartnerPortalClient: React.FC = () => {
                     </h3>
                     <p className="text-xs text-slate-500 max-w-sm mx-auto">
                       {activeTab === 'ACTIVE'
-                        ? 'Belum ada penugasan maklon baru dari workshop ARMEY untuk nomor WhatsApp ini.'
+                        ? `Belum ada penugasan maklon baru dari workshop ${branding.brandName} untuk nomor WhatsApp ini.`
                         : 'Belum ada riwayat pesanan yang telah selesai dan lolos QC.'}
                     </p>
                   </div>
@@ -576,7 +596,7 @@ export const PartnerPortalClient: React.FC = () => {
                                 )}
                                 {isAccepted && (
                                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                                    <CheckCircle2 className="h-3 w-3" /> Lolos QC ARMEY
+                                    <CheckCircle2 className="h-3 w-3" /> Lolos QC {branding.brandName}
                                   </span>
                                 )}
                               </div>
@@ -678,7 +698,7 @@ export const PartnerPortalClient: React.FC = () => {
                         Rekapitulasi Tagihan & Pencairan Ongkos Maklon
                       </h3>
                       <p className="text-xs text-slate-400">
-                        Daftar hak pembayaran atas pekerjaan yang telah diserahkan ke ARMEY CUSTOM.
+                        Daftar hak pembayaran atas pekerjaan yang telah diserahkan ke {branding.brandName}.
                       </p>
                     </div>
                   </div>
@@ -844,7 +864,7 @@ export const PartnerPortalClient: React.FC = () => {
             {/* Instruksi Khusus */}
             {selectedTaskView.orderInfo.notes && (
               <div className="p-3.5 rounded-2xl bg-amber-950/20 border border-amber-900/30 text-xs space-y-1">
-                <span className="font-bold text-amber-300 block">Catatan Instruksi dari ARMEY:</span>
+                <span className="font-bold text-amber-300 block">Catatan Instruksi dari {branding.brandName}:</span>
                 <p className="text-amber-100/90 leading-relaxed">
                   {selectedTaskView.orderInfo.notes}
                 </p>
@@ -917,7 +937,7 @@ export const PartnerPortalClient: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-300">Catatan Sampel untuk ARMEY</label>
+                <label className="text-xs font-bold text-slate-300">Catatan Sampel untuk {branding.brandName}</label>
                 <textarea
                   rows={2}
                   placeholder="Contoh: Sablon proofing 1 pcs sudah di-press, mohon dicek warna dan posisinya."

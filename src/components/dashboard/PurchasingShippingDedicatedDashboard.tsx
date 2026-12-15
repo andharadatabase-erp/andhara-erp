@@ -2084,7 +2084,7 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                         <option value="SiCepat Gokil">SiCepat Gokil</option>
                         <option value="Indah Logistik">Indah Logistik</option>
                         <option value="Lalamove / Deliveree">Lalamove / Deliveree</option>
-                        <option value="Ambil Sendiri">Ambil Sendiri di Pabrik</option>
+                        <option value="Ambil di Kantor CV. Andhara">Ambil di Kantor CV. Andhara</option>
                       </select>
                     </div>
 

@@ -343,8 +343,8 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
                 <p className="leading-relaxed text-slate-300">{searchError}</p>
                 <div className="pt-1 flex items-center gap-2">
                   <a
-                    href={`https://wa.me/6283173103143?text=${encodeURIComponent(
-                      `Halo Admin ARMEY Custom, saya mencari pesanan saya dengan nomor/kontak: ${inputQuery}, namun belum muncul di sistem tracking. Mohon bantuannya ya.`
+                    href={`https://wa.me/${(branding.whatsapp || branding.phone || '628122000001').replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(
+                      `Halo Admin ${branding.brandName}, saya mencari pesanan saya dengan nomor/kontak: ${inputQuery}, namun belum muncul di sistem tracking. Mohon bantuannya ya.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -406,7 +406,7 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
           {/* 4 PILAR TRANSPARANSI PRODUKSI ARMEY */}
           <div className="space-y-4 pt-4 border-t border-slate-900">
             <div className="text-center space-y-1">
-              <h3 className="text-base font-black text-white">Standar Estafet Produksi Workshop ARMEY</h3>
+              <h3 className="text-base font-black text-white">Standar Estafet Produksi Workshop {branding.brandName}</h3>
               <p className="text-xs text-slate-400">Setiap pesanan melewati 10 tahapan kontrol kualitas ketat</p>
             </div>
 

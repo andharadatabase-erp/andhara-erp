@@ -41,10 +41,10 @@ export interface SuratJalanRecord {
 const STORAGE_KEY = 'armey_surat_jalan_records';
 
 const DEFAULT_SENDER = {
-  nama: 'Bagian Logistik & Ekspedisi ARMEY',
-  perusahaan: 'PT ARMEY DIGITAMA NUSANTARA',
-  alamat: 'Jl. Cigending No. 45, Ujungberung, Kota Bandung, Jawa Barat 40611',
-  telepon: '0831-7310-3143 / 0821-2563-3154',
+  nama: 'Bagian Logistik & Ekspedisi CV. Andhara',
+  perusahaan: 'CV ANDHARA GROUP',
+  alamat: 'Kantor Pusat & Workshop CV ANDHARA GROUP, Kabupaten Cirebon, Jawa Barat',
+  telepon: '0812-2000-0001',
 };
 
 export function getDefaultSender() {

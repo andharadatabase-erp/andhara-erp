@@ -11,6 +11,7 @@ import {
 import { MockOrder } from '@/lib/mockData';
 import { buildClassifiedCustomers, CustomerSegmentKey, CUSTOMER_SEGMENTS } from '@/lib/customerSegmentHelper';
 import { createWhatsAppDirectLink } from '@/lib/whatsapp';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface CustomerBroadcastModalProps {
   isOpen: boolean;
@@ -32,7 +33,7 @@ const BROADCAST_TEMPLATES: BroadcastTemplate[] = [
     badge: 'Diskon 10%',
     text: `Halo {nama} dari {organisasi}! ✨
 
-Salam hangat dari ARMEY CUSTOM Konveksi. Kami sedang menghadirkan PROMO SPESIAL BULAN INI untuk pembuatan seragam custom, kemeja PDH/PDL, polo shirt, dan kaos komunitas:
+Salam hangat dari {brand} Konveksi. Kami sedang menghadirkan PROMO SPESIAL BULAN INI untuk pembuatan seragam custom, kemeja PDH/PDL, polo shirt, dan kaos komunitas:
 
 🎁 *DISKON UP TO 10% + CASHBACK PEMESANAN*
 🎁 *FREE DESAIN MOCKUP 3D EKSKLUSIF*
@@ -47,7 +48,7 @@ Apakah dalam waktu dekat ada rencana pembuatan seragam untuk teman-teman di {org
     badge: 'Kunci Antrean',
     text: `Halo {nama} ({organisasi})! 🙏
 
-Melanjutkan diskusi sebelumnya mengenai pesanan pakaian custom di ARMEY CUSTOM, saat ini antrean meja potong & jahit kami sudah mulai padat.
+Melanjutkan diskusi sebelumnya mengenai pesanan pakaian custom di {brand}, saat ini antrean meja potong & jahit kami sudah mulai padat.
 
 Untuk mengunci jadwal pengerjaan agar selesai tepat waktu dan tidak terkena lonjakan antrean, Kakak bisa amankan slot produksinya cukup dengan *DP 50%*.
 
@@ -59,7 +60,7 @@ Ada yang ingin disesuaikan kembali mengenai rincian ukuran atau penawarannya, Ka
     badge: 'Pelajar & Mahasiswa',
     text: `Halo {nama}! Salam untuk rekan-rekan di {organisasi} 🎓✨
 
-Ada kabar gembira dari ARMEY CUSTOM! Menyambut agenda kegiatan organisasi & kepengurusan baru, kami menyediakan *Paket Early Bird Spesial Seragam Organisasi / BEM / HIMA / OSIS*:
+Ada kabar gembira dari {brand}! Menyambut agenda kegiatan organisasi & kepengurusan baru, kami menyediakan *Paket Early Bird Spesial Seragam Organisasi / BEM / HIMA / OSIS*:
 
 ✅ Free Sample Kain & Katalog Warna Asli
 ✅ Bordir Komputer Tajima Presisi & Tajam
@@ -74,11 +75,11 @@ Yuk kunci jadwalnya sebelum antrean produksi penuh! Bisa tanya-tanya dulu yaa Ka
     badge: 'Siap Kirim',
     text: `Halo {nama} ({organisasi})! 🚚🎉
 
-Kabar gembira! Pesanan pakaian custom Anda di ARMEY CUSTOM telah selesai diproduksi, lolos uji Quality Control, dan sudah dipacking rapi siap serah terima.
+Kabar gembira! Pesanan pakaian custom Anda di {brand} telah selesai diproduksi, lolos uji Quality Control, dan sudah dipacking rapi siap serah terima.
 
 Mohon konfirmasi pelunasan sisa tagihan pesanan agar paket dapat segera diserahkan ke kurir ekspedisi pengiriman hari ini.
 
-Terima kasih banyak atas kerjasamanya bermitra dengan ARMEY CUSTOM! 🙏📦`,
+Terima kasih banyak atas kerjasamanya bermitra dengan {brand}! 🙏📦`,
   },
 ];
 
@@ -87,6 +88,7 @@ export const CustomerBroadcastModal: React.FC<CustomerBroadcastModalProps> = ({
   onClose,
   orders,
 }) => {
+  const branding = useCompanyBranding();
   const [selectedSegment, setSelectedSegment] = useState<CustomerSegmentKey>('ALL');
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>('promo_diskon');
   const [customText, setCustomText] = useState<string>('');
@@ -110,7 +112,10 @@ export const CustomerBroadcastModal: React.FC<CustomerBroadcastModalProps> = ({
     const raw = isCustomMode ? customText : activeTemplate.text;
     const finalName = customerName || 'Kakak';
     const finalOrg = orgName && orgName !== '-' ? orgName : 'Organisasi/Perusahaan Kakak';
-    return raw.replace(/\{nama\}/g, finalName).replace(/\{organisasi\}/g, finalOrg);
+    return raw
+      .replace(/\{nama\}/g, finalName)
+      .replace(/\{organisasi\}/g, finalOrg)
+      .replace(/\{brand\}/g, branding.brandName);
   };
 
   const handleSendWa = (phone: string, customerName: string, orgName: string) => {

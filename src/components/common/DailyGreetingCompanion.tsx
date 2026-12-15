@@ -15,10 +15,10 @@ interface DailyGreetingCompanionProps {
 
 const ARMEY_QUOTES = [
   'Baju rapi berawal dari pola yang presisi, rezeki lancar berawal dari hati yang ikhlas dan kopi yang cukup! Semangat berkarya!',
-  'Kualitas jahitan adalah cermin kejujuran workshop kita. Setiap helai benang membawa nama baik ARMEY CUSTOM.',
+  'Kualitas jahitan adalah cermin kejujuran workshop kita. Setiap helai benang membawa nama baik perusahaan.',
   'Presisi meja potong, ketajaman sablon, dan kerapian obras adalah standar emas kita untuk kepuasan pelanggan.',
   'Kerja kompak, komunikasi estafet lancar, target deadline tercapai dengan hasil memuaskan dan berkah.',
-  'Disiplin waktu dan ketelitian QC hari ini adalah fondasi kepercayaan ribuan instansi pada ARMEY CUSTOM.',
+  'Disiplin waktu dan ketelitian QC hari ini adalah fondasi kepercayaan ribuan instansi pada workshop kita.',
 ];
 
 export const DailyGreetingCompanion: React.FC<DailyGreetingCompanionProps> = ({ currentRole }) => {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   AlertTriangle,
   Clock,
@@ -258,6 +259,7 @@ const renderStageBadge = (stage: string, category?: string) => {
 };
 
 export default function ArmeyErpMainPage() {
+  const branding = useCompanyBranding();
   // Navigation & Role State
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [currentRole, setCurrentRole] = useState<UserRole>('owner');
@@ -1873,7 +1875,7 @@ export default function ArmeyErpMainPage() {
     if (typeof window !== 'undefined') {
       const url = `${window.location.origin}/pesan`;
       const msg = encodeURIComponent(
-        `Halo Kak! Silakan isi rincian pesanan konveksi Anda secara mandiri melalui link portal PT ARMEY DIGITAMA NUSANTARA berikut:\n\n🔗 ${url}\n\nSetelah diisi, estimasi harga dan Surat Perintah Kerja (SPK) akan terbit otomatis secara akurat. Terima kasih! 🙏`
+        `Halo Kak! Silakan isi rincian pesanan konveksi Anda secara mandiri melalui link portal ${branding.legalName} berikut:\n\n🔗 ${url}\n\nSetelah diisi, estimasi harga dan Surat Perintah Kerja (SPK) akan terbit otomatis secara akurat. Terima kasih! 🙏`
       );
       window.open(`https://wa.me/?text=${msg}`, '_blank');
     }
@@ -2075,7 +2077,7 @@ export default function ArmeyErpMainPage() {
         additionalUpdates?.spkApprovalStatus === 'APPROVED';
       if (!isAcc) {
         alert(
-          `⛔ ESTAFET TERKUNCI:\n\nSPK ${targetOrder?.spkNumber || orderId} (${targetOrder?.customerName || 'Konsumen'}) BELUM disetujui (ACC) oleh konsumen via link tracking!\n\nSesuai SOP ketat PT ARMEY DIGITAMA NUSANTARA, pesanan TIDAK DAPAT diteruskan ke tahap berikutnya sebelum konsumen melakukan persetujuan resmi melalui nomor WhatsApp terdaftar di halaman tracking.`
+          `⛔ ESTAFET TERKUNCI:\n\nSPK ${targetOrder?.spkNumber || orderId} (${targetOrder?.customerName || 'Konsumen'}) BELUM disetujui (ACC) oleh konsumen via link tracking!\n\nSesuai SOP ketat ${branding.legalName}, pesanan TIDAK DAPAT diteruskan ke tahap berikutnya sebelum konsumen melakukan persetujuan resmi melalui nomor WhatsApp terdaftar di halaman tracking.`
         );
         return;
       }
@@ -3741,7 +3743,7 @@ export default function ArmeyErpMainPage() {
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
                     Anda saat ini aktif sebagai <b>{currentEmployee?.fullName || currentRole}</b> dari <b>Divisi {currentRole.toUpperCase()}</b>.
-                    Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional PT ARMEY DIGITAMA NUSANTARA.
+                    Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional {branding.legalName}.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -6255,7 +6257,7 @@ export default function ArmeyErpMainPage() {
                     {editingBoronganRecord ? 'Edit Setoran Pcs Borongan' : 'Catat Setoran Jahit & Meja Potong'}
                   </h3>
                   <p className="text-[11px] text-slate-300">
-                    Sistem upah piece-rate sabtuan ARMEY CUSTOM
+                    Sistem upah piece-rate sabtuan {branding.brandName}
                   </p>
                 </div>
               </div>

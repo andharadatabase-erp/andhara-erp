@@ -1343,7 +1343,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       buttonType: finalButton,
       accessories: accessories.length > 0 ? accessories : undefined,
       orderSource,
-      salesPerson: salesPerson || (officialEmployees[0]?.fullName ? `${officialEmployees[0].fullName} (${officialEmployees[0].position || officialEmployees[0].division})` : 'Tim Sales ARMEY'),
+      salesPerson: salesPerson || (officialEmployees[0]?.fullName ? `${officialEmployees[0].fullName} (${officialEmployees[0].position || officialEmployees[0].division})` : `Tim Sales ${branding.brandName}`),
       voucherCode: appliedVoucher ? appliedVoucher.code : undefined,
       discountAmount: pricingWithDiscount.discountAmount > 0 ? pricingWithDiscount.discountAmount : undefined,
       primaryColorCode: primaryColorCode.trim() || undefined,
@@ -1588,7 +1588,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold mb-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Otomatis Terkoneksi ke Sistem ERP & Antrean Workshop ARMEY</span>
+                <span>Otomatis Terkoneksi ke Sistem ERP & Antrean Workshop {branding.brandName}</span>
               </div>
               <h3 className="text-xl font-black text-slate-900">
                 Pesanan {savedOrder.spkNumber} Berhasil Diterbitkan!
@@ -3841,7 +3841,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                     <div className="flex items-center gap-2">
                       <Tag className="h-4 w-4 text-purple-600" />
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                        Voucher Promo Resmi ARMEY
+                        Voucher Promo Resmi {branding.brandName}
                       </span>
                     </div>
                     <span className="text-[10px] text-slate-500 font-medium">
@@ -4317,7 +4317,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 {isSubmittingOrder ? (
                   <>
                     <RefreshCw className="h-4 w-4 animate-spin" />
-                    <span>Menghubungkan & Menyimpan ke ERP ARMEY...</span>
+                    <span>Menghubungkan & Menyimpan ke ERP {branding.brandName}...</span>
                   </>
                 ) : (
                   <span>Simpan Order & Generate Dokumen</span>

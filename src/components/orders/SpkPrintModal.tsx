@@ -26,6 +26,7 @@ import { SmartContrastImage } from '@/components/common/SmartContrastImage';
 import { OfficialKopSuratLogo } from '@/components/common/OfficialKopSuratLogo';
 import { QrCodeVector } from '@/components/common/QrCodeVector';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { getProductionFlowMeta } from '@/lib/productionFlowHelper';
 
 // Standar ukuran presisi workshop untuk logo & artwork jika tidak ditentukan eksplisit
 function getFormattedPlacementDimension(key: string, rawDim?: string, rawSize?: string): string {
@@ -547,6 +548,9 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
                         </p>
                         <p className="text-[9px] text-slate-500 truncate">
                           {item.sleeveType === 'LONG' ? 'Lengan Panjang' : 'Lengan Pendek'} • {item.cuttingType || order.cuttingType || 'Standar'}
+                        </p>
+                        <p className="text-[9px] font-bold text-indigo-700 truncate mt-0.5">
+                          Alur: {getProductionFlowMeta(order.productionFlow).shortLabel}
                         </p>
                       </div>
 

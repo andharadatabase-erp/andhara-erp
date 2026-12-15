@@ -52,6 +52,7 @@ import { TrackingPhotoUploadModal } from './TrackingPhotoUploadModal';
 import { QuotationPrintModal } from '@/components/orders/QuotationPrintModal';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { resolveProductionFlow } from '@/lib/productionFlowHelper';
 
 interface PublicTrackingViewProps {
   targetOrderId?: string;
@@ -876,19 +877,23 @@ export const PublicTrackingView: React.FC<PublicTrackingViewProps> = ({
     };
   }, [targetOrderId]);
 
-  // 10 Tahapan Estafet Workshop ARMEY CUSTOM
-  const stages: { key: WorkflowStage; label: string; desc: string; icon: any }[] = [
-    { key: 'WAITING_DP', label: 'Verifikasi DP 50%', desc: 'Penerbitan penawaran & pembayaran uang muka', icon: Clock },
-    { key: 'WAITING_DESIGN', label: 'Proses Desain Mockup', desc: 'Pembuatan pola visual grafis oleh tim desainer', icon: Sparkles },
-    { key: 'WAITING_PURCHASING', label: 'Pengadaan Bahan Baku', desc: 'Belanja kain premium, benang & aksesoris', icon: PackageCheck },
-    { key: 'CUTTING', label: 'Pemotongan Bahan (Cutting)', desc: 'Penumpukan & pemotongan kain presisi pola', icon: Scissors },
-    { key: 'APPLICATION', label: 'Sablon / Bordir Grafis', desc: 'Pencetakan grafis sablon DTF/plastisol atau bordir', icon: Paintbrush },
-    { key: 'SEWING', label: 'Penjahitan (Sewing)', desc: 'Perakitan komponen pakaian oleh penjahit senior', icon: Shirt },
-    { key: 'QC_PACKING', label: 'Quality Control & Packing', desc: 'Pembersihan sisa benang, steam uap & polybag', icon: PackageCheck },
-    { key: 'WAITING_FINAL_PAYMENT', label: 'Pelunasan Akhir (50%)', desc: 'Foto hasil jadi dikirimkan & pembayaran sisa', icon: Clock },
-    { key: 'WAITING_SHIPPING', label: 'Pengiriman & Resi', desc: 'Penyerahan paket ke armada ekspedisi/kargo', icon: Truck },
-    { key: 'COMPLETED', label: 'Pesanan Selesai', desc: 'Pakaian telah sampai dengan aman di tangan customer', icon: CheckCircle2 },
-  ];
+  // 10 Tahapan Estafet Workshop (Dinamis sesuai 2 opsi alur pasca-potong)
+  const stages: { key: WorkflowStage; label: string; desc: string; icon: any }[] = useMemo(() => {
+    const isCuttingToSewing = resolveProductionFlow(order) === 'CUTTING_TO_SEWING';
+    const appStage = { key: 'APPLICATION' as WorkflowStage, label: 'Sablon / Bordir Grafis', desc: 'Pencetakan grafis sablon DTF/plastisol atau bordir', icon: Paintbrush };
+    const sewStage = { key: 'SEWING' as WorkflowStage, label: 'Penjahitan (Sewing)', desc: 'Perakitan komponen pakaian oleh penjahit senior', icon: Shirt };
+    return [
+      { key: 'WAITING_DP', label: 'Verifikasi DP 50%', desc: 'Penerbitan penawaran & pembayaran uang muka', icon: Clock },
+      { key: 'WAITING_DESIGN', label: 'Proses Desain Mockup', desc: 'Pembuatan pola visual grafis oleh tim desainer', icon: Sparkles },
+      { key: 'WAITING_PURCHASING', label: 'Pengadaan Bahan Baku', desc: 'Belanja kain premium, benang & aksesoris', icon: PackageCheck },
+      { key: 'CUTTING', label: 'Pemotongan Bahan (Cutting)', desc: 'Penumpukan & pemotongan kain presisi pola', icon: Scissors },
+      ...(isCuttingToSewing ? [sewStage] : [appStage, sewStage]),
+      { key: 'QC_PACKING', label: 'Quality Control & Packing', desc: 'Pembersihan sisa benang, steam uap & polybag', icon: PackageCheck },
+      { key: 'WAITING_FINAL_PAYMENT', label: 'Pelunasan Akhir (50%)', desc: 'Foto hasil jadi dikirimkan & pembayaran sisa', icon: Clock },
+      { key: 'WAITING_SHIPPING', label: 'Pengiriman & Resi', desc: 'Penyerahan paket ke armada ekspedisi/kargo', icon: Truck },
+      { key: 'COMPLETED', label: 'Pesanan Selesai', desc: 'Pakaian telah sampai dengan aman di tangan customer', icon: CheckCircle2 },
+    ];
+  }, [order?.productionFlow]);
 
   // Keterangan resmi saat tahapan telah selesai dengan waktu bukti pengerjaan
   const STAGE_COMPLETION_LABELS: Record<string, string> = {
@@ -916,7 +921,7 @@ export const PublicTrackingView: React.FC<PublicTrackingViewProps> = ({
     const idx = stages.findIndex((s) => s.key === status);
     if (idx !== -1) return idx;
     return RELAY_STAGE_ORDER_MAP[status] ?? 0;
-  }, [order?.productionStatus]);
+  }, [order?.productionStatus, stages]);
 
   // Kumpulkan semua foto bukti pengerjaan workshop (DB, mock, dan local overrides) secara realtime
   // Filter foto yang gagal dimuat (404 / broken) secara real-time agar tidak pernah menampilkan kotak rusak

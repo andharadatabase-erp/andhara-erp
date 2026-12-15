@@ -62,6 +62,7 @@ import { compressImageClient } from '@/lib/imageCompression';
 import { uploadDataUrlToServer, uploadFileToServer } from '@/lib/uploadService';
 import { getProductionCategory, PERCETAKAN_STATIONS, getPercetakanStationIndex } from '@/lib/productCategory';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { getNextProductionStageInfo, resolveProductionFlow } from '@/lib/productionFlowHelper';
 
 const WORKSHOP_STAGES_BEYOND_DESIGN: WorkflowStage[] = [
   'WAITING_PURCHASING', 'CUTTING', 'APPLICATION', 'SEWING', 'QC_PACKING', 
@@ -290,11 +291,25 @@ export const RELAY_STATIONS: RelayStationConfig[] = [
  * Resolver Stasiun: Memetakan status workflow ke Stasiun Meja Kerja Pabrik
  * Stage WAITING_APPROVAL (Menunggu ACC Konsumen) secara fisik & sistem adalah bagian dari Stasiun 02 (Desain Grafis & ACC)
  */
-export function getStationForStage(stage: WorkflowStage | string): RelayStationConfig {
-  if (stage === 'WAITING_APPROVAL') {
-    return RELAY_STATIONS.find((s) => s.key === 'WAITING_DESIGN') || RELAY_STATIONS[1];
+export function getStationForStage(stage: WorkflowStage | string, order?: MockOrder | null): RelayStationConfig {
+  const base =
+    stage === 'WAITING_APPROVAL'
+      ? RELAY_STATIONS.find((s) => s.key === 'WAITING_DESIGN') || RELAY_STATIONS[1]
+      : RELAY_STATIONS.find((s) => s.key === stage) || RELAY_STATIONS[0];
+
+  if (order && (base.key === 'CUTTING' || base.key === 'SEWING' || base.key === 'APPLICATION')) {
+    const dyn = getNextProductionStageInfo(order, base.key);
+    if (dyn && dyn.nextKey) {
+      return {
+        ...base,
+        nextKey: dyn.nextKey,
+        nextDeptName: dyn.nextDeptName,
+        actionLabel: dyn.actionLabel,
+        nextNotice: dyn.nextNotice,
+      };
+    }
   }
-  return RELAY_STATIONS.find((s) => s.key === stage) || RELAY_STATIONS[0];
+  return base;
 }
 
 /**
@@ -746,7 +761,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
 
   // Eksekusi Serah Terima Estafet dengan Gate Check (Syarat Wajib Foto untuk Semua Role)
   const handlePassBaton = (order: MockOrder) => {
-    const currentConfig = getStationForStage(order.productionStatus);
+    const currentConfig = getStationForStage(order.productionStatus, order);
     if (!currentConfig) return;
 
     // 0. Validasi Wewenang Divisi (Alur Wajib Berurutan)
@@ -2267,7 +2282,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
               const isPercetakanOrder = getProductionCategory(order) === 'PERCETAKAN';
               const percetakanIdx = getPercetakanStationIndex(order.productionStatus);
               const percetakanConfig = PERCETAKAN_STATIONS[percetakanIdx] || PERCETAKAN_STATIONS[0];
-              const currentStation = getStationForStage(order.productionStatus);
+              const currentStation = getStationForStage(order.productionStatus, order);
               const isMine = isMyRoleResponsible(order.productionStatus);
               const Icon = isPercetakanOrder ? percetakanConfig.icon : currentStation.icon;
               const items = getOrderItems(order);
@@ -3942,12 +3957,12 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
           onClose={() => setCuttingModalTarget(null)}
           order={cuttingModalTarget}
           inventory={internalInventory}
-          onSuccess={(notice, photoUrl) => {
+          onSuccess={(notice, photoUrl, selectedFlow) => {
             const ord = cuttingModalTarget;
             setCuttingModalTarget(null);
             if (ord) {
-              const currentConfig = getStationForStage(ord.productionStatus);
-              const nextStage = currentConfig?.nextKey || 'APPLICATION';
+              const effectiveFlow = selectedFlow || resolveProductionFlow(ord);
+              const nextStage: WorkflowStage = effectiveFlow === 'CUTTING_TO_SEWING' ? 'SEWING' : 'APPLICATION';
               const photos: ProductionPhotoProof[] = photoUrl ? [{
                 id: `proof-${Date.now()}`,
                 stage: 'CUTTING',
@@ -3963,6 +3978,7 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                 isCustomerAcc: true,
                 spkApprovalStatus: 'APPROVED',
                 designStatus: 'APPROVED',
+                productionFlow: effectiveFlow,
               });
               loadInv();
             }

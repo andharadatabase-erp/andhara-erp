@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 import { initialOrders, MockOrder } from '@/lib/mockData';
-import { WorkflowStage } from '@/lib/types';
+import { WorkflowStage, ProductionFlowType } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { createWhatsAppDirectLink, WhatsAppTemplates } from '@/lib/whatsapp';
 import { SpkPrintModal } from '@/components/orders/SpkPrintModal';
@@ -30,8 +30,9 @@ import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 const TODAY_STR = '2026-09-19';
 
-// Kalkulasi persentase dan label alur kerja
-function getStageProgress(stage: WorkflowStage): { percent: number; label: string; color: string } {
+// Kalkulasi persentase dan label alur kerja (mendukung 2 opsi alur pasca-potong)
+function getStageProgress(stage: WorkflowStage, productionFlow?: ProductionFlowType): { percent: number; label: string; color: string } {
+  const isCuttingToSewing = productionFlow === 'CUTTING_TO_SEWING';
   switch (stage) {
     case 'WAITING_DP':
       return { percent: 10, label: 'Menunggu DP 50%', color: 'from-amber-500 to-orange-500' };
@@ -46,7 +47,7 @@ function getStageProgress(stage: WorkflowStage): { percent: number; label: strin
     case 'APPLICATION':
       return { percent: 68, label: 'Sablon & Bordir Komputer', color: 'from-indigo-500 to-pink-500' };
     case 'SEWING':
-      return { percent: 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
+      return { percent: isCuttingToSewing ? 75 : 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
     case 'QC_PACKING':
       return { percent: 90, label: 'QC, Steam & Packing', color: 'from-amber-600 to-emerald-600' };
     case 'WAITING_FINAL_PAYMENT':
@@ -364,7 +365,7 @@ export default function LatestProjectsPage() {
         ) : viewMode === 'GRID' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredOrders.map((order) => {
-              const stage = getStageProgress(order.productionStatus);
+              const stage = getStageProgress(order.productionStatus, order.productionFlow);
               const isOverdue = order.deadline < TODAY_STR && order.productionStatus !== 'COMPLETED';
 
               return (
@@ -529,7 +530,7 @@ export default function LatestProjectsPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredOrders.map((order) => {
-                    const stage = getStageProgress(order.productionStatus);
+                    const stage = getStageProgress(order.productionStatus, order.productionFlow);
                     const isOverdue = order.deadline < TODAY_STR && order.productionStatus !== 'COMPLETED';
 
                     return (

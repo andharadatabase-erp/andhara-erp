@@ -41,6 +41,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar, ActiveTab } from '@/components/layout/Sidebar';
 import { KanbanBoard } from '@/components/production/KanbanBoard';
 import { DepartmentRelayPipeline, RELAY_STAGE_ORDER_MAP } from '@/components/workflow/DepartmentRelayPipeline';
+import { getStageIndexForOrder } from '@/lib/productionFlowHelper';
 import { DepartmentActionCommandCenter } from '@/components/workflow/DepartmentActionCommandCenter';
 import {
   calculateEmployeeCommissionForOrders,
@@ -1005,10 +1006,11 @@ export default function ArmeyErpMainPage() {
               const ovMap = JSON.parse(overridesRaw);
               let changed = false;
               cleanDbOrders.forEach((so) => {
-                const serverStageIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
                 const ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
+                const flowOrder = { productionFlow: ovEntry?.productionFlow || so.productionFlow };
+                const serverStageIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
                 if (ovEntry) {
-                  const ovStageIdx = ovEntry.productionStatus ? (RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1) : -1;
+                  const ovStageIdx = ovEntry.productionStatus ? getStageIndexForOrder(flowOrder, ovEntry.productionStatus) : -1;
 
                   // Bersihkan override jika pesanan sudah di-ACC konsumen tetapi override masih tertinggal di WAITING_APPROVAL
                   const isAcc = Boolean(so.isCustomerAcc || ovEntry.isCustomerAcc || so.spkApprovedAt || ovEntry.spkApprovedAt);
@@ -1070,8 +1072,9 @@ export default function ArmeyErpMainPage() {
             };
 
             if (prevOrder) {
-              const prevIdx = RELAY_STAGE_ORDER_MAP[prevOrder.productionStatus] ?? 0;
-              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const flowOrder = { productionFlow: prevOrder.productionFlow || so.productionFlow };
+              const prevIdx = getStageIndexForOrder(flowOrder, prevOrder.productionStatus);
+              const serverIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
               const isExplicitRevision = prevOrder.designStatus === 'REVISION' || prevOrder.spkApprovalStatus === 'REVISION_REQUESTED';
               const prevAdvanceTime = (prevOrder as any)._localAdvanceTime || 0;
 
@@ -1104,8 +1107,9 @@ export default function ArmeyErpMainPage() {
             // Cek juga apakah localStorage armey_orders_status_override memiliki tahapan yang lebih maju
             // HANYA jika baru saja disimpan (< 15 detik) untuk mencegah looping maju-mundur status
             if (ovEntry && ovEntry.productionStatus) {
-              const ovIdx = RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1;
-              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const flowOrder = { productionFlow: ovEntry.productionFlow || so.productionFlow };
+              const ovIdx = getStageIndexForOrder(flowOrder, ovEntry.productionStatus);
+              const serverIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
               const ovSavedAt = ovEntry._savedAt || 0;
               const isRecentOverride = ovSavedAt > 0 && (Date.now() - ovSavedAt < 15000);
               if (ovIdx > serverIdx && ovEntry.designStatus !== 'REVISION' && isRecentOverride) {

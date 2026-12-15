@@ -24,6 +24,7 @@ import {
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, UserRole, ProductionPhotoProof } from '@/lib/types';
 import { resolveAllOrderPhotos } from '@/lib/trackingPhotoUtils';
+import { resolveProductionFlow, getProductionFlowMeta } from '@/lib/productionFlowHelper';
 import { ImageLightboxModal, LightboxPhoto } from '@/components/common/ImageLightboxModal';
 
 export interface WorkshopTimelineViewProps {
@@ -149,18 +150,25 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<LightboxPhoto | null>(null);
 
+  const orderedStages = useMemo(() => {
+    if (resolveProductionFlow(order) !== 'CUTTING_TO_SEWING') {
+      return WORKSHOP_10_STAGES;
+    }
+    return WORKSHOP_10_STAGES.filter((s) => s.key !== 'APPLICATION');
+  }, [order?.productionFlow]);
+
   const currentStageIndex = useMemo(() => {
     if (!order) return 0;
     const status = order.productionStatus;
     if (status === 'WAITING_APPROVAL') {
-      const designIdx = WORKSHOP_10_STAGES.findIndex((s) => s.key === 'WAITING_DESIGN');
+      const designIdx = orderedStages.findIndex((s) => s.key === 'WAITING_DESIGN');
       return designIdx !== -1 ? designIdx : 1;
     }
-    const idx = WORKSHOP_10_STAGES.findIndex((s) => s.key === status);
+    const idx = orderedStages.findIndex((s) => s.key === status);
     if (idx !== -1) return idx;
     const isDpPaid = order.paymentStatus === 'DP_PAID' || order.paymentStatus === 'PAID' || (order.dpAmount || 0) > 0;
     return isDpPaid ? 1 : 0;
-  }, [order?.productionStatus, order?.paymentStatus, order?.dpAmount]);
+  }, [order?.productionStatus, order?.paymentStatus, order?.dpAmount, orderedStages]);
 
   const allOrderPhotos = useMemo(() => {
     return resolveAllOrderPhotos(order);
@@ -190,7 +198,7 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
     }
   };
 
-  const currentStageConfig = WORKSHOP_10_STAGES[currentStageIndex] || WORKSHOP_10_STAGES[0];
+  const currentStageConfig = orderedStages[currentStageIndex] || orderedStages[0];
 
   return (
     <div className="space-y-6">
@@ -239,6 +247,9 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
                   Aplikasi: <b className="text-purple-300">{order.applicationType}</b>
                 </span>
               )}
+              <span className="bg-indigo-950/80 border border-indigo-500/30 px-2.5 py-0.5 rounded-md font-semibold text-indigo-200">
+                Alur: {getProductionFlowMeta(order.productionFlow).shortLabel}
+              </span>
             </div>
           </div>
 
@@ -328,7 +339,7 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
 
         {/* List Vertikal 10 Tahapan */}
         <div className="relative pl-6 sm:pl-8 space-y-7 border-l-2 border-slate-800">
-          {WORKSHOP_10_STAGES.map((stg, idx) => {
+          {orderedStages.map((stg, idx) => {
             const isDpDone = stg.key === 'WAITING_DP' && (
               order.paymentStatus === 'DP_PAID' || 
               order.paymentStatus === 'PAID' || 
@@ -515,7 +526,7 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
                         Divisi Penanggung Jawab: <b className="text-white">{stg.deptName}</b>
                       </span>
                       {(() => {
-                        const nextStageObj = WORKSHOP_10_STAGES[idx + 1];
+                        const nextStageObj = orderedStages[idx + 1];
                         if (!nextStageObj) return null;
                         const canOper = ['owner', 'admin'].includes(currentRole) || stg.responsibleRoles.includes(currentRole);
 

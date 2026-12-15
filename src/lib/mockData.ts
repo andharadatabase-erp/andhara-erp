@@ -1,5 +1,6 @@
 import { 
   WorkflowStage, 
+  ProductionFlowType, 
   ProductionPhotoProof, 
   ShippingPaymentMethod, 
   CourierOption, 
@@ -33,6 +34,7 @@ export interface MockOrder {
   paymentStatus: 'UNPAID' | 'DP_PAID' | 'PAID';
   payments?: OrderPaymentRecord[];
   productionStatus: WorkflowStage;
+  productionFlow?: ProductionFlowType;
   designStatus: 'DRAFT' | 'WAITING_APPROVAL' | 'APPROVED' | 'REVISION';
   mockupUrl?: string;
   deadline: string;

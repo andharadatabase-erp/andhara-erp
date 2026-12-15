@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getOrderById, updateOrder, deleteOrder, RELAY_STAGE_ORDER_MAP } from '@/lib/dbClient';
+import { getStageIndexForOrder } from '@/lib/productionFlowHelper';
 import { getProductionCategory } from '@/lib/productCategory';
 import { checkServerAuth, createUnauthorizedResponse } from '@/lib/serverAuthGuard';
 
@@ -135,22 +136,9 @@ export async function PATCH(
           'WAITING_PURCHASING', 'CUTTING', 'APPLICATION', 'SEWING', 'QC_PACKING', 'WAITING_FINAL_PAYMENT', 'WAITING_SHIPPING', 'COMPLETED'
         ];
 
-        const RELAY_STAGE_ORDER_MAP: Record<string, number> = {
-          'WAITING_DP': 0,
-          'WAITING_DESIGN': 1,
-          'WAITING_APPROVAL': 2,
-          'WAITING_PURCHASING': 3,
-          'CUTTING': 4,
-          'APPLICATION': 5,
-          'SEWING': 6,
-          'QC_PACKING': 7,
-          'WAITING_FINAL_PAYMENT': 8,
-          'WAITING_SHIPPING': 9,
-          'COMPLETED': 10,
-        };
-
-        const existingStageIdx = RELAY_STAGE_ORDER_MAP[existing.productionStatus] ?? -1;
-        const newStageIdx = updates.productionStatus ? (RELAY_STAGE_ORDER_MAP[updates.productionStatus] ?? -1) : -1;
+        const effectiveFlowOrder = { productionFlow: updates.productionFlow || existing.productionFlow };
+        const existingStageIdx = getStageIndexForOrder(effectiveFlowOrder, existing.productionStatus);
+        const newStageIdx = updates.productionStatus ? getStageIndexForOrder(effectiveFlowOrder, updates.productionStatus) : -1;
         const isRevision = existing.designStatus === 'REVISION' || existing.spkApprovalStatus === 'REVISION_REQUESTED' || updates.designStatus === 'REVISION' || updates.spkApprovalStatus === 'REVISION_REQUESTED';
 
         // GUARD ANTI-REGRESI MONOTONIK API: Cegah kemunduran status produksi jika bukan revisi resmi

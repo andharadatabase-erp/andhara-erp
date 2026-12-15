@@ -16,6 +16,7 @@ import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage, ProductionPhotoProof, WORKSHOP_STAGES_BEYOND_DESIGN } from '@/lib/types';
 import { getProductionCategory } from '@/lib/productCategory';
 import { broadcastRealtimeUpdate } from '@/lib/realtimeHub';
+import { getStageIndexForOrder, getStageOrderForOrder } from '@/lib/productionFlowHelper';
 
 export async function fetchOrders(): Promise<MockOrder[]> {
   try {
@@ -126,9 +127,10 @@ export async function updateOrderStatus(
       }
     }
 
-    // GUARD 3: Anti-Regresi Monotonik (Mencegah kemunduran tahapan alur estafet bengkel)
-    const existingIdx = RELAY_STAGE_ORDER_MAP[existing.productionStatus] ?? -1;
-    const nextIdx = RELAY_STAGE_ORDER_MAP[nextStage] ?? -1;
+    // GUARD 3: Anti-Regresi Monotonik (Mencegah kemunduran tahapan alur estafet bengkel, mendukung 2 opsi alur pasca-potong)
+    const effectiveFlowOrder = { productionFlow: (additionalUpdates as any)?.productionFlow || existing.productionFlow };
+    const existingIdx = getStageIndexForOrder(effectiveFlowOrder, existing.productionStatus);
+    const nextIdx = getStageIndexForOrder(effectiveFlowOrder, nextStage);
     const isExplicitRevision = existing.designStatus === 'REVISION' || 
                                existing.spkApprovalStatus === 'REVISION_REQUESTED' ||
                                additionalUpdates?.designStatus === 'REVISION' ||
@@ -614,20 +616,8 @@ export async function rollbackOrderStageAction(params: {
     const formattedTimestamp = `${now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}, ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
     const actor = params.rolledBackBy || 'Owner (Ardiansyah Saputra, S.E)';
 
-    // Urutan hierarki stage estafet
-    const STAGE_ORDER: WorkflowStage[] = [
-      'WAITING_DP',
-      'WAITING_DESIGN',
-      'WAITING_APPROVAL',
-      'WAITING_PURCHASING',
-      'CUTTING',
-      'APPLICATION',
-      'SEWING',
-      'QC_PACKING',
-      'WAITING_FINAL_PAYMENT',
-      'WAITING_SHIPPING',
-      'COMPLETED'
-    ];
+    // Urutan hierarki stage estafet (dinamis sesuai productionFlow order)
+    const STAGE_ORDER: WorkflowStage[] = getStageOrderForOrder(targetOrder);
 
     const currentIdx = STAGE_ORDER.indexOf(currentStage);
     const targetIdx = STAGE_ORDER.indexOf(targetStage);

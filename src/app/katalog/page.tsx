@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { WebsiteQuickEstimatorModal } from '@/components/pricing/WebsiteQuickEstimatorModal';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { getStoredMasterData } from '@/lib/masterDataService';
 import {
   getStoredProductTypes,
   saveStoredProductTypes,
@@ -2734,12 +2735,27 @@ function KatalogContent() {
             </div>
 
             {/* Standar Size Chart Ukuran Busana */}
-            {selectedApparelModal.sizeChart && selectedApparelModal.sizeChart.length > 0 && (
+            {(() => {
+              let effectiveSizeChart = selectedApparelModal.sizeChart || [];
+              if (typeof window !== 'undefined') {
+                try {
+                  const masterProds = getStoredMasterData().products || [];
+                  const targetName = (selectedApparelModal.name || '').toLowerCase().trim();
+                  const foundMaster =
+                    masterProds.find((mp) => mp.name.toLowerCase().trim() === targetName && mp.sizeChart && mp.sizeChart.length > 0) ||
+                    masterProds.find((mp) => mp.id === selectedApparelModal.id && mp.sizeChart && mp.sizeChart.length > 0);
+                  if (foundMaster?.sizeChart && foundMaster.sizeChart.length > 0) {
+                    effectiveSizeChart = foundMaster.sizeChart;
+                  }
+                } catch {}
+              }
+              if (effectiveSizeChart.length === 0) return null;
+              return (
               <div className="mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                     <Shirt className="h-4 w-4 text-indigo-400" />
-                    Panduan Ukuran (Size Chart Standar Konveksi ARMEY):
+                    Panduan Ukuran (Size Chart Standar {branding.brandName}):
                   </h4>
                   <span className="text-[10px] text-slate-500 font-semibold">Satuan: Centimeter (cm)</span>
                 </div>
@@ -2755,7 +2771,7 @@ function KatalogContent() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/60 font-mono text-slate-300">
-                      {selectedApparelModal.sizeChart.slice(0, 6).map((sc, scIdx) => (
+                      {effectiveSizeChart.filter((sc) => sc.size.toLowerCase() !== 'custom').slice(0, 8).map((sc, scIdx) => (
                         <tr key={scIdx} className="hover:bg-slate-900/40">
                           <td className="px-2.5 py-1 font-bold text-indigo-400">{sc.size}</td>
                           <td className="px-2.5 py-1">{sc.chestWidthCm ? `${sc.chestWidthCm} cm` : '-'}</td>
@@ -2768,10 +2784,11 @@ function KatalogContent() {
                   </table>
                 </div>
                 <p className="text-[10px] text-slate-500 italic">
-                  *Tersedia juga ukuran jumbo (3XL s/d 7XL) & ukuran custom tailor sesuai permintaan khusus pemesan.
+                  *Tersedia juga ukuran jumbo &amp; ukuran custom tailor sesuai permintaan khusus pemesan.
                 </p>
               </div>
-            )}
+              );
+            })()}
 
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
               <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">

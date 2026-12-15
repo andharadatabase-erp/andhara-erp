@@ -27,6 +27,7 @@ import { OfficialKopSuratLogo } from '@/components/common/OfficialKopSuratLogo';
 import { QrCodeVector } from '@/components/common/QrCodeVector';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import { getProductionFlowMeta } from '@/lib/productionFlowHelper';
+import { getStoredMasterData } from '@/lib/masterDataService';
 
 // Standar ukuran presisi workshop untuk logo & artwork jika tidak ditentukan eksplisit
 function getFormattedPlacementDimension(key: string, rawDim?: string, rawSize?: string): string {
@@ -54,8 +55,36 @@ function getFormattedPlacementDimension(key: string, rawDim?: string, rawSize?: 
 }
 
 // Standar acuan pola ukuran (Lebar Dada x Panjang Badan) per kategori produk
+// Prioritas 1: Membaca Size Chart resmi yang tersimpan di Master Data Produk
 function getSizeChartData(productType?: string) {
-  const p = (productType || '').toLowerCase();
+  const p = (productType || '').toLowerCase().trim();
+  if (typeof window !== 'undefined' && p) {
+    try {
+      const masterProducts = getStoredMasterData().products || [];
+      const matched =
+        masterProducts.find((mp) => mp.name.toLowerCase().trim() === p && mp.sizeChart && mp.sizeChart.length > 0) ||
+        masterProducts.find((mp) => {
+          const mpLower = mp.name.toLowerCase().trim();
+          return (mpLower.includes(p) || p.includes(mpLower)) && mp.sizeChart && mp.sizeChart.length > 0;
+        }) ||
+        masterProducts.find((mp) => mp.categoryId === 'KONVEKSI' && mp.sizeChart && mp.sizeChart.length > 0);
+
+      if (matched && matched.sizeChart && matched.sizeChart.length > 0) {
+        const numericRows = matched.sizeChart.filter(
+          (sc) => sc.size && sc.size.toLowerCase() !== 'custom' && (sc.chestWidthCm > 0 || sc.bodyLengthCm > 0)
+        );
+        if (numericRows.length > 0) {
+          return {
+            category: matched.name,
+            headers: ['Ukuran', ...numericRows.map((r) => r.size)],
+            ld: ['Lebar Dada (cm)', ...numericRows.map((r) => (r.chestWidthCm ? String(r.chestWidthCm) : '-'))],
+            pb: ['Panjang Badan (cm)', ...numericRows.map((r) => (r.bodyLengthCm ? String(r.bodyLengthCm) : '-'))],
+          };
+        }
+      }
+    } catch {}
+  }
+
   if (p.includes('kaos') || p.includes('t-shirt') || p.includes('tshirt')) {
     return {
       category: 'Kaos / T-Shirt Distro',

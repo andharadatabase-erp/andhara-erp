@@ -6718,28 +6718,35 @@ export default function ArmeyErpMainPage() {
       />
 
       {/* MOBILE BOTTOM NAVIGATION BAR (KHUSUS HP / SMARTPHONE) */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-lg select-none print:hidden">
+      <nav
+        className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1.5 pt-1.5 flex items-center justify-around gap-0.5 shadow-lg select-none print:hidden"
+        style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))' }}
+      >
         <button
           type="button"
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-            }`}
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors cursor-pointer ${
+            activeTab === 'dashboard' ? 'text-indigo-600 bg-indigo-50/70 font-bold' : 'text-slate-500 hover:text-slate-900'
+          }`}
         >
-          <LayoutDashboard className="h-4 w-4" />
-          <span className="text-[10px]">Ringkasan</span>
+          <LayoutDashboard className="h-4 w-4 shrink-0" />
+          <span className="text-[10px] leading-tight truncate max-w-full">Beranda</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('relay')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-            }`}
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors relative cursor-pointer ${
+            activeTab === 'relay' ? 'text-indigo-600 bg-indigo-50/70 font-bold' : 'text-slate-500 hover:text-slate-900'
+          }`}
         >
-          <GitMerge className="h-4 w-4" />
-          <span className="text-[10px]">Estafet</span>
-          {currentRolePendingTasks > 0 && (
-            <span className="absolute top-0 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-          )}
+          <div className="relative">
+            <GitMerge className="h-4 w-4 shrink-0" />
+            {currentRolePendingTasks > 0 && (
+              <span className="absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
+            )}
+          </div>
+          <span className="text-[10px] leading-tight truncate max-w-full">Estafet</span>
         </button>
 
         {/* SHOP-FLOOR QR SCANNER TOMBOL KHUSUS HP */}
@@ -6749,21 +6756,21 @@ export default function ArmeyErpMainPage() {
             setBarcodeTargetOrderId(undefined);
             setIsBarcodeModalOpen(true);
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer active:scale-95"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer active:scale-95"
           title="Scan QR SPK Shop-Floor (Kamera HP Operator)"
         >
-          <Scan className="h-4 w-4 text-indigo-600" />
-          <span className="text-[10px] font-bold text-indigo-700">Scan SPK</span>
+          <Scan className="h-4 w-4 text-indigo-600 shrink-0" />
+          <span className="text-[10px] leading-tight font-bold text-indigo-700 truncate max-w-full">Scan</span>
         </button>
 
         <button
           type="button"
           onClick={() => setIsAttendanceModalOpen(true)}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer active:scale-95"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer active:scale-95"
           title="Absen Vermuk (Verifikasi Muka & GPS Karyawan Seluruh Divisi)"
         >
-          <Camera className="h-4 w-4 text-emerald-600" />
-          <span className="text-[10px] font-bold text-emerald-700">Absen</span>
+          <Camera className="h-4 w-4 text-emerald-600 shrink-0" />
+          <span className="text-[10px] leading-tight font-bold text-emerald-700 truncate max-w-full">Absen</span>
         </button>
 
         {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
@@ -6772,10 +6779,10 @@ export default function ArmeyErpMainPage() {
             onClick={() => {
               if (unifiedOrders.length > 0) setSelectedShippingOrder(unifiedOrders[0]);
             }}
-            className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <Truck className="h-4 w-4" />
-            <span className="text-[10px]">Resi</span>
+            <Truck className="h-4 w-4 shrink-0" />
+            <span className="text-[10px] leading-tight truncate max-w-full">Resi</span>
           </button>
         )}
 
@@ -6786,10 +6793,10 @@ export default function ArmeyErpMainPage() {
             e.stopPropagation();
             setIsMobileSidebarOpen(true);
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
         >
-          <Menu className="h-4 w-4" />
-          <span className="text-[10px]">Menu</span>
+          <Menu className="h-4 w-4 shrink-0" />
+          <span className="text-[10px] leading-tight truncate max-w-full">Menu</span>
         </button>
       </nav>
     </div>

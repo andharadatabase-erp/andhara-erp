@@ -178,20 +178,22 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* HEADER UTAMA TRACKING */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-6 py-3 shadow-xl">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xl">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
-            <Link href="/katalog" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <Link href="/katalog" className="flex items-center gap-2 hover:opacity-90 transition-opacity min-w-0">
               <ArmeyAppLogo size="sm" showBadge={false} />
-              <div>
-                <h1 className="text-sm font-black tracking-tight text-white leading-tight flex items-center gap-1.5">
-                  ARMEY <span className="text-amber-400">CUSTOM</span>
-                  <span className="hidden sm:inline-flex px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-[9px] text-indigo-300 font-bold uppercase border border-indigo-500/30">
+              <div className="min-w-0">
+                <h1 className="text-sm font-black tracking-tight text-white leading-tight flex items-center gap-1.5 truncate">
+                  <span className="truncate">
+                    ARMEY <span className="text-amber-400">CUSTOM</span>
+                  </span>
+                  <span className="hidden sm:inline-flex shrink-0 px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-[9px] text-indigo-300 font-bold uppercase border border-indigo-500/30">
                     Live Tracking
                   </span>
                 </h1>
-                <p className="text-[10px] text-slate-400">Portal Pelacakan Produksi & Ekspedisi Resmi</p>
+                <p className="text-[10px] text-slate-400 truncate">Portal Pelacakan Produksi & Ekspedisi Resmi</p>
               </div>
             </Link>
           </div>
@@ -220,12 +222,13 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
           )}
 
           {/* Navigasi Katalog & Kontak */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/katalog"
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs whitespace-nowrap shrink-0"
             >
-              Katalog Produk
+              <span className="sm:hidden">Katalog</span>
+              <span className="hidden sm:inline">Katalog Produk</span>
             </Link>
 
             <a

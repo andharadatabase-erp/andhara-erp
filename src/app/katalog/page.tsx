@@ -938,73 +938,75 @@ function KatalogContent() {
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* HEADER UTAMA DENGAN ANIMASI TEKS GRADIENT ARMEY CUSTOM */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 py-3.5 shadow-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3.5 shadow-xl">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand & Tombol Kembali */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <Link
               href="/"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs shrink-0"
               title="Kembali ke Dashboard ERP"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-indigo-400" />
-              <span className="hidden sm:inline">Dashboard ERP</span>
+              <ArrowLeft className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Dashboard ERP</span>
             </Link>
 
-            <div className="h-5 w-px bg-slate-800 hidden sm:block" />
+            <div className="h-5 w-px bg-slate-800 hidden sm:block shrink-0" />
 
-            <div className="flex items-center gap-2">
-              <span className="brand-gradient-text text-lg sm:text-xl font-black tracking-tight drop-shadow-xs select-none">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="brand-gradient-text text-sm sm:text-xl font-black tracking-tight drop-shadow-xs select-none truncate">
                 {branding.brandName}
               </span>
-              <span className="hidden md:inline-flex rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+              <span className="hidden md:inline-flex shrink-0 rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
                 Katalog Resmi
               </span>
             </div>
           </div>
 
           {/* Quick Action & Status Hak Akses */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isOwner ? (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black shadow-xs">
-                <Unlock className="h-3.5 w-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Mode Owner Aktif (Edit Harga & Foto)</span>
+              <div className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black shadow-xs shrink-0">
+                <Unlock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Mode Owner Aktif (Edit Harga & Foto)</span>
                 <span className="sm:hidden">Owner</span>
               </div>
             ) : isDesigner ? (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black shadow-xs">
-                <Unlock className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="hidden sm:inline">Mode Tim Desain Aktif (Ganti Foto)</span>
+              <div className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black shadow-xs shrink-0">
+                <Unlock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Mode Tim Desain Aktif (Ganti Foto)</span>
                 <span className="sm:hidden">Desain</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition-colors cursor-pointer"
+                className="flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition-colors cursor-pointer shrink-0"
                 title="Masuk sebagai Owner / Tim Desain"
+                aria-label="Akses Khusus"
               >
-                <Lock className="h-3.5 w-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Akses Khusus</span>
+                <Lock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Akses Khusus</span>
               </button>
             )}
 
             <Link
               href="/track"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs shrink-0"
               title="Lacak Progres Pesanan & Resi Pengiriman"
+              aria-label="Lacak Pesanan"
             >
-              <Search className="h-3.5 w-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Lacak Pesanan</span>
+              <Search className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Lacak Pesanan</span>
             </Link>
 
             <button
               type="button"
               onClick={() => setIsQuickEstimatorOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer active:scale-95"
+              className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
               title="Kalkulator Hitung Estimasi Harga Cepat"
             >
-              <Calculator className="h-3.5 w-3.5 text-slate-950" />
+              <Calculator className="h-3.5 w-3.5 text-slate-950 shrink-0" />
               <span className="hidden sm:inline">Quick Estimator</span>
               <span className="sm:hidden">Estimasi</span>
             </button>

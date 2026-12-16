@@ -563,45 +563,44 @@ export default function ClientSelfOrderPage() {
 
       {/* Top Brand Banner */}
       <header className="border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md sticky top-0 z-40 shadow-lg shadow-slate-950/40">
-        <div className="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             {branding.logoUrl ? (
               <img
                 src={branding.logoUrl}
                 alt={branding.brandName}
-                className="h-10 w-10 rounded-2xl object-cover shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20 bg-white"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl object-cover shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20 bg-white shrink-0"
               />
             ) : (
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 font-black text-white text-base shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20">
+              <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 font-black text-white text-sm sm:text-base shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/20 shrink-0">
                 {(branding.brandName || 'A').charAt(0).toUpperCase()}
               </span>
             )}
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-black tracking-tight text-white">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <h1 className="text-sm sm:text-base font-black tracking-tight text-white truncate">
                   {branding.brandName}
                 </h1>
-                <span className="hidden sm:inline-block rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-black px-2 py-0.5">
+                <span className="hidden sm:inline-block shrink-0 rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-black px-2 py-0.5">
                   Portal Mandiri Konsumen
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 font-semibold">
+              <p className="text-[10px] text-slate-400 font-semibold truncate">
                 {branding.legalName} &bull; {branding.tagline || 'Konveksi & Manufaktur Pakaian'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={`https://wa.me/${waDigits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 hover:from-emerald-600/30 hover:to-teal-600/30 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 text-xs font-bold transition-all shadow-sm"
+              className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 hover:from-emerald-600/30 hover:to-teal-600/30 text-emerald-300 border border-emerald-500/30 px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all shadow-sm whitespace-nowrap shrink-0"
             >
-              <Phone className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">WhatsApp CS:</span>
-              <span>{displayPhone}</span>
+              <Phone className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              <span className="sm:hidden">WA CS</span>
+              <span className="hidden sm:inline">WhatsApp CS: {displayPhone}</span>
             </a>
           </div>
         </div>

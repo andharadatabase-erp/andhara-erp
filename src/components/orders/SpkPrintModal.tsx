@@ -26,6 +26,8 @@ import { SmartContrastImage } from '@/components/common/SmartContrastImage';
 import { OfficialKopSuratLogo } from '@/components/common/OfficialKopSuratLogo';
 import { QrCodeVector } from '@/components/common/QrCodeVector';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { getProductionFlowMeta } from '@/lib/productionFlowHelper';
+import { getStoredMasterData } from '@/lib/masterDataService';
 
 // Standar ukuran presisi workshop untuk logo & artwork jika tidak ditentukan eksplisit
 function getFormattedPlacementDimension(key: string, rawDim?: string, rawSize?: string): string {
@@ -53,8 +55,36 @@ function getFormattedPlacementDimension(key: string, rawDim?: string, rawSize?: 
 }
 
 // Standar acuan pola ukuran (Lebar Dada x Panjang Badan) per kategori produk
+// Prioritas 1: Membaca Size Chart resmi yang tersimpan di Master Data Produk
 function getSizeChartData(productType?: string) {
-  const p = (productType || '').toLowerCase();
+  const p = (productType || '').toLowerCase().trim();
+  if (typeof window !== 'undefined' && p) {
+    try {
+      const masterProducts = getStoredMasterData().products || [];
+      const matched =
+        masterProducts.find((mp) => mp.name.toLowerCase().trim() === p && mp.sizeChart && mp.sizeChart.length > 0) ||
+        masterProducts.find((mp) => {
+          const mpLower = mp.name.toLowerCase().trim();
+          return (mpLower.includes(p) || p.includes(mpLower)) && mp.sizeChart && mp.sizeChart.length > 0;
+        }) ||
+        masterProducts.find((mp) => mp.categoryId === 'KONVEKSI' && mp.sizeChart && mp.sizeChart.length > 0);
+
+      if (matched && matched.sizeChart && matched.sizeChart.length > 0) {
+        const numericRows = matched.sizeChart.filter(
+          (sc) => sc.size && sc.size.toLowerCase() !== 'custom' && (sc.chestWidthCm > 0 || sc.bodyLengthCm > 0)
+        );
+        if (numericRows.length > 0) {
+          return {
+            category: matched.name,
+            headers: ['Ukuran', ...numericRows.map((r) => r.size)],
+            ld: ['Lebar Dada (cm)', ...numericRows.map((r) => (r.chestWidthCm ? String(r.chestWidthCm) : '-'))],
+            pb: ['Panjang Badan (cm)', ...numericRows.map((r) => (r.bodyLengthCm ? String(r.bodyLengthCm) : '-'))],
+          };
+        }
+      }
+    } catch {}
+  }
+
   if (p.includes('kaos') || p.includes('t-shirt') || p.includes('tshirt')) {
     return {
       category: 'Kaos / T-Shirt Distro',
@@ -151,15 +181,16 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
   const handlePrint = () => {
     if (!order) return;
     const cleanCust = order.customerName.replace(/[^a-zA-Z0-9]/g, '_');
-    let docTitle = `SPK_${order.spkNumber}_${cleanCust}_ARMEY_CUSTOM`;
+    const safeBrandSlug = (branding.brandName || 'ANDHARA').toUpperCase().replace(/[^A-Z0-9]+/g, '_');
+    let docTitle = `SPK_${order.spkNumber}_${cleanCust}_${safeBrandSlug}`;
 
     if (orderItems.length > 1 && typeof selectedItemView === 'number') {
       const activeItem = orderItems[selectedItemView];
       const subCode = String.fromCharCode(65 + selectedItemView);
       const cleanProd = (activeItem?.productType || 'ITEM').replace(/[^a-zA-Z0-9]/g, '_');
-      docTitle = `SPK_${order.spkNumber}_${subCode}_${cleanProd}_${cleanCust}_ARMEY_CUSTOM`;
+      docTitle = `SPK_${order.spkNumber}_${subCode}_${cleanProd}_${cleanCust}_${safeBrandSlug}`;
     } else if (orderItems.length > 1 && selectedItemView === 'ALL') {
-      docTitle = `SPK_ALL_${orderItems.length}ITEMS_${order.spkNumber}_${cleanCust}_ARMEY_CUSTOM`;
+      docTitle = `SPK_ALL_${orderItems.length}ITEMS_${order.spkNumber}_${cleanCust}_${safeBrandSlug}`;
     }
 
     triggerPrintDocument('printable-spk', docTitle);
@@ -430,9 +461,10 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
               : `${baseNotes} • Tanpa bordir nama individu (polos).`;
 
             // URL resmi pelacakan pesanan (Shop-Floor Live Tracking)
-            const qrTrackingUrl = typeof window !== 'undefined' && window.location.origin && window.location.origin.includes('armey')
+            const fallbackBaseUrl = (branding.website || 'https://andharagroup.my.id').replace(/\/+$/, '');
+            const qrTrackingUrl = typeof window !== 'undefined' && window.location.origin
               ? `${window.location.origin}/track/${encodeURIComponent(order.spkNumber || order.id)}`
-              : `https://app.armeycustom.my.id/track/${encodeURIComponent(order.spkNumber || order.id)}`;
+              : `${fallbackBaseUrl}/track/${encodeURIComponent(order.spkNumber || order.id)}`;
 
             return (
               <div 
@@ -529,7 +561,7 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
                           Sales PIC / Marketing:
                         </span>
                         <p className="font-black text-slate-950 text-xs truncate leading-tight">{salesPersonDisplay}</p>
-                        <p className="text-[10px] text-slate-600 truncate mt-0.5">Ekspedisi: <b className="text-slate-800">{order.shippingCourier || 'Ambil ke Kantor'}</b></p>
+                        <p className="text-[10px] text-slate-600 truncate mt-0.5">Ekspedisi: <b className="text-slate-800">{order.shippingCourier || 'Ambil di Kantor CV. Andhara'}</b></p>
                         <p className="text-[9px] text-slate-500 truncate">{order.destinationRegion ? order.destinationRegion.replace(/_/g, ' ') : 'Standar'}</p>
                       </div>
 
@@ -545,6 +577,9 @@ export const SpkPrintModal: React.FC<SpkPrintModalProps> = ({
                         </p>
                         <p className="text-[9px] text-slate-500 truncate">
                           {item.sleeveType === 'LONG' ? 'Lengan Panjang' : 'Lengan Pendek'} • {item.cuttingType || order.cuttingType || 'Standar'}
+                        </p>
+                        <p className="text-[9px] font-bold text-indigo-700 truncate mt-0.5">
+                          Alur: {getProductionFlowMeta(order.productionFlow).shortLabel}
                         </p>
                       </div>
 

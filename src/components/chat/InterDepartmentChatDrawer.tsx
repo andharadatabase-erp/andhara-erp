@@ -16,6 +16,7 @@ import {
   Video as VideoIcon,
   Mic,
   Trash2,
+  Plus,
 } from 'lucide-react';
 import { syncEngine } from '@/lib/syncEngine';
 import { UserRole } from '@/lib/types';
@@ -45,10 +46,10 @@ interface InterDepartmentChatDrawerProps {
 }
 
 const CHANNELS = [
-  { id: 'all', name: 'semua-divisi', label: '📢 Semua Divisi', desc: 'Pengumuman & koordinasi umum se-workshop' },
-  { id: 'production', name: 'produksi-workshop', label: '⚙️ Produksi', desc: 'Meja Potong, Sablon, Bordir, Jahit & QC' },
-  { id: 'marketing_design', name: 'marketing-desain', label: '🎨 Marketing & Desain', desc: 'Mockup, revisi konsumen & ACC SPK' },
-  { id: 'finance_hrd', name: 'keuangan-hrd', label: '💼 Keuangan & HRD', desc: 'Kasbon, slip gaji, lembur & absensi' },
+  { id: 'all', name: 'semua-divisi', label: 'Semua', desc: 'Koordinasi umum seluruh divisi' },
+  { id: 'production', name: 'produksi-workshop', label: 'Produksi', desc: 'Potong, Sablon, Bordir, Jahit & QC' },
+  { id: 'marketing_design', name: 'marketing-desain', label: 'Marketing', desc: 'Mockup, revisi & ACC SPK' },
+  { id: 'finance_hrd', name: 'keuangan-hrd', label: 'Keuangan', desc: 'Kasbon, slip gaji, lembur & absensi' },
 ] as const;
 
 type ChannelId = typeof CHANNELS[number]['id'];
@@ -228,6 +229,7 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
   const [showSpkDropdown, setShowSpkDropdown] = useState(false);
   const [showPresenceModal, setShowPresenceModal] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showAttachMenu, setShowAttachMenu] = useState(false);
   const [messages, setMessages] = useState<DepartmentChatMessage[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isSoundEnabled, setIsSoundEnabled] = useState(true);
@@ -826,7 +828,7 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
       )}
 
       {/* Floating Chat Launcher Button (Ditempatkan di Atas Mobile Bottom Nav agar tidak menutupi Resi & Menu) */}
-      <div className="fixed bottom-16 sm:bottom-18 md:bottom-5 right-3 sm:right-5 z-40 print:hidden select-none">
+      <div className="fixed bottom-20 md:bottom-5 right-3 sm:right-5 z-40 print:hidden select-none">
         <button
           type="button"
           onClick={() => {
@@ -868,230 +870,157 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
         </button>
       </div>
 
-      {/* Floating Chat Drawer Window */}
+      {/* Floating Chat Drawer Window (Tampilan Simpel & Bersih) */}
       {isOpen && (
-        <div className="fixed bottom-16 sm:bottom-20 right-2 sm:right-6 z-40 w-[calc(100vw-16px)] sm:w-[440px] h-[580px] max-h-[78vh] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
-          {/* Header Chat Drawer */}
-          <div className="bg-gradient-to-r from-armey-950 via-indigo-950 to-slate-950 text-white p-3.5 flex items-center justify-between shadow-xs shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-xs">
-                💬
+        <div className="fixed bottom-20 md:bottom-20 right-2.5 sm:right-6 z-40 w-[calc(100vw-20px)] sm:w-[380px] h-[500px] max-h-[72dvh] bg-white rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+          {/* Header Simpel */}
+          <div className="bg-slate-900 text-white px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+                <MessageSquare className="h-4 w-4 text-white" />
               </div>
-              <div>
-                <h4 className="text-xs font-black text-white flex items-center gap-1.5 leading-none">
-                  <span>Ruang Koordinasi Tim</span>
-                  <span className="rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold px-1.5 py-0.2 border border-emerald-500/40">
-                    Live Sync
-                  </span>
+              <div className="min-w-0">
+                <h4 className="text-xs font-bold text-white leading-tight truncate">
+                  Chat Antar Divisi
                 </h4>
-                <p className="text-[10px] text-slate-300 font-medium mt-0.5">
-                  Anda: <b className="text-amber-300">{senderDisplayName}</b> ({currentRole.toUpperCase()})
-                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPresenceModal(!showPresenceModal);
+                    if (showSoundSettings) setShowSoundSettings(false);
+                  }}
+                  className="flex items-center gap-1.5 text-[10px] text-slate-300 hover:text-white transition-colors cursor-pointer mt-0.5"
+                  title="Lihat divisi yang sedang aktif"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                  <span>{onlineCount} divisi online</span>
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              {/* Tombol Cek Divisi Aktif */}
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPresenceModal(!showPresenceModal);
-                  if (showSoundSettings) setShowSoundSettings(false);
-                }}
-                className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer border ${
-                  showPresenceModal ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
-                }`}
-                title="Lihat Tim yang Sedang Buka Aplikasi"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="hidden sm:inline">Status</span> Tim
-              </button>
-
-              {/* Tombol Pengaturan Suara Notifikasi */}
+            <div className="flex items-center gap-1 shrink-0">
+              {/* Pengaturan Suara */}
               <button
                 type="button"
                 onClick={() => {
                   setShowSoundSettings(!showSoundSettings);
                   if (showPresenceModal) setShowPresenceModal(false);
                 }}
-                className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer border ${
+                className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   showSoundSettings
-                    ? 'bg-amber-400 text-slate-950 border-amber-300'
+                    ? 'bg-indigo-600 text-white'
                     : isSoundEnabled
-                      ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40 hover:bg-emerald-900/80'
-                      : 'bg-rose-950/70 text-rose-300 border-rose-500/40 hover:bg-rose-900/80'
+                      ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      : 'text-rose-400 hover:bg-slate-800'
                 }`}
-                title="Pengaturan Suara Notifikasi Chat Workshop"
+                title={isSoundEnabled ? 'Pengaturan Suara (Aktif)' : 'Pengaturan Suara (Senyap)'}
+                aria-label="Pengaturan Suara"
               >
-                {isSoundEnabled ? <Volume2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" /> : <VolumeX className="h-3.5 w-3.5 text-rose-400 shrink-0" />}
-                <span>{isSoundEnabled ? 'Suara ON' : 'Mute'}</span>
+                {isSoundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
               </button>
 
-              {/* Tombol Quick Test Suara Langsung */}
-              <button
-                type="button"
-                onClick={() => handleTestSound()}
-                disabled={isTestingSound}
-                className={`p-1.5 rounded-lg border text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
-                  isTestingSound 
-                    ? 'bg-amber-500 text-slate-950 border-amber-400 scale-95' 
-                    : 'bg-slate-800 text-amber-300 border-slate-700 hover:bg-slate-700 hover:text-amber-200'
-                }`}
-                title="Tes Suara Notifikasi Sekarang (Cek Speaker / Headset)"
-              >
-                <Bell className={`h-3.5 w-3.5 ${isTestingSound ? 'animate-bounce text-slate-950' : 'text-amber-300'}`} />
-                <span className="hidden sm:inline">{isTestingSound ? 'Memutar...' : 'Tes'}</span>
-              </button>
-
-              {/* Tutup Chat */}
+              {/* Tutup */}
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer ml-0.5"
+                className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Tutup Chat"
+                aria-label="Tutup Chat"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Modal Sound Settings Dropdown */}
+          {/* Panel Ringkas Pengaturan Suara */}
           {showSoundSettings && (
-            <div className="bg-slate-900 border-b border-slate-800 text-white p-3.5 space-y-3 text-xs animate-in slide-in-from-top-2 shrink-0">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="bg-slate-50 border-b border-slate-200 px-3.5 py-2.5 space-y-2 text-xs animate-in slide-in-from-top-2 shrink-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-slate-700">Suara Notifikasi</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-amber-400 font-bold">🔔 Pengaturan Suara Notifikasi Chat Tim</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleToggleSound(!isSoundEnabled)}
-                  className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase transition-all cursor-pointer ${
-                    isSoundEnabled ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
-                  }`}
-                >
-                  {isSoundEnabled ? '✓ AKTIF' : '✕ SENYAP'}
-                </button>
-              </div>
-
-              {/* Pilihan Gaya Nada Bunyi */}
-              <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
-                  Pilihan Nada Bunyi:
-                </label>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {[
-                    { id: 'chime', label: '🔔 Ding-Dong', desc: 'Harmonis Workshop' },
-                    { id: 'pop', label: '💬 Pop Modern', desc: 'WhatsApp Style' },
-                    { id: 'radio', label: '📻 Radio HT', desc: 'Chirp Garment' },
-                  ].map((st) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => handleSelectSoundStyle(st.id as SoundStyle)}
-                      className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
-                        soundStyle === st.id
-                          ? 'bg-amber-400/20 border-amber-400 text-amber-200 shadow-sm'
-                          : 'bg-slate-800/60 border-slate-700/80 text-slate-300 hover:bg-slate-800'
-                      }`}
-                    >
-                      <div className="text-[11px] font-bold">{st.label}</div>
-                      <div className="text-[9px] text-slate-400 truncate">{st.desc}</div>
-                    </button>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() => handleTestSound()}
+                    disabled={isTestingSound}
+                    className="px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-semibold text-slate-700 cursor-pointer flex items-center gap-1"
+                  >
+                    <Bell className="h-3 w-3 text-indigo-600" />
+                    <span>{isTestingSound ? 'Memutar...' : 'Tes'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleSound(!isSoundEnabled)}
+                    className={`px-2 py-0.5 rounded-lg text-[10px] font-bold cursor-pointer ${
+                      isSoundEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+                    }`}
+                  >
+                    {isSoundEnabled ? 'Aktif' : 'Senyap'}
+                  </button>
                 </div>
               </div>
 
-              {/* Volume Slider / Preset */}
-              <div>
-                <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
-                  <span className="font-bold uppercase tracking-wider">Tingkat Volume:</span>
-                  <span className="font-mono text-amber-300 font-bold">{Math.round(soundVolume * 100)}%</span>
-                </div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {[
-                    { val: 0.4, label: 'Lembut (40%)' },
-                    { val: 0.75, label: 'Normal (75%)' },
-                    { val: 1.0, label: 'Keras (100%)' },
-                  ].map((vol) => (
-                    <button
-                      key={vol.val}
-                      type="button"
-                      onClick={() => handleSelectVolume(vol.val)}
-                      className={`py-1 px-2 rounded-lg text-center text-[10px] font-bold border transition-all cursor-pointer ${
-                        Math.abs(soundVolume - vol.val) < 0.1
-                          ? 'bg-indigo-600 text-white border-indigo-400'
-                          : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700'
-                      }`}
-                    >
-                      {vol.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="grid grid-cols-3 gap-1">
+                {[
+                  { id: 'chime', label: 'Chime' },
+                  { id: 'pop', label: 'Pop' },
+                  { id: 'radio', label: 'Radio HT' },
+                ].map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => handleSelectSoundStyle(st.id as SoundStyle)}
+                    className={`py-1 px-2 rounded-lg text-[10px] font-semibold border transition-colors cursor-pointer ${
+                      soundStyle === st.id
+                        ? 'bg-indigo-600 border-indigo-600 text-white'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
               </div>
-
-              {/* Tombol Uji Bunyi Langsung */}
-              <button
-                type="button"
-                onClick={() => handleTestSound()}
-                disabled={isTestingSound}
-                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 cursor-pointer"
-              >
-                <Bell className={`h-4 w-4 ${isTestingSound ? 'animate-bounce' : ''}`} />
-                <span>{isTestingSound ? '🎵 Memutar Bunyi Notifikasi...' : '🔊 Tes Bunyi Suara Sekarang (Cek Speaker)'}</span>
-              </button>
             </div>
           )}
 
-          {/* Modal Presence Dropdown */}
+          {/* Panel Ringkas Status Divisi Online */}
           {showPresenceModal && (
-            <div className="bg-slate-900 border-b border-slate-800 text-white p-3 space-y-2 text-xs animate-in slide-in-from-top-2 shrink-0">
-              <div className="flex items-center justify-between text-[11px] font-bold border-b border-slate-800 pb-1.5">
-                <span className="text-amber-400">🟢 Monitoring Tim yang Sedang Aktif:</span>
-                <span className="text-[10px] text-slate-400">{onlineCount} Aktif dari {ALL_DIVISIONS.length} Divisi</span>
+            <div className="bg-slate-50 border-b border-slate-200 px-3.5 py-2.5 space-y-2 text-xs animate-in slide-in-from-top-2 shrink-0">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-bold text-slate-700">Status Divisi</span>
+                <span className="text-[10px] text-slate-500">{onlineCount}/{ALL_DIVISIONS.length} online</span>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1">
+              <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto">
                 {ALL_DIVISIONS.map((div) => {
-                  const entry = presenceMap[div.role];
-                  const isOnline = Boolean(entry?.isOnline);
-
+                  const isOnline = Boolean(presenceMap[div.role]?.isOnline);
                   return (
-                    <div
+                    <span
                       key={div.role}
-                      className={`flex items-center justify-between px-2 py-1 rounded-lg text-[10px] border ${
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border ${
                         isOnline
-                          ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-                          : 'bg-slate-800/40 border-slate-700/60 text-slate-400'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                          : 'bg-white border-slate-200 text-slate-400'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 truncate">
-                        <span className={`h-2 w-2 rounded-full shrink-0 ${
-                          isOnline ? 'bg-emerald-400 animate-pulse ring-2 ring-emerald-500/40' : 'bg-slate-500'
-                        }`} />
-                        <span className="font-bold truncate">{div.label}</span>
-                      </div>
-                      <span className={`text-[9px] font-mono px-1 rounded ${
-                        isOnline ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-500'
-                      }`}>
-                        {isOnline ? 'Online' : 'Offline'}
-                      </span>
-                    </div>
+                      <span className={`h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+                      {div.label}
+                    </span>
                   );
                 })}
               </div>
             </div>
           )}
 
-          {/* Channel Selector Tabs */}
-          <div className="flex items-center gap-1 px-3 py-2 bg-slate-100/90 border-b border-slate-200 overflow-x-auto scrollbar-none shrink-0">
+          {/* Channel Selector Tabs (Simpel & Rapi) */}
+          <div className="flex items-center gap-1 px-2.5 py-2 bg-white border-b border-slate-100 overflow-x-auto no-scrollbar shrink-0">
             {CHANNELS.map((ch) => (
               <button
                 key={ch.id}
                 type="button"
                 onClick={() => setActiveChannel(ch.id)}
-                className={`px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeChannel === ch.id
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 {ch.label}
@@ -1099,125 +1028,110 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
             ))}
           </div>
 
-          {/* Sub-header info channel aktif */}
-          <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-200/60 text-[10px] text-slate-500 flex items-center justify-between shrink-0">
-            <span>{currentChannelInfo.desc}</span>
-            <span className="font-mono text-[9px] font-bold text-indigo-700">#{currentChannelInfo.name}</span>
-          </div>
-
           {/* Message List Area */}
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-gradient-to-b from-slate-50/50 to-white">
+          <div className="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50/70">
             {currentChannelMessages.length === 0 ? (
-              <div className="text-center py-12 text-slate-400 space-y-1">
-                <Hash className="h-8 w-8 mx-auto text-slate-300" />
-                <p className="text-xs font-semibold">Belum ada obrolan di channel ini.</p>
-                <p className="text-[10px]">Kirim pesan, foto, video, atau suara pertama untuk memulai!</p>
+              <div className="text-center py-14 text-slate-400 space-y-1">
+                <MessageSquare className="h-7 w-7 mx-auto text-slate-300" />
+                <p className="text-xs font-medium text-slate-500">Belum ada pesan di sini</p>
+                <p className="text-[11px] text-slate-400">Mulai koordinasi dengan mengirim pesan.</p>
               </div>
             ) : (
               currentChannelMessages.map((msg) => {
                 const isMe = msg.senderRole === currentRole;
-                const roleStyle = ROLE_COLORS[msg.senderRole] || { bg: 'bg-slate-100 text-slate-800 border-slate-200', text: 'text-slate-700', label: msg.senderRole };
+                const roleStyle = ROLE_COLORS[msg.senderRole] || { bg: 'bg-slate-100 text-slate-700 border-slate-200', text: 'text-slate-600', label: msg.senderRole };
+                const hasReactions = msg.reactions && Object.keys(msg.reactions).length > 0;
 
                 return (
                   <div
                     key={msg.id}
                     className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}
                   >
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className={`h-2 w-2 rounded-full shrink-0 ${
-                        (presenceMap[msg.senderRole]?.isOnline || msg.senderRole === currentRole)
-                          ? 'bg-emerald-500 ring-2 ring-emerald-500/20'
-                          : 'bg-slate-300'
-                      }`} title={(presenceMap[msg.senderRole]?.isOnline || msg.senderRole === currentRole) ? 'Online (Sedang Buka Aplikasi)' : 'Offline'} />
-                      <span className="text-[10px] font-black text-slate-800">
-                        {msg.senderName}
-                      </span>
-                      <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${roleStyle.bg}`}>
-                        {roleStyle.label}
-                      </span>
-                      <span className="text-[9px] text-slate-400 font-mono">
-                        {formatChatTime(msg.timestamp, msg.createdAt)}
-                      </span>
-                    </div>
+                    {!isMe && (
+                      <div className="flex items-center gap-1.5 mb-0.5 px-1">
+                        <span className="text-[10px] font-bold text-slate-700">
+                          {msg.senderName}
+                        </span>
+                        <span className="text-[9px] font-medium text-slate-400">
+                          {roleStyle.label}
+                        </span>
+                      </div>
+                    )}
 
                     <div
-                      className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs shadow-2xs leading-relaxed ${
+                      className={`group relative max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
                         isMe
-                          ? 'bg-indigo-600 text-white rounded-tr-none'
-                          : 'bg-white border border-slate-200 text-slate-800 rounded-tl-none'
+                          ? 'bg-indigo-600 text-white rounded-br-sm'
+                          : 'bg-white border border-slate-200/80 text-slate-800 rounded-bl-sm shadow-2xs'
                       }`}
                     >
                       {/* Tagging SPK jika dilampirkan */}
                       {msg.spkMention && (
                         <div
-                          className={`mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-black ${
-                            isMe ? 'bg-indigo-800 text-amber-300' : 'bg-amber-100 text-amber-900 border border-amber-200'
+                          className={`mb-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold ${
+                            isMe ? 'bg-indigo-700/80 text-indigo-100' : 'bg-amber-50 text-amber-800 border border-amber-200/80'
                           }`}
                         >
-                          <Paperclip className="h-2.5 w-2.5" />
-                          <span>Rujukan: {msg.spkMention}</span>
+                          <Paperclip className="h-2.5 w-2.5 shrink-0" />
+                          <span className="truncate max-w-[200px]">{msg.spkMention}</span>
                         </div>
                       )}
 
                       {/* LAMPIRAN GAMBAR */}
                       {msg.mediaType === 'image' && msg.mediaUrl && (
-                        <div className="my-1.5">
+                        <div className="my-1">
                           <img
                             src={msg.mediaUrl}
                             alt={msg.mediaName || 'Foto Terlampir'}
                             onClick={() => setLightboxImage(msg.mediaUrl || null)}
-                            className="max-h-52 w-full object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity border border-white/20 shadow-xs"
+                            className="max-h-48 w-full object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity"
                           />
-                          <span className="text-[9px] text-slate-400 block mt-0.5 italic">
-                            Klik untuk memperbesar
-                          </span>
                         </div>
                       )}
 
                       {/* LAMPIRAN VIDEO */}
                       {msg.mediaType === 'video' && msg.mediaUrl && (
-                        <div className="my-1.5">
+                        <div className="my-1">
                           <video
                             controls
                             src={msg.mediaUrl}
-                            className="max-h-56 w-full rounded-xl bg-black shadow-xs"
+                            className="max-h-48 w-full rounded-xl bg-black"
                           />
                         </div>
                       )}
 
                       {/* LAMPIRAN SUARA (VOICE NOTE) */}
                       {msg.mediaType === 'audio' && msg.mediaUrl && (
-                        <div className="my-1.5 p-2 rounded-xl bg-slate-900/10 border border-current/20 flex flex-col gap-1">
-                          <div className="flex items-center gap-1.5 text-[10px] font-black">
-                            <Mic className="h-3 w-3 text-rose-500 animate-pulse" />
-                            <span>Pesan Suara Workshop</span>
-                          </div>
-                          <audio
-                            controls
-                            src={msg.mediaUrl}
-                            className="w-full h-8"
-                          />
+                        <div className="my-1">
+                          <audio controls src={msg.mediaUrl} className="w-full h-8 max-w-[230px]" />
                         </div>
                       )}
 
                       {/* TEKS PESAN */}
                       {msg.text && (
-                        <p className="whitespace-pre-wrap">{msg.text}</p>
+                        <p className="whitespace-pre-wrap break-words">{msg.text}</p>
                       )}
 
-                      {/* REAKSI EMOJI */}
-                      <div className="flex flex-wrap items-center gap-1 mt-1.5 pt-1 border-t border-current/15">
-                        {msg.reactions && Object.entries(msg.reactions).map(([emoji, users]) => {
+                      {/* Waktu & Reaksi Ringkas */}
+                      <div className={`flex items-center justify-end gap-1.5 mt-1 text-[9px] ${isMe ? 'text-indigo-200' : 'text-slate-400'}`}>
+                        <span>{formatChatTime(msg.timestamp, msg.createdAt)}</span>
+                      </div>
+                    </div>
+
+                    {/* Reaksi Emoji (hanya tampil jika ada reaksi) */}
+                    {hasReactions && (
+                      <div className="flex flex-wrap items-center gap-1 mt-1 px-1">
+                        {Object.entries(msg.reactions!).map(([emoji, users]) => {
                           const hasReacted = users.includes(senderDisplayName);
                           return (
                             <button
                               key={emoji}
                               type="button"
                               onClick={() => handleToggleReaction(msg.id, emoji)}
-                              className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold border transition-transform active:scale-90 cursor-pointer ${
+                              className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium border cursor-pointer ${
                                 hasReacted
-                                  ? 'bg-amber-400 text-slate-950 border-amber-300 ring-1 ring-amber-300'
-                                  : isMe ? 'bg-indigo-700/60 text-white border-indigo-500/50' : 'bg-slate-100 text-slate-700 border-slate-200'
+                                  ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                                  : 'bg-white text-slate-600 border-slate-200'
                               }`}
                               title={users.join(', ')}
                             >
@@ -1226,31 +1140,8 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
                             </button>
                           );
                         })}
-
-                        {/* Quick reaction button */}
-                        <div className="relative group">
-                          <button
-                            type="button"
-                            className="text-[10px] px-1 py-0.5 rounded text-current/60 hover:text-current hover:bg-current/10 cursor-pointer"
-                            title="Beri Reaksi"
-                          >
-                            +😊
-                          </button>
-                          <div className="absolute bottom-6 left-0 hidden group-hover:flex items-center gap-0.5 bg-slate-900 text-white p-1 rounded-xl shadow-xl z-30">
-                            {['👍', '❤️', '🔥', '😂', '👏'].map((em) => (
-                              <button
-                                key={em}
-                                type="button"
-                                onClick={() => handleToggleReaction(msg.id, em)}
-                                className="p-1 hover:scale-125 transition-transform text-xs cursor-pointer"
-                              >
-                                {em}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 );
               })
@@ -1260,89 +1151,85 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
 
           {/* Pending Media Preview (Sebelum Dikirim) */}
           {pendingMedia && (
-            <div className="px-3 py-1.5 bg-indigo-50 border-t border-indigo-200 flex items-center justify-between text-xs text-indigo-900 shrink-0">
-              <div className="flex items-center gap-2 truncate">
+            <div className="px-3 py-1.5 bg-indigo-50 border-t border-indigo-100 flex items-center justify-between text-xs text-indigo-900 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
                 {pendingMedia.type === 'image' ? (
-                  <img src={pendingMedia.url} alt="Preview" className="h-9 w-9 rounded-lg object-cover border border-indigo-300" />
+                  <img src={pendingMedia.url} alt="Preview" className="h-8 w-8 rounded-lg object-cover shrink-0" />
                 ) : (
-                  <div className="h-9 w-9 rounded-lg bg-indigo-950 text-white flex items-center justify-center font-bold">
+                  <div className="h-8 w-8 rounded-lg bg-indigo-900 text-white flex items-center justify-center text-xs shrink-0">
                     🎬
                   </div>
                 )}
-                <div className="truncate">
-                  <span className="font-bold block truncate max-w-[200px]">{pendingMedia.name}</span>
-                  <span className="text-[10px] text-indigo-600 capitalize">Lampiran {pendingMedia.type}</span>
-                </div>
+                <span className="font-medium truncate text-[11px]">{pendingMedia.name}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setPendingMedia(null)}
-                className="p-1 text-rose-600 hover:text-rose-800 font-black cursor-pointer"
+                className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer shrink-0"
                 title="Batalkan Lampiran"
               >
-                ✕
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
 
           {/* Voice Note Recording Bar (Saat Sedang Rekam Suara) */}
           {isRecordingVn ? (
-            <div className="p-3 bg-rose-50 border-t border-rose-200 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2 text-rose-800 font-bold text-xs">
-                <span className="h-3 w-3 rounded-full bg-rose-600 animate-ping" />
-                <span>Merekam Pesan Suara...</span>
-                <span className="font-mono text-sm font-black bg-rose-200 text-rose-950 px-2 py-0.5 rounded-lg">
+            <div className="p-2.5 bg-rose-50 border-t border-rose-200 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 text-rose-700 font-semibold text-xs">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-600 animate-ping shrink-0" />
+                <span className="font-mono font-bold">
                   {Math.floor(vnDuration / 60)}:{String(vnDuration % 60).padStart(2, '0')}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={cancelVnRecording}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-semibold cursor-pointer flex items-center gap-1"
                 >
-                  <Trash2 className="h-3.5 w-3.5 text-rose-600" />
+                  <Trash2 className="h-3.5 w-3.5 text-rose-500" />
                   <span>Batal</span>
                 </button>
                 <button
                   type="button"
                   onClick={stopAndSendVn}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition-all cursor-pointer flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer flex items-center gap-1"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  <span>Kirim Suara</span>
+                  <span>Kirim</span>
                 </button>
               </div>
             </div>
           ) : (
-            /* Form Input Pesan Lengkap */
-            <div className="p-2.5 bg-white border-t border-slate-200 shrink-0 space-y-1.5">
-              {/* SPK Mention Tag Selector */}
+            /* Form Input Pesan Simpel & Lega */
+            <div className="p-2.5 bg-white border-t border-slate-200/80 shrink-0 space-y-1.5">
+              {/* SPK Mention Tag */}
               {selectedSpk && (
-                <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1 text-xs text-amber-900">
-                  <span className="flex items-center gap-1 text-[11px] font-bold">
-                    <Paperclip className="h-3 w-3 text-amber-600" />
-                    <span>Melampirkan Rujukan: <b>{selectedSpk}</b></span>
+                <div className="flex items-center justify-between bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1 text-[11px] text-amber-900">
+                  <span className="flex items-center gap-1 font-medium truncate">
+                    <Paperclip className="h-3 w-3 text-amber-600 shrink-0" />
+                    <span className="truncate">{selectedSpk}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedSpk('')}
-                    className="text-amber-700 hover:text-amber-950 font-black text-xs cursor-pointer"
+                    className="text-amber-700 hover:text-amber-950 ml-2 cursor-pointer shrink-0"
                   >
-                    ✕
+                    <X className="h-3 w-3" />
                   </button>
                 </div>
               )}
 
-              {/* Emoji Picker Popup */}
+              {/* Emoji Picker Ringkas */}
               {showEmojiPicker && (
-                <div className="p-2 bg-slate-50 border border-slate-200 rounded-2xl flex flex-wrap gap-1 shadow-inner animate-in fade-in zoom-in-95">
+                <div className="p-1.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-wrap gap-1 animate-in fade-in zoom-in-95">
                   {POPULAR_EMOJIS.map((emoji) => (
                     <button
                       key={emoji}
                       type="button"
                       onClick={() => setInputText((prev) => prev + emoji)}
-                      className="h-7 w-7 rounded-lg hover:bg-white hover:shadow-xs flex items-center justify-center text-sm transition-transform active:scale-125 cursor-pointer"
+                      className="h-7 w-7 rounded-lg hover:bg-white flex items-center justify-center text-sm cursor-pointer"
                     >
                       {emoji}
                     </button>
@@ -1350,99 +1237,134 @@ export const InterDepartmentChatDrawer: React.FC<InterDepartmentChatDrawerProps>
                 </div>
               )}
 
+              {/* Pilih SPK Dropdown */}
+              {showSpkDropdown && (
+                <div className="p-1.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5 max-h-36 overflow-y-auto animate-in fade-in zoom-in-95">
+                  <div className="flex items-center justify-between px-2 py-0.5">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase">Lampirkan SPK</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowSpkDropdown(false)}
+                      className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                  {orders.slice(0, 8).map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedSpk(`${o.spkNumber || o.id} (${o.customerName})`);
+                        setShowSpkDropdown(false);
+                      }}
+                      className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+                    >
+                      <span className="truncate font-semibold">{o.spkNumber || o.id}</span>
+                      <span className="text-[10px] text-slate-400 truncate max-w-[110px]">{o.customerName}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <form onSubmit={handleSendMessage} className="flex items-center gap-1.5">
-                {/* 1. Tombol Emoji */}
-                <button
-                  type="button"
-                  onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                  className={`p-2 rounded-xl border transition-colors cursor-pointer ${
-                    showEmojiPicker ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-                  }`}
-                  title="Sisipkan Emoji"
-                >
-                  <Smile className="h-4 w-4" />
-                </button>
-
-                {/* 2. Tombol Kirim Gambar / Foto */}
-                <button
-                  type="button"
-                  onClick={() => imageInputRef.current?.click()}
-                  className="p-2 rounded-xl border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition-colors cursor-pointer"
-                  title="Kirim Foto / Gambar Mockup"
-                >
-                  <ImageIcon className="h-4 w-4" />
-                </button>
-
-                {/* 3. Tombol Kirim Video */}
-                <button
-                  type="button"
-                  onClick={() => videoInputRef.current?.click()}
-                  className="p-2 rounded-xl border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-purple-600 transition-colors cursor-pointer"
-                  title="Kirim Video Workshop"
-                >
-                  <VideoIcon className="h-4 w-4" />
-                </button>
-
-                {/* 4. Tombol Lampirkan SPK */}
-                <div className="relative">
+                {/* Tombol + Terpadu (Foto, Video, SPK, Emoji) */}
+                <div className="relative shrink-0">
                   <button
                     type="button"
-                    onClick={() => setShowSpkDropdown(!showSpkDropdown)}
-                    className={`p-2 rounded-xl border transition-colors cursor-pointer ${
-                      selectedSpk ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                    onClick={() => {
+                      setShowAttachMenu((prev) => !prev);
+                      setShowEmojiPicker(false);
+                      setShowSpkDropdown(false);
+                    }}
+                    className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+                      showAttachMenu
+                        ? 'bg-slate-900 border-slate-900 text-white'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
-                    title="Lampirkan No. SPK Rujukan"
+                    title="Lampirkan Foto, Video, SPK, atau Emoji"
+                    aria-label="Lampirkan"
                   >
-                    <AtSign className="h-4 w-4" />
+                    <Plus className={`h-4 w-4 transition-transform ${showAttachMenu ? 'rotate-45' : ''}`} />
                   </button>
 
-                  {showSpkDropdown && (
-                    <div className="absolute bottom-11 left-0 z-50 w-52 rounded-xl bg-white border border-slate-200 shadow-xl p-1.5 space-y-1 max-h-48 overflow-y-auto">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider px-2 block">
-                        Pilih SPK Rujukan:
-                      </span>
-                      {orders.slice(0, 8).map((o) => (
-                        <button
-                          key={o.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedSpk(`${o.spkNumber || o.id} (${o.customerName})`);
-                            setShowSpkDropdown(false);
-                          }}
-                          className="w-full text-left p-1.5 rounded-lg hover:bg-indigo-50 text-xs font-semibold text-slate-800 flex items-center justify-between cursor-pointer"
-                        >
-                          <span className="truncate">{o.spkNumber || o.id}</span>
-                          <span className="text-[9px] text-slate-400 truncate max-w-[80px]">{o.customerName}</span>
-                        </button>
-                      ))}
+                  {showAttachMenu && (
+                    <div className="absolute bottom-11 left-0 z-50 w-44 rounded-xl bg-white border border-slate-200 shadow-xl p-1 space-y-0.5 text-xs animate-in fade-in slide-in-from-bottom-2 duration-150">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAttachMenu(false);
+                          imageInputRef.current?.click();
+                        }}
+                        className="flex w-full items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 font-medium cursor-pointer"
+                      >
+                        <ImageIcon className="h-4 w-4 text-indigo-600" />
+                        <span>Kirim Foto</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAttachMenu(false);
+                          videoInputRef.current?.click();
+                        }}
+                        className="flex w-full items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 font-medium cursor-pointer"
+                      >
+                        <VideoIcon className="h-4 w-4 text-purple-600" />
+                        <span>Kirim Video</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAttachMenu(false);
+                          setShowSpkDropdown(true);
+                        }}
+                        className="flex w-full items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 font-medium cursor-pointer"
+                      >
+                        <AtSign className="h-4 w-4 text-amber-600" />
+                        <span>Lampirkan SPK</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAttachMenu(false);
+                          setShowEmojiPicker(true);
+                        }}
+                        className="flex w-full items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 font-medium cursor-pointer"
+                      >
+                        <Smile className="h-4 w-4 text-emerald-600" />
+                        <span>Sisipkan Emoji</span>
+                      </button>
                     </div>
                   )}
                 </div>
 
-                {/* 5. Input Teks Pesan */}
+                {/* Input Teks Pesan (Lega & Bersih) */}
                 <input
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder={`Kirim pesan ke #${currentChannelInfo.name}...`}
-                  className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:border-indigo-600 focus:outline-none min-w-0"
+                  onFocus={() => setShowAttachMenu(false)}
+                  placeholder="Tulis pesan..."
+                  className="flex-1 h-9 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none min-w-0 transition-colors"
                 />
 
-                {/* 6. Tombol Rekam Suara (Jika input teks kosong) ATAU Tombol Kirim (Jika ada teks/media) */}
+                {/* Tombol Rekam Suara / Kirim */}
                 {!inputText.trim() && !pendingMedia ? (
                   <button
                     type="button"
                     onClick={startVnRecording}
-                    className="p-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-transform active:scale-95 cursor-pointer shrink-0"
-                    title="Tekan untuk Rekam Pesan Suara"
+                    className="h-9 w-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition-colors active:scale-95 cursor-pointer shrink-0"
+                    title="Rekam Pesan Suara"
+                    aria-label="Rekam Pesan Suara"
                   >
                     <Mic className="h-4 w-4" />
                   </button>
                 ) : (
                   <button
                     type="submit"
-                    className="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-transform active:scale-95 cursor-pointer shrink-0"
+                    className="h-9 w-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer shrink-0"
                     title="Kirim Pesan"
+                    aria-label="Kirim Pesan"
                   >
                     <Send className="h-4 w-4" />
                   </button>

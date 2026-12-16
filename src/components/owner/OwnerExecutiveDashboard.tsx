@@ -1021,8 +1021,8 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
       {/* ========================================================================= */}
       {/* 1. EXECUTIVE BANNER (Ringkas, Simpel & Profesional)                       */}
       {/* ========================================================================= */}
-      <div className="relative rounded-2xl bg-white border border-slate-200/90 px-5 py-4 md:px-6 md:py-5 text-slate-900 shadow-xs transition-all">
-        <div className="relative z-20 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="relative rounded-2xl bg-white border border-slate-200/90 px-3.5 py-3.5 sm:px-5 sm:py-4 md:px-6 md:py-5 text-slate-900 shadow-xs transition-all">
+        <div className="relative z-20 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4">
           {/* Kiri: Identitas & Judul Ringkasan */}
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="h-11 w-11 rounded-xl bg-[#0f294a] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -1054,7 +1054,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
           </div>
 
           {/* Kanan: Filter Periode + Privasi + Aksi Utama & Menu Alat */}
-          <div className="flex flex-wrap items-center gap-2 xl:justify-end shrink-0">
+          <div className="flex flex-wrap items-center gap-2 xl:justify-end">
             {/* Filter Periode (Desktop) */}
             <div className="hidden md:flex items-center bg-slate-100 border border-slate-200/80 rounded-xl p-0.5 gap-0.5 text-xs">
               {(['TODAY', 'THIS_MONTH', 'LAST_MONTH', 'THIS_YEAR', 'ALL'] as DateFilterPreset[]).map((preset) => {
@@ -1129,7 +1129,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
               </button>
 
               {isToolsMenuOpen && (
-                <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs">
+                <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-60 max-w-[calc(100vw-32px)] rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs">
                   {onOpenMasterData && (
                     <button
                       type="button"
@@ -1192,7 +1192,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
       </div>
 
       {/* Mobile-Friendly Period Selector Bar (Khusus Layar HP / Smartphone) */}
-      <div className="md:hidden flex items-center justify-between gap-1 overflow-x-auto p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm text-xs">
+      <div className="md:hidden flex items-center justify-between gap-1.5 overflow-x-auto p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm text-xs no-scrollbar">
         <span className="text-[10px] font-bold text-slate-400 pl-2 shrink-0">Periode:</span>
         <div className="flex items-center gap-1 shrink-0">
           {(['TODAY', 'THIS_MONTH', 'LAST_MONTH', 'THIS_YEAR', 'ALL'] as DateFilterPreset[]).map((preset) => {
@@ -1209,7 +1209,7 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
               <button
                 key={preset}
                 onClick={() => setDatePreset(preset)}
-                className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                   active
                     ? 'bg-indigo-600 text-white shadow-xs font-black'
                     : 'text-slate-300 hover:text-white hover:bg-slate-800'

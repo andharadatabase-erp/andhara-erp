@@ -12,17 +12,18 @@ import {
   Loader2,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
-import { InventoryMaterialItem } from '@/lib/types';
+import { InventoryMaterialItem, ProductionFlowType } from '@/lib/types';
 import { recordCuttingMaterialUsage } from '@/actions/inventory';
 import { compressImageClient } from '@/lib/imageCompression';
 import { uploadDataUrlToServer } from '@/lib/uploadService';
+import { PRODUCTION_FLOW_OPTIONS, resolveProductionFlow } from '@/lib/productionFlowHelper';
 
 interface CuttingMaterialHandoverModalProps {
   isOpen: boolean;
   onClose: () => void;
   order: MockOrder;
   inventory?: InventoryMaterialItem[];
-  onSuccess: (updatedNotice: string, photoProofUrl?: string) => void;
+  onSuccess: (updatedNotice: string, photoProofUrl?: string, selectedFlow?: ProductionFlowType) => void;
 }
 
 interface CuttingItemUsage {
@@ -47,6 +48,7 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
   const [itemsUsage, setItemsUsage] = useState<CuttingItemUsage[]>([]);
   const [proofPhoto, setProofPhoto] = useState<string | null>(null);
   const [cuttingNotes, setCuttingNotes] = useState('');
+  const [selectedFlow, setSelectedFlow] = useState<ProductionFlowType>('CUTTING_TO_APPLICATION');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCompressingPhoto, setIsCompressingPhoto] = useState(false);
   const initializedKeyRef = useRef<string>('');
@@ -60,6 +62,7 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
       setIsCompressingPhoto(false);
       return;
     }
+    setSelectedFlow(resolveProductionFlow(order));
 
     const currentKey = `${order.id || order.spkNumber || 'order'}`;
     if (initializedKeyRef.current === currentKey) {
@@ -224,7 +227,7 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
       const relayNotice = `Tugas masuk ke Bagian Sablon/Bordir: Potongan kain pola telah selesai diikat rapi (${summaryText}). Siap dicetak grafis!`;
 
       // 2. Tutup modal & majukan tahapan estafet seketika (Optimistic UI)
-      onSuccess(relayNotice, finalPhoto || undefined);
+      onSuccess(relayNotice, finalPhoto || undefined, selectedFlow);
       onClose();
 
       // Dispatch event agar tab Gudang langsung update instan (0ms)
@@ -478,10 +481,56 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
             )}
           </div>
 
-          {/* Catatan untuk Tim Sablon / Bordir */}
+          {/* Pilihan Tujuan Estafet Setelah Potong (2 Opsi Alur) */}
+          <div className="space-y-1.5">
+            <label className="block text-xs font-black text-slate-800 uppercase tracking-wider">
+              Tujuan Estafet Setelah Meja Potong:
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {PRODUCTION_FLOW_OPTIONS.map((opt) => {
+                const isActive = selectedFlow === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setSelectedFlow(opt.value)}
+                    className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
+                      isActive
+                        ? opt.value === 'CUTTING_TO_SEWING'
+                          ? 'border-cyan-600 bg-cyan-50/80 ring-2 ring-cyan-500/20'
+                          : 'border-indigo-600 bg-indigo-50/80 ring-2 ring-indigo-500/20'
+                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black text-slate-900">
+                        {opt.value === 'CUTTING_TO_SEWING' ? 'Langsung ke Operator Jahit' : 'Ke Sablon / Bordir'}
+                      </span>
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          isActive
+                            ? opt.value === 'CUTTING_TO_SEWING'
+                              ? 'bg-cyan-600 text-white'
+                              : 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {isActive ? 'Dipilih' : 'Pilih'}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">{opt.sequenceText}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Catatan untuk Divisi Berikutnya */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              Catatan untuk Tim Sablon / Bordir:
+              {selectedFlow === 'CUTTING_TO_SEWING'
+                ? 'Catatan untuk Operator Jahit:'
+                : 'Catatan untuk Tim Sablon / Bordir:'}
             </label>
             <input
               type="text"
@@ -508,7 +557,13 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
               className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-black text-xs shadow-md shadow-orange-600/30 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
-              <span>{isSubmitting ? 'Memproses...' : 'Selesai Potong & Oper ke Sablon / Bordir'}</span>
+              <span>
+                {isSubmitting
+                  ? 'Memproses...'
+                  : selectedFlow === 'CUTTING_TO_SEWING'
+                  ? 'Selesai Potong & Langsung Oper ke Jahit'
+                  : 'Selesai Potong & Oper ke Sablon / Bordir'}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>

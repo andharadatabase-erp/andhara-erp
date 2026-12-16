@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   Sparkles,
   CheckCircle2,
@@ -483,6 +484,12 @@ const WORKSHOP_FABRIC_PRESETS: WorkshopFabricStock[] = [
 ];
 
 export const ResellerPortalClient: React.FC = () => {
+  const branding = useCompanyBranding();
+  const factoryWaDigits = (branding.whatsapp || branding.phone || '628122000001').replace(/\D/g, '').replace(/^0/, '62');
+  const factoryPhoneDisplay = branding.phone || branding.whatsapp || '0812-2000-0001';
+  const activeBanks = (branding.settings?.banks || []).filter((b) => b.isActive !== false);
+  const primaryFactoryBank = activeBanks.find((b) => b.isDefaultInvoice) || activeBanks[0];
+
   // Session Reseller
   const [reseller, setReseller] = useState<ResellerApplicationData | null>(null);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
@@ -990,12 +997,6 @@ export const ResellerPortalClient: React.FC = () => {
       setReseller(res.reseller);
       sessionStorage.setItem('armey_reseller_session', JSON.stringify(res.reseller));
       setAuthSuccess('Login berhasil! Mengalihkan ke dashboard...');
-
-      // Jika diakses dari domain landing page lain, arahkan langsung ke app.armeycustom.my.id/reseller
-      if (typeof window !== 'undefined' && window.location.hostname !== 'app.armeycustom.my.id' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        window.location.href = 'https://app.armeycustom.my.id/reseller';
-        return;
-      }
     } catch (err: any) {
       setAuthError(err.message || 'Terjadi kesalahan sistem saat login.');
     } finally {
@@ -1087,7 +1088,7 @@ export const ResellerPortalClient: React.FC = () => {
         targetMarket: regTargetMarket.trim(),
         estimatedVolume: regEstimatedVolume,
         salesExperience: regApplicantCategory === 'MAHASISWA' ? 'Mahasiswa / Organisasi Kampus' : 'Mitra Pendaftar Portal Web',
-        reason: regReason.trim() || 'Ingin bermitra konveksi tangan pertama dengan sistem produksi estafet Armey Custom',
+        reason: regReason.trim() || `Ingin bermitra konveksi tangan pertama dengan sistem produksi estafet ${branding.brandName}`,
         salesOption: regSalesOption,
         password: regPassword,
         username: regEmail.trim()
@@ -2274,7 +2275,7 @@ export const ResellerPortalClient: React.FC = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-amber-50/30 flex flex-col items-center justify-center p-4">
         <RefreshCw className="h-8 w-8 text-amber-500 animate-spin mb-3" />
-        <p className="text-xs font-bold text-slate-600">Memuat Portal Mitra Reseller ARMEY CUSTOM...</p>
+        <p className="text-xs font-bold text-slate-600">Memuat Portal Mitra Reseller {branding.brandName}...</p>
       </div>
     );
   }
@@ -2438,11 +2439,19 @@ export const ResellerPortalClient: React.FC = () => {
           {/* Header Brand */}
           <div className="px-2 py-1.5 flex items-center justify-between border-b border-purple-50 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-purple-700 via-purple-600 to-indigo-600 text-white flex items-center justify-center font-black text-sm shadow-md shadow-purple-600/30">
-                AR
-              </div>
+              {branding.logoUrl ? (
+                <img
+                  src={branding.logoUrl}
+                  alt={branding.brandName}
+                  className="h-9 w-9 rounded-xl object-cover shadow-md shadow-purple-600/20 ring-1 ring-purple-200 bg-white shrink-0"
+                />
+              ) : (
+                <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-purple-700 via-purple-600 to-indigo-600 text-white flex items-center justify-center font-black text-sm shadow-md shadow-purple-600/30 shrink-0">
+                  {(branding.brandName || 'A').slice(0, 2).toUpperCase()}
+                </div>
+              )}
               <div>
-                <h1 className="text-xs font-black tracking-tight text-slate-900 uppercase">ARMEY CUSTOM</h1>
+                <h1 className="text-xs font-black tracking-tight text-slate-900 uppercase">{branding.brandName}</h1>
                 <p className="text-[10px] font-bold text-purple-700 tracking-wider uppercase">PORTAL MITRA RESELLER</p>
               </div>
             </div>
@@ -2792,16 +2801,16 @@ export const ResellerPortalClient: React.FC = () => {
             </button>
 
             <a
-              href="https://wa.me/6282125633154?text=Halo%20Admin%20Workshop%20ARMEY,%20saya%20mitra%20reseller%20ingin%20konsultasi%20pesanan"
+              href={`https://wa.me/${factoryWaDigits}?text=${encodeURIComponent(`Halo Admin Workshop ${branding.brandName}, saya mitra reseller ingin konsultasi pesanan`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-all"
             >
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-emerald-600" />
-                <span>CS Workshop Armey</span>
+                <span>CS Workshop {branding.brandName}</span>
               </div>
-              <span className="font-mono text-[10px] text-slate-500 font-medium">0821-2563-3154</span>
+              <span className="font-mono text-[10px] text-slate-500 font-medium">{factoryPhoneDisplay}</span>
             </a>
           </div>
         </div>
@@ -2944,7 +2953,7 @@ export const ResellerPortalClient: React.FC = () => {
                   </div>
                   <div className="mt-2 pt-2 border-t border-purple-50 flex items-center justify-between gap-2 flex-wrap text-[10px] sm:text-xs text-slate-500">
                     <span>Diskon Modal: <strong className="text-emerald-600 font-mono font-bold">-{formatRupiah(currentTier.discountPerPcs)}/pcs</strong></span>
-                    <span className="text-slate-400">CS Armey: <strong className="text-slate-700 font-mono">0821-2563-3154</strong></span>
+                    <span className="text-slate-400">CS {branding.brandName}: <strong className="text-slate-700 font-mono">{factoryPhoneDisplay}</strong></span>
                   </div>
                 </div>
               </div>
@@ -3004,7 +3013,7 @@ export const ResellerPortalClient: React.FC = () => {
                     <p className="text-[11px] text-emerald-800/90 mt-0.5 leading-relaxed">
                       {depositStatus === 'ACTIVE' 
                         ? 'Saldo Deposit Aktif Rp 250.000 (Otomatis memotong tagihan SPK pertama Anda). Generator E-Katalog & Download Foto HD aktif penuh.' 
-                        : 'Akun Anda aktif terverifikasi dengan riwayat transaksi SPK di workshop Armey. Seluruh fasilitas VIP & white-label terbuka penuh.'}
+                        : `Akun Anda aktif terverifikasi dengan riwayat transaksi SPK di workshop ${branding.brandName}. Seluruh fasilitas VIP & white-label terbuka penuh.`}
                     </p>
                   </div>
                 </div>
@@ -4807,7 +4816,7 @@ export const ResellerPortalClient: React.FC = () => {
               <div className="space-y-4">
                 <ProductionSpreadsheetTable
                   orders={myOrders}
-                  titlePrefix={`PROGRES PRODUKSI ${(storeBrandName || reseller?.storeName || reseller?.fullName || 'ARMEY CUSTOM').toUpperCase()}`}
+                  titlePrefix={`PROGRES PRODUKSI ${(storeBrandName || reseller?.storeName || reseller?.fullName || branding.brandName).toUpperCase()}`}
                   subtitle="PT. ARMEY DIGITAMA NUSANTARA \u2022 SINKRONISASI REAL-TIME DARI ORDER AKTIF"
                   isResellerPortal={true}
                   onOpenNewOrder={() => setActiveTab('spk_baru')}
@@ -5142,7 +5151,7 @@ export const ResellerPortalClient: React.FC = () => {
                     <div className="text-lg sm:text-xl font-black font-mono text-indigo-900">
                       {formatRupiah(profitLossSummary.factoryHppCost)}
                     </div>
-                    <span className="text-[10px] text-slate-400 block">Biaya produksi ke Armey Custom</span>
+                    <span className="text-[10px] text-slate-400 block">Biaya produksi ke {branding.brandName}</span>
                   </div>
 
                   <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
@@ -5322,7 +5331,7 @@ export const ResellerPortalClient: React.FC = () => {
             <div className="border-b border-slate-200/80 pb-3">
               <h2 className="text-sm font-black text-slate-900 flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-cyan-600" />
-                <span>Katalog Bahan & Status Stok Gudang Workshop Armey</span>
+                <span>Katalog Bahan & Status Stok Gudang Workshop {branding.brandName}</span>
               </h2>
               <p className="text-xs text-slate-500">
                 Informasi ketersediaan bahan baku premium langsung dari pabrik konveksi. Gunakan sebagai acuan edukasi saat menjawab pertanyaan calon pembeli Anda!
@@ -5731,7 +5740,7 @@ export const ResellerPortalClient: React.FC = () => {
                 </p>
                 <button
                   type="button"
-                  onClick={() => alert('Membuka tabel size chart standar ARMEY CUSTOM...')}
+                  onClick={() => alert(`Membuka tabel size chart standar ${branding.brandName}...`)}
                   className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                 >
                   <Eye className="h-3.5 w-3.5 text-indigo-600" />
@@ -5852,8 +5861,8 @@ export const ResellerPortalClient: React.FC = () => {
                 </div>
 
                 <a
-                  href={`https://wa.me/6282125633154?text=${encodeURIComponent(
-                    `Halo Admin Keuangan ARMEY CUSTOM, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} ingin konfirmasi pembayaran DP/Pelunasan pesanan.`
+                  href={`https://wa.me/${factoryWaDigits}?text=${encodeURIComponent(
+                    `Halo Admin Keuangan ${branding.brandName}, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} ingin konfirmasi pembayaran DP/Pelunasan pesanan.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -5865,49 +5874,32 @@ export const ResellerPortalClient: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
-                {/* BCA */}
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-black tracking-wider text-amber-300">BANK BCA</span>
-                      <span className="text-[10px] text-slate-400">014</span>
+                {(activeBanks.length > 0 ? activeBanks : [{
+                  id: 'default-bank',
+                  bankName: 'BCA',
+                  accountNumber: '123-456-7890',
+                  accountHolder: branding.legalName,
+                }]).map((bank) => (
+                  <div key={bank.id} className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-black tracking-wider text-amber-300">BANK {bank.bankName}</span>
+                      </div>
+                      <div className="font-mono font-black text-base text-white tracking-wide mt-0.5">
+                        {bank.accountNumber}
+                      </div>
+                      <span className="text-[11px] text-slate-300">a/n {bank.accountHolder || branding.legalName}</span>
                     </div>
-                    <div className="font-mono font-black text-base text-white tracking-wide mt-0.5">
-                      233-098-7711
-                    </div>
-                    <span className="text-[11px] text-slate-300">a/n PT ARMEY DIGITAMA NUSANTARA</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyBank(bank.accountNumber.replace(/\D/g, ''), bank.bankName)}
+                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+                    >
+                      {copiedBank === bank.bankName ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                      <span>{copiedBank === bank.bankName ? 'Tersalin' : 'Salin Rek'}</span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyBank('2330987711', 'BCA')}
-                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
-                  >
-                    {copiedBank === 'BCA' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{copiedBank === 'BCA' ? 'Tersalin' : 'Salin Rek'}</span>
-                  </button>
-                </div>
-
-                {/* Mandiri */}
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-black tracking-wider text-amber-300">BANK MANDIRI</span>
-                      <span className="text-[10px] text-slate-400">008</span>
-                    </div>
-                    <div className="font-mono font-black text-base text-white tracking-wide mt-0.5">
-                      1300-019-882-991
-                    </div>
-                    <span className="text-[11px] text-slate-300">a/n PT ARMEY DIGITAMA NUSANTARA</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyBank('1300019882991', 'Mandiri')}
-                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
-                  >
-                    {copiedBank === 'Mandiri' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{copiedBank === 'Mandiri' ? 'Tersalin' : 'Salin Rek'}</span>
-                  </button>
-                </div>
+                ))}
               </div>
             </div>
 
@@ -6058,7 +6050,7 @@ export const ResellerPortalClient: React.FC = () => {
 
                             <a
                               href={`https://wa.me/6282125633154?text=${encodeURIComponent(
-                                `Halo Admin Keuangan ARMEY CUSTOM, saya konfirmasi pembayaran untuk pesanan:\n• No SPK: ${order.spkNumber}\n• Klien: ${order.customerName}\n• Nominal: ${formatRupiah(remaining > 0 ? remaining : price)}\n\nMohon dicek bukti transfer terlampir. Terima kasih!`
+                                `Halo Admin Keuangan ${branding.brandName}, saya konfirmasi pembayaran untuk pesanan:\n• No SPK: ${order.spkNumber}\n• Klien: ${order.customerName}\n• Nominal: ${formatRupiah(remaining > 0 ? remaining : price)}\n\nMohon dicek bukti transfer terlampir. Terima kasih!`
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -6472,7 +6464,7 @@ export const ResellerPortalClient: React.FC = () => {
                   </div>
 
                   <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-                    Lihat bagaimana paket Anda terlihat bersih di mata pelanggan. <strong>Sama sekali tidak ada tulisan Armey Custom</strong> sehingga pelanggan akan setia repeat order ke brand Anda!
+                    Lihat bagaimana paket Anda terlihat bersih di mata pelanggan. <strong>Sama sekali tidak ada tulisan {branding.brandName}</strong> sehingga pelanggan akan setia repeat order ke brand Anda!
                   </p>
                 </div>
               </div>
@@ -6483,9 +6475,9 @@ export const ResellerPortalClient: React.FC = () => {
         {/* FOOTER RESELLER PORTAL */}
         <footer className="pt-8 pb-6 border-t border-purple-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 mt-12">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-extrabold text-slate-800 tracking-tight">ARMEY CUSTOM</span>
+            <span className="font-extrabold text-slate-800 tracking-tight">{branding.brandName}</span>
             <span>&bull;</span>
-            <span>Portal Kemitraan Reseller Resmi &copy; 2026 PT ARMEY DIGITAMA NUSANTARA</span>
+            <span>Portal Kemitraan Reseller Resmi &copy; {new Date().getFullYear()} {branding.legalName}</span>
             <span>&bull;</span>
             <span>Pemilik: <strong className="text-purple-900 font-bold">{reseller.fullName}</strong></span>
           </div>
@@ -6494,7 +6486,7 @@ export const ResellerPortalClient: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Sistem ERP Terhubung
             </span>
-            <span>CS Armey: <strong className="font-mono text-slate-700">0821-2563-3154</strong></span>
+            <span>CS {branding.brandName}: <strong className="font-mono text-slate-700">{factoryPhoneDisplay}</strong></span>
           </div>
         </footer>
       </main>
@@ -6612,7 +6604,7 @@ export const ResellerPortalClient: React.FC = () => {
                   <h1 className="text-xl font-black text-slate-900 tracking-tight">
                     {invoiceType === 'CLIENT' 
                       ? (storeBrandName || reseller?.storeName || reseller?.fullName || 'TOKO RESELLER') 
-                      : 'PT ARMEY DIGITAMA NUSANTARA'}
+                      : branding.legalName}
                   </h1>
                   <p className="text-xs text-slate-500 font-medium mt-0.5">
                     {invoiceType === 'CLIENT'
@@ -6988,7 +6980,7 @@ export const ResellerPortalClient: React.FC = () => {
                   Jenjang Tier & Benefit Diskon Reseller
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Sistem level kemitraan ARMEY CUSTOM. Dapatkan potongan harga modal per pcs lebih besar seiring pertumbuhan omset Anda!
+                  Sistem level kemitraan {branding.brandName}. Dapatkan potongan harga modal per pcs lebih besar seiring pertumbuhan omset Anda!
                 </p>
               </div>
             </div>
@@ -7041,7 +7033,7 @@ export const ResellerPortalClient: React.FC = () => {
               </h4>
               <ul className="text-xs text-slate-600 space-y-1.5 pl-6 list-disc">
                 <li>Resi pengiriman & lakban kemasan paket hanya menggunakan nama toko / brand Anda.</li>
-                <li>Pabrik Armey Custom tidak akan menyisipkan brosur atau kontak internal kami ke pembeli Anda.</li>
+                <li>Pabrik {branding.brandName} tidak akan menyisipkan brosur atau kontak internal kami ke pembeli Anda.</li>
                 <li>Garansi retur / reparasi gratis apabila terjadi cacat produksi dari pihak konveksi kami.</li>
               </ul>
             </div>
@@ -7456,7 +7448,7 @@ export const ResellerPortalClient: React.FC = () => {
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <Camera className="h-4 w-4 text-amber-400" />
-                <span className="text-xs font-bold text-white">Bukti Visual Produksi & Mockup Workshop Armey</span>
+                <span className="text-xs font-bold text-white">Bukti Visual Produksi & Mockup Workshop {branding.brandName}</span>
               </div>
               <button
                 type="button"
@@ -7477,7 +7469,7 @@ export const ResellerPortalClient: React.FC = () => {
             </div>
 
             <div className="pt-1 flex items-center justify-between text-xs text-slate-400">
-              <span>Foto diambil langsung dari tahapan produksi atelier workshop Armey.</span>
+              <span>Foto diambil langsung dari tahapan produksi atelier workshop {branding.brandName}.</span>
               <a
                 href={viewingPhotoUrl}
                 target="_blank"
@@ -7572,7 +7564,7 @@ export const ResellerPortalClient: React.FC = () => {
 
               <a
                 href={`https://wa.me/6282125633154?text=${encodeURIComponent(
-                  `Halo Admin Keuangan ARMEY CUSTOM, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} (No. WA: ${reseller?.phone}) ingin mengajukan klaim bonus komisi bulanan:\n\n• Level Tier: ${currentTier.label}\n• Total Akumulasi: ${totalVolumePcs} Pcs\n• Nilai Bonus Komisi: ${formatRupiah(monthlyCommissionSummary.cashBonusEarned)}\n• Total Ekstra Cuan: ${formatRupiah(monthlyCommissionSummary.totalExtraEarnings)}\n\nMohon diproses ke rekening bank terdaftar kami. Terima kasih banyak!`
+                  `Halo Admin Keuangan ${branding.brandName}, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} (No. WA: ${reseller?.phone}) ingin mengajukan klaim bonus komisi bulanan:\n\n• Level Tier: ${currentTier.label}\n• Total Akumulasi: ${totalVolumePcs} Pcs\n• Nilai Bonus Komisi: ${formatRupiah(monthlyCommissionSummary.cashBonusEarned)}\n• Total Ekstra Cuan: ${formatRupiah(monthlyCommissionSummary.totalExtraEarnings)}\n\nMohon diproses ke rekening bank terdaftar kami. Terima kasih banyak!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -7796,7 +7788,7 @@ export const ResellerPortalClient: React.FC = () => {
                 <span>Masa Berlaku Invoice: 7 Hari Kalender</span>
               </div>
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                Antrean potong kain & alokasi bahan di workshop Armey diamankan selama 7 hari. Segera bagikan invoice resmi ini ke konsumen Anda untuk konfirmasi DP 50%.
+                Antrean potong kain & alokasi bahan di workshop {branding.brandName} diamankan selama 7 hari. Segera bagikan invoice resmi ini ke konsumen Anda untuk konfirmasi DP 50%.
               </p>
             </div>
 
@@ -8130,17 +8122,17 @@ export const ResellerPortalClient: React.FC = () => {
 
             {/* Rekening Tujuan Transfer Pabrik */}
             <div className="p-3.5 rounded-2xl bg-slate-900 text-white text-xs space-y-1.5">
-              <span className="text-[10px] text-slate-400 block uppercase font-bold">Rekening Resmi Pabrik ARMEY CUSTOM:</span>
+              <span className="text-[10px] text-slate-400 block uppercase font-bold">Rekening Resmi Pabrik {branding.brandName}:</span>
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-mono font-bold text-amber-300 block text-sm">BCA: 0831-7310-3143</span>
-                  <span className="text-[10px] text-slate-300 block">a.n PT ARMEY DIGITAMA NUSANTARA</span>
+                  <span className="font-mono font-bold text-amber-300 block text-sm">{primaryFactoryBank?.bankName || 'BCA'}: {primaryFactoryBank?.accountNumber || '123-456-7890'}</span>
+                  <span className="text-[10px] text-slate-300 block">a.n {primaryFactoryBank?.accountHolder || branding.legalName}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText('083173103143');
-                    alert('Nomor rekening BCA berhasil disalin!');
+                    navigator.clipboard.writeText((primaryFactoryBank?.accountNumber || '1234567890').replace(/\D/g, ''));
+                    alert(`Nomor rekening ${primaryFactoryBank?.bankName || 'BCA'} berhasil disalin!`);
                   }}
                   className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold cursor-pointer"
                 >
@@ -8152,8 +8144,8 @@ export const ResellerPortalClient: React.FC = () => {
             {/* Action Buttons */}
             <div className="space-y-2 pt-1">
               <a
-                href={`https://wa.me/6282125633154?text=${encodeURIComponent(
-                  `Halo Admin ARMEY CUSTOM, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} (No WA: ${reseller?.phone}) ingin konfirmasi setoran Saldo Deposit Komitmen Kemitraan sebesar Rp 250.000 ke rekening Armey. Mohon verifikasi aktivasi akun VIP saya. Bukti transfer terlampir. Terima kasih!`
+                href={`https://wa.me/${factoryWaDigits}?text=${encodeURIComponent(
+                  `Halo Admin ${branding.brandName}, saya mitra reseller ${storeBrandName || reseller?.storeName || reseller?.fullName} (No WA: ${reseller?.phone}) ingin konfirmasi setoran Saldo Deposit Komitmen Kemitraan sebesar Rp 250.000 ke rekening ${branding.brandName}. Mohon verifikasi aktivasi akun VIP saya. Bukti transfer terlampir. Terima kasih!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

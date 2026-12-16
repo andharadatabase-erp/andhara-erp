@@ -22,6 +22,7 @@ import { cleanupCompletedOrderPhotos } from './completedOrderPhotoCleanup';
 import { RolePermissionConfig, DEFAULT_ROLES } from './rolePermissionService';
 import { hashPassword, isPasswordHashed, verifyPassword } from './passwordHash';
 import { revokeSessionsForEmployee } from './authSessionStore';
+import { getStageIndexForOrder } from './productionFlowHelper';
 
 // Lokasi file database lokal persisten
 const DATA_DIR = path.join(process.cwd(), '.data');
@@ -1064,8 +1065,9 @@ export function updateOrder(id: string, updates: Partial<MockOrder>): MockOrder 
     'WAITING_FINAL_PAYMENT', 'WAITING_SHIPPING', 'COMPLETED'
   ];
   const existingOrder = db.orders[idx];
-  const existingStageIdx = RELAY_STAGE_ORDER_MAP[existingOrder.productionStatus as string] ?? -1;
-  const newStageIdx = updates.productionStatus ? (RELAY_STAGE_ORDER_MAP[updates.productionStatus as string] ?? -1) : -1;
+  const effectiveFlowOrder = { productionFlow: (updates as any).productionFlow || existingOrder.productionFlow };
+  const existingStageIdx = getStageIndexForOrder(effectiveFlowOrder, existingOrder.productionStatus as string);
+  const newStageIdx = updates.productionStatus ? getStageIndexForOrder(effectiveFlowOrder, updates.productionStatus as string) : -1;
   const isRevisionRequest = updates.spkApprovalStatus === 'REVISION_REQUESTED' || updates.designStatus === 'REVISION' || (updates as any).action === 'REVISION_SPK';
 
   if (updates.productionStatus && newStageIdx < existingStageIdx && !isRevisionRequest) {

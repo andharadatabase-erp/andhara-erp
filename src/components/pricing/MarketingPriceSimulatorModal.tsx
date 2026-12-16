@@ -24,6 +24,7 @@ import { formatRupiah } from '@/lib/utils';
 import { calculateDynamicOrderHpp } from '@/lib/hppCalculationEngine';
 import { getStoredMasterData } from '@/lib/masterDataService';
 import { ARMEY_COMPANY_INFO } from '@/components/marketing/MarketingCanvassingHunterView';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface MarketingPriceSimulatorModalProps {
   isOpen: boolean;
@@ -163,6 +164,7 @@ export const MarketingPriceSimulatorModal: React.FC<MarketingPriceSimulatorModal
   onOpenProposalModal,
   onApplyToNewOrder,
 }) => {
+  const branding = useCompanyBranding();
   const isOwnerOrAdmin = ['owner', 'admin'].includes(currentRole);
 
   // State Input Simulasi
@@ -353,9 +355,11 @@ export const MarketingPriceSimulatorModal: React.FC<MarketingPriceSimulatorModal
 
   // Generate Teks WhatsApp Penawaran Konsumen
   const quotationWhatsAppText = useMemo(() => {
-    return `*PENAWARAN RESMI APPAREL & SERAGAM - PT ARMEY DIGITAMA NUSANTARA*
+    const fullAddr = [branding.address, branding.city, branding.province].filter(Boolean).join(', ');
+    const csPhone = branding.phone || branding.whatsapp || '0812-2000-0001';
+    return `*PENAWARAN RESMI APPAREL & SERAGAM - ${branding.legalName.toUpperCase()}*
 --------------------------------------------------------------------------------
-Halo Bapak/Ibu / Rekan Panitia, terima kasih telah menghubungi *ARMEY CUSTOM*.
+Halo Bapak/Ibu / Rekan Panitia, terima kasih telah menghubungi *${branding.brandName}*.
 Berikut kami sampaikan rincian estimasi resmi untuk rencana pesanan:
 
 👕 *Item Produk:* ${currentProduct.name}
@@ -371,10 +375,10 @@ Total Investasi (${qty} pcs): *${formatRupiah(pricingAnalysis.totalRevenue)}*
 1. GRATIS Pembuatan Desain Mockup Visual 3D
 2. GRATIS Paket Sampel Fisik Bahan Kain & Fitting Size
 3. Jahitan Rapi Standar Garment Bergaransi 100% Ganti Baru
-4. Legalitas Berbadan Hukum Lengkap (PT ARMEY DIGITAMA NUSANTARA - NIB: 2009220008007)
+4. Legalitas Berbadan Hukum Lengkap (${branding.legalName})
 
-Alamat Workshop: Jl. Kp baru no 38, Kel Cigending, RT/RW 003/005 Kec. Ujung Berung Kota Bandung
-Hotline Sales: 0821-2563-3154 / +62 831-7310-3143
+Alamat Workshop: ${fullAddr}
+Hotline Sales: ${csPhone}
 
 Siap kami jadwalkan pengantaran sampel dan antrean produksi pabrik ya kak! 🙏`;
   }, [
@@ -985,7 +989,7 @@ Siap kami jadwalkan pengantaran sampel dan antrean produksi pabrik ya kak! 🙏`
                 <button
                   type="button"
                   onClick={() => {
-                    alert('⛔ DILARANG CLOSING ORDER!\n\nHarga penawaran ini menghasilkan margin laba di bawah 15% (berisiko boncos / tekor modal pabrik).\n\nSistem secara otomatis mengunci pembuatan SPK untuk harga ini demi melindungi profitabilitas workshop.\n\nSilakan naikkan harga jual atau konsultasikan langsung dengan Owner PT ARMEY DIGITAMA NUSANTARA.');
+                    alert(`⛔ DILARANG CLOSING ORDER!\n\nHarga penawaran ini menghasilkan margin laba di bawah 15% (berisiko boncos / tekor modal pabrik).\n\nSistem secara otomatis mengunci pembuatan SPK untuk harga ini demi melindungi profitabilitas workshop.\n\nSilakan naikkan harga jual atau konsultasikan langsung dengan Owner ${branding.legalName}.`);
                   }}
                   className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95 transition-all animate-pulse"
                   title="Dilarang Closing: Margin Laba < 15% (Risiko Boncos). Wajib Approval Owner!"

@@ -598,7 +598,7 @@ export const GlobalNotificationCenter: React.FC<GlobalNotificationCenterProps> =
 
       {/* Flyout Popover Notifikasi B2B Enterprise */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-[340px] sm:w-[420px] rounded-2xl border border-slate-200/90 bg-white shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="fixed inset-x-3 top-16 sm:inset-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-[420px] rounded-2xl border border-slate-200/90 bg-white shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
           {/* Header Panel */}
           <div className="p-3.5 bg-slate-900 text-white">
             <div className="flex items-center justify-between gap-2">
@@ -716,7 +716,7 @@ export const GlobalNotificationCenter: React.FC<GlobalNotificationCenterProps> =
           </div>
 
           {/* List Item Notifikasi (Scrollable) */}
-          <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100 bg-slate-50/50">
+          <div className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto overscroll-contain divide-y divide-slate-100 bg-slate-50/50">
             {filteredNotifications.length === 0 ? (
               <div className="py-12 px-4 text-center">
                 <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 mb-3 shadow-2xs">

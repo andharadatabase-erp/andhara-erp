@@ -347,11 +347,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 md:px-6 backdrop-blur-md">
-      {/* Brand & Sidebar Collapse Toggle */}
-      {/* Brand & Sidebar Collapse / Mobile Toggle */}
-      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        {/* Mobile Hamburger Toggle (HP) */}
+    <header className="sticky top-0 z-30 flex h-14 lg:h-16 w-full items-center justify-between gap-2 border-b border-slate-200/80 bg-white/90 px-2.5 lg:px-6 backdrop-blur-md">
+      {/* Brand & Sidebar Collapse / Mobile & Tablet Toggle */}
+      <div className="flex items-center gap-1.5 lg:gap-2.5 min-w-0 flex-1 lg:flex-initial">
+        {/* Mobile & Tablet Hamburger Toggle (< lg) */}
         {onToggleMobileMenu && (
           <button
             type="button"
@@ -360,19 +359,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.stopPropagation();
               onToggleMobileMenu();
             }}
-            className="flex md:hidden p-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 shadow-2xs hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            className="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-2xs hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
             title="Buka Menu Lengkap ERP"
+            aria-label="Buka Menu Lengkap ERP"
           >
             <Menu className="h-4 w-4 text-slate-800" />
           </button>
         )}
 
-        {/* Desktop Sidebar Toggle (PC/Tablet) */}
+        {/* Desktop Sidebar Toggle (PC >= lg) */}
         {onToggleSidebar && (
           <button
             type="button"
             onClick={onToggleSidebar}
-            className={`hidden md:flex p-1.5 rounded-xl border transition-all cursor-pointer ${
+            className={`hidden lg:flex p-1.5 rounded-xl border transition-all cursor-pointer shrink-0 ${
               isSidebarCollapsed
                 ? 'bg-purple-50 border-purple-200 text-purple-700 hover:bg-purple-100 shadow-2xs'
                 : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
@@ -384,18 +384,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         )}
 
         {/* Logo Icon & Teks Brand Dinamis */}
-        <div className="flex items-center gap-2.5 select-none">
-          <ArmeyAppLogo size="md" />
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="brand-gradient-text text-lg sm:text-xl font-black tracking-tight drop-shadow-xs leading-tight">
+        <div className="flex items-center gap-2 lg:gap-2.5 select-none min-w-0">
+          <ArmeyAppLogo size="sm" showBadge={false} className="lg:hidden" />
+          <ArmeyAppLogo size="md" className="hidden lg:flex" />
+          <div className="flex flex-col min-w-0">
+            <div className="flex items-center gap-1.5 lg:gap-2 min-w-0">
+              <span className="brand-gradient-text text-sm lg:text-xl font-black tracking-tight drop-shadow-xs leading-tight truncate">
                 {branding.brandName}
               </span>
-              <span className="hidden sm:inline-flex rounded-full bg-slate-900 px-2 py-0.5 text-[9px] font-extrabold text-white uppercase tracking-wider shadow-2xs">
+              <span className="hidden lg:inline-flex shrink-0 rounded-full bg-slate-900 px-2 py-0.5 text-[9px] font-extrabold text-white uppercase tracking-wider shadow-2xs">
                 PRO ERP
               </span>
             </div>
-            <span className="text-[10px] font-bold text-slate-400 tracking-wider hidden sm:block">
+            <span className="text-[10px] font-bold text-slate-400 tracking-wider hidden lg:block truncate">
               {branding.tagline || 'Garment & Apparel OS'}
             </span>
           </div>
@@ -403,22 +404,25 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Sisi Tengah & Kanan: Desain Eksekutif Bersih & Bebas Duplikasi */}
-      <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1">
+      <div className="flex items-center justify-end gap-1.5 lg:gap-2.5 shrink-0">
         {/* Tombol Utama: + Order Baru */}
         <button
+          type="button"
           onClick={onOpenNewOrder}
-          className="flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3 sm:px-3.5 py-1.5 text-xs font-semibold shadow-xs hover:shadow-sm transition-all cursor-pointer"
+          className="flex h-9 w-9 lg:w-auto items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white lg:px-3.5 text-xs font-semibold shadow-xs hover:shadow-sm transition-all cursor-pointer shrink-0"
           title="Buat Order / SPK Baru"
+          aria-label="Buat Order Baru"
         >
-          <Plus className="h-3.5 w-3.5 text-slate-300" />
-          <span>Order Baru</span>
+          <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5 text-slate-200 shrink-0" />
+          <span className="hidden lg:inline whitespace-nowrap">Order Baru</span>
         </button>
 
         {/* Indikator Status Cloud Sync & Fast-Sync Manual Button */}
         <button
+          type="button"
           onClick={onFastSync}
           disabled={isManualSyncing}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all shadow-2xs cursor-pointer ${
+          className={`flex h-9 items-center justify-center gap-1.5 px-2 lg:px-2.5 rounded-xl border text-xs font-medium transition-all shadow-2xs cursor-pointer shrink-0 ${
             realtimeStatus === 'connected'
               ? 'bg-emerald-50/80 border-emerald-200 text-emerald-800 hover:bg-emerald-100/80'
               : realtimeStatus === 'connecting'
@@ -432,28 +436,37 @@ export const Navbar: React.FC<NavbarProps> = ({
               ? 'Sedang menghubungkan ke server realtime... Klik untuk coba lagi.'
               : 'Terputus dari cloud realtime. Klik untuk sinkronisasi sekarang.'
           }
+          aria-label="Status Sinkronisasi Cloud"
         >
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 ring-3 ring-emerald-500/20 shrink-0" />
-          <span className="hidden sm:inline text-xs font-medium text-slate-700">
+          <span
+            className={`flex h-2 w-2 rounded-full ring-3 shrink-0 ${
+              realtimeStatus === 'connected'
+                ? 'bg-emerald-500 ring-emerald-500/20'
+                : realtimeStatus === 'connecting'
+                ? 'bg-amber-500 ring-amber-500/20 animate-pulse'
+                : 'bg-rose-500 ring-rose-500/20'
+            }`}
+          />
+          <span className="hidden lg:inline text-xs font-medium text-slate-700 whitespace-nowrap">
             {realtimeStatus === 'connected' ? 'Live Cloud' : realtimeStatus === 'connecting' ? 'Menghubungkan...' : 'Offline'}
           </span>
-          <RotateCcw className={`h-3 w-3 shrink-0 text-slate-400 ${isManualSyncing ? 'animate-spin text-indigo-600' : ''}`} />
+          <RotateCcw className={`h-3 w-3 shrink-0 text-slate-500 ${isManualSyncing ? 'animate-spin text-indigo-600' : ''}`} />
         </button>
 
-        {/* Pengaturan WhatsApp Gateway API (Owner / Admin / Role dengan izin WA Blast atau Pengaturan Sistem) */}
+        {/* Pengaturan WhatsApp Gateway API (Desktop di Navbar; HP & Tablet tersedia di Dropdown Profil) */}
         {onOpenWhatsAppGateway && (currentRole === 'owner' || currentRole === 'admin' || hasMenuAccess(currentRole, 'wa_blast') || hasMenuAccess(currentRole, 'system_settings')) && (
           <button
             type="button"
             onClick={onOpenWhatsAppGateway}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100/90 text-emerald-800 text-xs font-semibold transition-all cursor-pointer"
+            className="hidden lg:flex h-9 items-center gap-1.5 px-2.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100/90 text-emerald-800 text-xs font-semibold transition-all cursor-pointer shrink-0"
             title="Pengaturan WhatsApp Gateway API (Fonnte / WAHA)"
           >
             <MessageSquare className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-            <span className="hidden md:inline">WA Gateway</span>
+            <span className="whitespace-nowrap">WA Gateway</span>
           </button>
         )}
 
-        {/* Pemutar Musik Kerja Santai (Ikon Minimalis) */}
+        {/* Pemutar Musik Kerja Santai (Desktop di Navbar; HP & Tablet di Dropdown Profil) */}
         <button
           type="button"
           onClick={() => {
@@ -461,7 +474,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               window.dispatchEvent(new CustomEvent('armey_open_music_player'));
             }
           }}
-          className="hidden sm:flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+          className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer shrink-0"
           title="ARMEY Radio Santai Musik Kerja"
         >
           <Headphones className="h-4 w-4" />
@@ -480,19 +493,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         />
 
         {/* Profil Pengguna Terpadu (Single Dropdown Popover) */}
-        <div className="relative" ref={profileMenuRef}>
+        <div className="relative shrink-0" ref={profileMenuRef}>
           <button
             type="button"
             onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-            className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 shadow-2xs hover:shadow-xs transition-all cursor-pointer group select-none"
+            className="flex h-9 items-center gap-1.5 lg:gap-2 p-1 lg:pl-1.5 lg:pr-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 shadow-2xs hover:shadow-xs transition-all cursor-pointer group select-none"
             title="Menu Akun & Profil"
+            aria-label="Menu Akun & Profil"
           >
             <img
               src={activeUser?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80'}
               alt={activeUser?.fullName || 'User Avatar'}
-              className="h-7 w-7 sm:h-8 sm:w-8 rounded-full object-cover ring-1 ring-slate-200 group-hover:ring-indigo-400 transition-all shrink-0"
+              className="h-7 w-7 rounded-full object-cover ring-1 ring-slate-200 group-hover:ring-indigo-400 transition-all shrink-0"
             />
-            <div className="text-left hidden md:block">
+            <div className="text-left hidden lg:block">
               <p className="text-xs font-bold text-slate-800 leading-tight truncate max-w-[120px]">
                 {activeUser ? activeUser.fullName : 'Pengguna Sistem'}
               </p>
@@ -500,12 +514,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {currentRole === 'owner' ? 'Owner / CEO' : currentRole.replace('_', ' ')}
               </p>
             </div>
-            <ChevronDown className={`h-3.5 w-3.5 text-slate-400 group-hover:text-slate-600 transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`hidden lg:block h-3.5 w-3.5 text-slate-400 group-hover:text-slate-600 transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180' : ''}`} />
           </button>
 
           {/* Popover Dropdown Menu */}
           {isProfileMenuOpen && (
-            <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-24px)] max-w-[280px] sm:w-64 rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Header Info Akun */}
               <div className="px-3.5 py-2.5 border-b border-slate-100 flex items-center gap-3">
                 <img
@@ -562,6 +576,35 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <UserCheck className="h-4 w-4 text-emerald-600" />
                   <span>Absensi Face ID (Maps)</span>
+                </button>
+
+                {/* Akses Cepat Utilitas Mobile & Tablet (WA Gateway & Musik Kerja) */}
+                {onOpenWhatsAppGateway && (currentRole === 'owner' || currentRole === 'admin' || hasMenuAccess(currentRole, 'wa_blast') || hasMenuAccess(currentRole, 'system_settings')) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsProfileMenuOpen(false);
+                      onOpenWhatsAppGateway();
+                    }}
+                    className="flex lg:hidden w-full items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition-colors cursor-pointer"
+                  >
+                    <MessageSquare className="h-4 w-4 text-emerald-600" />
+                    <span>Pengaturan WA Gateway</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsProfileMenuOpen(false);
+                    if (typeof window !== 'undefined') {
+                      window.dispatchEvent(new CustomEvent('armey_open_music_player'));
+                    }
+                  }}
+                  className="flex lg:hidden w-full items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                >
+                  <Headphones className="h-4 w-4 text-indigo-500" />
+                  <span>Radio Musik Kerja</span>
                 </button>
 
                 <div className="border-t border-slate-100 my-1" />

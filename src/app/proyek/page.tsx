@@ -19,18 +19,20 @@ import {
 } from 'lucide-react';
 
 import { initialOrders, MockOrder } from '@/lib/mockData';
-import { WorkflowStage } from '@/lib/types';
+import { WorkflowStage, ProductionFlowType } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 import { createWhatsAppDirectLink, WhatsAppTemplates } from '@/lib/whatsapp';
 import { SpkPrintModal } from '@/components/orders/SpkPrintModal';
 import { QuotationPrintModal } from '@/components/orders/QuotationPrintModal';
 import { ShippingLabelModal } from '@/components/shipping/ShippingLabelModal';
 import { downloadBlankSpkWordDoc } from '@/lib/spkBlankDocGenerator';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 const TODAY_STR = '2026-09-19';
 
-// Kalkulasi persentase dan label alur kerja
-function getStageProgress(stage: WorkflowStage): { percent: number; label: string; color: string } {
+// Kalkulasi persentase dan label alur kerja (mendukung 2 opsi alur pasca-potong)
+function getStageProgress(stage: WorkflowStage, productionFlow?: ProductionFlowType): { percent: number; label: string; color: string } {
+  const isCuttingToSewing = productionFlow === 'CUTTING_TO_SEWING';
   switch (stage) {
     case 'WAITING_DP':
       return { percent: 10, label: 'Menunggu DP 50%', color: 'from-amber-500 to-orange-500' };
@@ -45,7 +47,7 @@ function getStageProgress(stage: WorkflowStage): { percent: number; label: strin
     case 'APPLICATION':
       return { percent: 68, label: 'Sablon & Bordir Komputer', color: 'from-indigo-500 to-pink-500' };
     case 'SEWING':
-      return { percent: 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
+      return { percent: isCuttingToSewing ? 75 : 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
     case 'QC_PACKING':
       return { percent: 90, label: 'QC, Steam & Packing', color: 'from-amber-600 to-emerald-600' };
     case 'WAITING_FINAL_PAYMENT':
@@ -60,6 +62,7 @@ function getStageProgress(stage: WorkflowStage): { percent: number; label: strin
 }
 
 export default function LatestProjectsPage() {
+  const branding = useCompanyBranding();
   const [orders, setOrders] = useState<MockOrder[]>(initialOrders);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -185,33 +188,35 @@ export default function LatestProjectsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
       {/* HEADER UTAMA */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <Link
               href="/"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 shadow-2xs transition-all"
+              className="flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 shadow-2xs transition-all shrink-0"
+              title="Kembali ke Dashboard ERP"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Dashboard ERP</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Dashboard ERP</span>
             </Link>
-            <div className="h-6 w-px bg-slate-200 hidden sm:block" />
-            <div>
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-slate-900 flex items-center gap-2">
-                <span>📁 Halaman Proyek Terbaru</span>
-                <span className="hidden md:inline-flex rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
-                  ARMEY CUSTOM
+            <div className="h-6 w-px bg-slate-200 hidden sm:block shrink-0" />
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-lg font-black tracking-tight text-slate-900 flex items-center gap-2 min-w-0">
+                <span className="truncate">📁 Proyek Terbaru</span>
+                <span className="hidden md:inline-flex shrink-0 rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
+                  {branding.brandName}
                 </span>
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/order/new"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-armey-800 to-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-700/20 hover:opacity-95 transition-all"
+              className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-xl bg-gradient-to-r from-armey-800 to-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-700/20 hover:opacity-95 transition-all whitespace-nowrap shrink-0"
             >
-              <Plus className="h-4 w-4" />
-              <span>Input Order Baru</span>
+              <Plus className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Input Order Baru</span>
+              <span className="sm:hidden">Order</span>
             </Link>
           </div>
         </div>
@@ -362,7 +367,7 @@ export default function LatestProjectsPage() {
         ) : viewMode === 'GRID' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredOrders.map((order) => {
-              const stage = getStageProgress(order.productionStatus);
+              const stage = getStageProgress(order.productionStatus, order.productionFlow);
               const isOverdue = order.deadline < TODAY_STR && order.productionStatus !== 'COMPLETED';
 
               return (
@@ -527,7 +532,7 @@ export default function LatestProjectsPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredOrders.map((order) => {
-                    const stage = getStageProgress(order.productionStatus);
+                    const stage = getStageProgress(order.productionStatus, order.productionFlow);
                     const isOverdue = order.deadline < TODAY_STR && order.productionStatus !== 'COMPLETED';
 
                     return (

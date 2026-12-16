@@ -1,4 +1,4 @@
-﻿import {
+import {
   Document,
   Packer,
   Paragraph,
@@ -11,6 +11,7 @@
   AlignmentType,
   ShadingType,
 } from 'docx';
+import { getSystemSettingsClient } from './systemSettings';
 
 /**
  * Generator Format Order Kosongan Khusus Customer Format Microsoft Word (.docx)
@@ -74,6 +75,13 @@ function createFieldCell(label: string, valueText: string, widthPercent: number,
 }
 
 export function buildBlankSpkDocx(): Document {
+  const co = getSystemSettingsClient().company;
+  const brandName = co.brandName || 'CV ANDHARA GROUP';
+  const legalName = co.legalName || brandName;
+  const fullAddress = [co.address, co.city, co.province].filter(Boolean).join(', ');
+  const csPhone = co.phone || co.whatsapp || '0812-2000-0001';
+  const cleanWeb = (co.website || 'andharagroup.my.id').replace(/^https?:\/\//, '');
+
   // 1. HEADER KOP DOKUMEN RESMI
   const headerTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
@@ -93,26 +101,25 @@ export function buildBlankSpkDocx(): Document {
               new Paragraph({
                 spacing: { after: 20 },
                 children: [
-                  new TextRun({ text: 'ARMEY ', bold: true, size: 30, color: '0F172A' }),
-                  new TextRun({ text: 'CUSTOM', bold: true, size: 30, color: '4F46E5' }),
+                  new TextRun({ text: brandName.toUpperCase(), bold: true, size: 30, color: '0F172A' }),
                 ],
               }),
               new Paragraph({
                 spacing: { after: 20 },
                 children: [
-                  new TextRun({ text: 'PT ARMEY DIGITAMA NUSANTARA \u2022 Konveksi & Manufaktur Pakaian Custom', bold: true, size: 16, color: '334155' }),
+                  new TextRun({ text: `${legalName} \u2022 ${co.tagline || 'Konveksi & Manufaktur Pakaian Custom'}`, bold: true, size: 16, color: '334155' }),
                 ],
               }),
               new Paragraph({
                 spacing: { after: 20 },
                 children: [
-                  new TextRun({ text: 'Jl. Kp. Baru No. 38, RT 03/RW 05, Kel. Cigending, Kec. Ujungberung, Kota Bandung', size: 15, color: '64748B' }),
+                  new TextRun({ text: fullAddress, size: 15, color: '64748B' }),
                 ],
               }),
               new Paragraph({
                 spacing: { after: 40 },
                 children: [
-                  new TextRun({ text: 'Kontak CS: 0831-7310-3143 / 0821-2563-3154 \u2022 Web: www.armeycustom.com', bold: true, size: 15, color: '4338CA' }),
+                  new TextRun({ text: `Kontak CS: ${csPhone} \u2022 Web: ${cleanWeb}`, bold: true, size: 15, color: '4338CA' }),
                 ],
               }),
             ],
@@ -229,7 +236,7 @@ export function buildBlankSpkDocx(): Document {
               new Paragraph({
                 spacing: { before: 40, after: 40 },
                 children: [
-                  new TextRun({ text: '[ ] J&T Express    [ ] JNE    [ ] SiCepat    [ ] J&T Cargo (Koli Besar)    [ ] Lalamove    [ ] Ambil Workshop', size: 15 }),
+                  new TextRun({ text: '[ ] J&T Express    [ ] JNE    [ ] SiCepat    [ ] J&T Cargo (Koli Besar)    [ ] Lalamove    [ ] Ambil di Kantor CV. Andhara', size: 15 }),
                 ],
               }),
             ],
@@ -542,7 +549,7 @@ export function buildBlankSpkDocx(): Document {
       new TableRow({
         children: [
           new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: allBorders, shading: { type: ShadingType.CLEAR, fill: 'F1F5F9' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Pemesan / Konsumen', bold: true, size: 15 })] })] }),
-          new TableCell({ width: { size: 34, type: WidthType.PERCENTAGE }, borders: allBorders, shading: { type: ShadingType.CLEAR, fill: 'F1F5F9' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Admin Resmi ARMEY CUSTOM', bold: true, size: 15 })] })] }),
+          new TableCell({ width: { size: 34, type: WidthType.PERCENTAGE }, borders: allBorders, shading: { type: ShadingType.CLEAR, fill: 'F1F5F9' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Admin Resmi ${brandName}`, bold: true, size: 15 })] })] }),
           new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: allBorders, shading: { type: ShadingType.CLEAR, fill: 'F1F5F9' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Tim Produksi & QC', bold: true, size: 15 })] })] }),
         ],
       }),
@@ -635,10 +642,11 @@ export async function generateBlankSpkDocxBlob(): Promise<Blob> {
  */
 export async function downloadBlankSpkWordDoc() {
   if (typeof window === 'undefined') return;
+  const safeBrand = (getSystemSettingsClient().company.brandName || 'ANDHARA').toUpperCase().replace(/[^A-Z0-9]+/g, '_');
 
   try {
     // 1. Prioritaskan API route server untuk memastikan file biner .docx asli 100% utuh tanpa eror korup di browser tablet/HP
-    const filename = `FORMAT_ORDER_KOSONGAN_CUSTOMER_ARMEY_${new Date().toISOString().split('T')[0]}.docx`;
+    const filename = `FORMAT_ORDER_KOSONGAN_CUSTOMER_${safeBrand}_${new Date().toISOString().split('T')[0]}.docx`;
     const link = document.createElement('a');
     link.href = '/api/download/format-order-docx';
     link.download = filename;
@@ -652,7 +660,7 @@ export async function downloadBlankSpkWordDoc() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `FORMAT_ORDER_KOSONGAN_CUSTOMER_ARMEY_${new Date().toISOString().split('T')[0]}.docx`;
+      link.download = `FORMAT_ORDER_KOSONGAN_CUSTOMER_${safeBrand}_${new Date().toISOString().split('T')[0]}.docx`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -669,11 +677,15 @@ export const downloadBlankOrderCustomerDoc = downloadBlankSpkWordDoc;
  * HTML Fallback Generator (Tetap dipertahankan untuk kompatibilitas cetak browser jika diperlukan)
  */
 export function generateBlankSpkDocHtml(): string {
+  const co = getSystemSettingsClient().company;
+  const brandName = co.brandName || 'CV ANDHARA GROUP';
+  const legalName = co.legalName || brandName;
+  const safeBrand = brandName.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
   return `<!DOCTYPE html>
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
 <head>
   <meta charset="utf-8">
-  <title>FORMAT_ORDER_KOSONGAN_CUSTOMER_ARMEY_CUSTOM</title>
+  <title>FORMAT_ORDER_KOSONGAN_CUSTOMER_${safeBrand}</title>
   <style>
     body { font-family: Calibri, Arial, sans-serif; font-size: 9pt; color: #0f172a; margin: 0; padding: 15pt; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 5pt; }
@@ -682,8 +694,8 @@ export function generateBlankSpkDocHtml(): string {
   </style>
 </head>
 <body>
-  <div style="font-size: 16pt; font-weight: bold; color: #0f172a;">ARMEY <span style="color: #4f46e5;">CUSTOM</span></div>
-  <div style="font-size: 8pt; font-weight: bold; color: #334155;">PT ARMEY DIGITAMA NUSANTARA &bull; Konveksi & Manufaktur Pakaian Custom</div>
+  <div style="font-size: 16pt; font-weight: bold; color: #0f172a;">${brandName}</div>
+  <div style="font-size: 8pt; font-weight: bold; color: #334155;">${legalName} &bull; ${co.tagline || 'Konveksi & Manufaktur Pakaian Custom'}</div>
   <div class="section-title">FORMAT ORDER KOSONGAN CUSTOMER</div>
   <p style="font-size: 8pt; color: #64748b;">Silakan buka file format .docx untuk tata letak lengkap dengan tabel terstruktur di WPS Office, Microsoft Word, atau Google Docs.</p>
 </body>

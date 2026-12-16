@@ -1,5 +1,6 @@
 import { MockOrder } from './mockData';
 import { WorkflowStage, ProductionPhotoProof } from './types';
+import { resolveProductionFlow } from './productionFlowHelper';
 
 export interface StageMilestoneDoc {
   key: WorkflowStage;
@@ -342,14 +343,15 @@ export function resolveAllOrderPhotos(order: MockOrder | null | undefined): Prod
     });
   }
 
+  const isCuttingToSewing = resolveProductionFlow(order) === 'CUTTING_TO_SEWING';
   const STAGE_ORDER_MAP: Record<string, number> = {
     WAITING_DP: 0,
     WAITING_DESIGN: 1,
     WAITING_APPROVAL: 1,
     WAITING_PURCHASING: 2,
     CUTTING: 3,
-    APPLICATION: 4,
-    SEWING: 5,
+    APPLICATION: isCuttingToSewing ? 5 : 4,
+    SEWING: isCuttingToSewing ? 4 : 5,
     QC_PACKING: 6,
     WAITING_FINAL_PAYMENT: 7,
     WAITING_SHIPPING: 8,

@@ -144,6 +144,15 @@ body {
   }
 }
 
+/* Hilangkan scrollbar visual pada container horizontal mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Hilangkan tap highlight biru/abu-abu pada mobile */
 * {
   -webkit-tap-highlight-color: transparent;

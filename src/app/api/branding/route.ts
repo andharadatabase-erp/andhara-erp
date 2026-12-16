@@ -12,6 +12,9 @@ export async function GET() {
   try {
     const settings = getSystemSettingsDb();
     const company = settings?.company || DEFAULT_SYSTEM_SETTINGS.company;
+    const banks = Array.isArray(settings?.banks) && settings.banks.length > 0
+      ? settings.banks.filter((b: any) => b.isActive !== false)
+      : DEFAULT_SYSTEM_SETTINGS.banks;
 
     return NextResponse.json(
       {
@@ -21,9 +24,15 @@ export async function GET() {
           brandName: (company.brandName && company.brandName.trim()) || DEFAULT_SYSTEM_SETTINGS.company.brandName,
           tagline: (company.tagline && company.tagline.trim()) || DEFAULT_SYSTEM_SETTINGS.company.tagline,
           logoUrl: company.logoUrl || '',
+          address: company.address || DEFAULT_SYSTEM_SETTINGS.company.address,
           city: company.city || DEFAULT_SYSTEM_SETTINGS.company.city,
           province: company.province || DEFAULT_SYSTEM_SETTINGS.company.province,
+          postalCode: company.postalCode || DEFAULT_SYSTEM_SETTINGS.company.postalCode,
+          phone: company.phone || DEFAULT_SYSTEM_SETTINGS.company.phone,
+          whatsapp: company.whatsapp || DEFAULT_SYSTEM_SETTINGS.company.whatsapp,
+          email: company.email || DEFAULT_SYSTEM_SETTINGS.company.email,
           website: company.website || DEFAULT_SYSTEM_SETTINGS.company.website,
+          banks,
           updatedAt: settings?.updatedAt || new Date().toISOString(),
         },
       },

@@ -42,24 +42,25 @@ import {
 import { UserRole } from '@/lib/types';
 import { CanvassingTargetLead, JabarRegionZone, EducationLevel } from '@/app/api/marketing-canvassing/route';
 import { DataTablePagination } from '@/components/common/DataTablePagination';
+import { DEFAULT_SYSTEM_SETTINGS } from '@/lib/systemSettings';
 
 // =========================================================================
 // DATA RESMI PERUSAHAAN & KATALOG PRODUK ARMEY CUSTOM
 // =========================================================================
 export const ARMEY_COMPANY_INFO = {
-  name: 'PT ARMEY DIGITAMA NUSANTARA',
-  brand: 'ARMEY CUSTOM APPAREL & MERCHANDISE',
-  nib: '2009220008007',
-  address: 'Jl. Kp baru no 38, Kel Cigending, RT/RW 003/005 Kec. Ujung Berung Kota Bandung',
-  city: 'Kota Bandung, Jawa Barat',
-  email: 'armeycustom@gmail.com',
-  phone1: '0821-2563-3154',
-  phone2: '+62 831-7310-3143',
-  website: 'https://armeycustom.com',
-  director: 'Ardiansyah Saputra, S.E.',
+  name: DEFAULT_SYSTEM_SETTINGS.company.legalName,
+  brand: DEFAULT_SYSTEM_SETTINGS.company.brandName,
+  nib: '-',
+  address: [DEFAULT_SYSTEM_SETTINGS.company.address, DEFAULT_SYSTEM_SETTINGS.company.city, DEFAULT_SYSTEM_SETTINGS.company.province].filter(Boolean).join(', '),
+  city: [DEFAULT_SYSTEM_SETTINGS.company.city, DEFAULT_SYSTEM_SETTINGS.company.province].filter(Boolean).join(', '),
+  email: DEFAULT_SYSTEM_SETTINGS.company.email,
+  phone1: DEFAULT_SYSTEM_SETTINGS.company.phone,
+  phone2: DEFAULT_SYSTEM_SETTINGS.company.whatsapp,
+  website: DEFAULT_SYSTEM_SETTINGS.company.website,
+  director: 'Direktur Utama',
   directorRole: 'Direktur Utama',
-  logoUrl: '/armey-official-emblem.png',
-  logoWhiteUrl: '/armey-official-emblem.png',
+  logoUrl: DEFAULT_SYSTEM_SETTINGS.company.logoUrl || '',
+  logoWhiteUrl: DEFAULT_SYSTEM_SETTINGS.company.logoUrl || '',
 };
 
 export interface ArmeyCatalogItem {

@@ -35,6 +35,8 @@ import {
   Calculator,
 } from 'lucide-react';
 import { WebsiteQuickEstimatorModal } from '@/components/pricing/WebsiteQuickEstimatorModal';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
+import { getStoredMasterData } from '@/lib/masterDataService';
 import {
   getStoredProductTypes,
   saveStoredProductTypes,
@@ -268,6 +270,7 @@ function DefaultFabricVisual({ item }: { item: FabricItem }) {
 // KOMPONEN UTAMA KATALOG
 // ============================================================================
 function KatalogContent() {
+  const branding = useCompanyBranding();
   const searchParams = useSearchParams();
   const initialTabParam = searchParams.get('tab');
   const initialTab: 'pakaian' | 'percetakan' | 'sublime' | 'kain' =
@@ -935,73 +938,75 @@ function KatalogContent() {
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* HEADER UTAMA DENGAN ANIMASI TEKS GRADIENT ARMEY CUSTOM */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 py-3.5 shadow-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3.5 shadow-xl">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand & Tombol Kembali */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <Link
               href="/"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs shrink-0"
               title="Kembali ke Dashboard ERP"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-indigo-400" />
-              <span className="hidden sm:inline">Dashboard ERP</span>
+              <ArrowLeft className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Dashboard ERP</span>
             </Link>
 
-            <div className="h-5 w-px bg-slate-800 hidden sm:block" />
+            <div className="h-5 w-px bg-slate-800 hidden sm:block shrink-0" />
 
-            <div className="flex items-center gap-2">
-              <span className="brand-gradient-text text-lg sm:text-xl font-black tracking-tight drop-shadow-xs select-none">
-                ARMEY CUSTOM
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="brand-gradient-text text-sm sm:text-xl font-black tracking-tight drop-shadow-xs select-none truncate">
+                {branding.brandName}
               </span>
-              <span className="hidden md:inline-flex rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+              <span className="hidden md:inline-flex shrink-0 rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
                 Katalog Resmi
               </span>
             </div>
           </div>
 
           {/* Quick Action & Status Hak Akses */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isOwner ? (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black shadow-xs">
-                <Unlock className="h-3.5 w-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Mode Owner Aktif (Edit Harga & Foto)</span>
+              <div className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black shadow-xs shrink-0">
+                <Unlock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Mode Owner Aktif (Edit Harga & Foto)</span>
                 <span className="sm:hidden">Owner</span>
               </div>
             ) : isDesigner ? (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black shadow-xs">
-                <Unlock className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="hidden sm:inline">Mode Tim Desain Aktif (Ganti Foto)</span>
+              <div className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black shadow-xs shrink-0">
+                <Unlock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Mode Tim Desain Aktif (Ganti Foto)</span>
                 <span className="sm:hidden">Desain</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition-colors cursor-pointer"
+                className="flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition-colors cursor-pointer shrink-0"
                 title="Masuk sebagai Owner / Tim Desain"
+                aria-label="Akses Khusus"
               >
-                <Lock className="h-3.5 w-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Akses Khusus</span>
+                <Lock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">Akses Khusus</span>
               </button>
             )}
 
             <Link
               href="/track"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs shrink-0"
               title="Lacak Progres Pesanan & Resi Pengiriman"
+              aria-label="Lacak Pesanan"
             >
-              <Search className="h-3.5 w-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Lacak Pesanan</span>
+              <Search className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Lacak Pesanan</span>
             </Link>
 
             <button
               type="button"
               onClick={() => setIsQuickEstimatorOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer active:scale-95"
+              className="flex h-9 items-center gap-1.5 px-2.5 sm:px-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:opacity-95 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
               title="Kalkulator Hitung Estimasi Harga Cepat"
             >
-              <Calculator className="h-3.5 w-3.5 text-slate-950" />
+              <Calculator className="h-3.5 w-3.5 text-slate-950 shrink-0" />
               <span className="hidden sm:inline">Quick Estimator</span>
               <span className="sm:hidden">Estimasi</span>
             </button>
@@ -1467,7 +1472,7 @@ function KatalogContent() {
               <div>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Shirt className="h-5 w-5 text-indigo-400" />
-                  <span>Koleksi {unifiedApparelList.length} Model Pakaian ARMEY CUSTOM</span>
+                  <span>Koleksi {unifiedApparelList.length} Model Pakaian {branding.brandName}</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Menampilkan {filteredApparel.length} model busana custom berkualitas konveksi pabrik
@@ -2136,7 +2141,7 @@ function KatalogContent() {
               <div>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Layers className="h-5 w-5 text-emerald-400" />
-                  <span>Koleksi Lengkap Bahan Kain ARMEY CUSTOM</span>
+                  <span>Koleksi Lengkap Bahan Kain {branding.brandName}</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Menampilkan {filteredFabrics.length} bahan tekstil bersertifikat dan standar garment berkualitas
@@ -2732,12 +2737,27 @@ function KatalogContent() {
             </div>
 
             {/* Standar Size Chart Ukuran Busana */}
-            {selectedApparelModal.sizeChart && selectedApparelModal.sizeChart.length > 0 && (
+            {(() => {
+              let effectiveSizeChart = selectedApparelModal.sizeChart || [];
+              if (typeof window !== 'undefined') {
+                try {
+                  const masterProds = getStoredMasterData().products || [];
+                  const targetName = (selectedApparelModal.name || '').toLowerCase().trim();
+                  const foundMaster =
+                    masterProds.find((mp) => mp.name.toLowerCase().trim() === targetName && mp.sizeChart && mp.sizeChart.length > 0) ||
+                    masterProds.find((mp) => mp.id === selectedApparelModal.id && mp.sizeChart && mp.sizeChart.length > 0);
+                  if (foundMaster?.sizeChart && foundMaster.sizeChart.length > 0) {
+                    effectiveSizeChart = foundMaster.sizeChart;
+                  }
+                } catch {}
+              }
+              if (effectiveSizeChart.length === 0) return null;
+              return (
               <div className="mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                     <Shirt className="h-4 w-4 text-indigo-400" />
-                    Panduan Ukuran (Size Chart Standar Konveksi ARMEY):
+                    Panduan Ukuran (Size Chart Standar {branding.brandName}):
                   </h4>
                   <span className="text-[10px] text-slate-500 font-semibold">Satuan: Centimeter (cm)</span>
                 </div>
@@ -2753,7 +2773,7 @@ function KatalogContent() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/60 font-mono text-slate-300">
-                      {selectedApparelModal.sizeChart.slice(0, 6).map((sc, scIdx) => (
+                      {effectiveSizeChart.filter((sc) => sc.size.toLowerCase() !== 'custom').slice(0, 8).map((sc, scIdx) => (
                         <tr key={scIdx} className="hover:bg-slate-900/40">
                           <td className="px-2.5 py-1 font-bold text-indigo-400">{sc.size}</td>
                           <td className="px-2.5 py-1">{sc.chestWidthCm ? `${sc.chestWidthCm} cm` : '-'}</td>
@@ -2766,10 +2786,11 @@ function KatalogContent() {
                   </table>
                 </div>
                 <p className="text-[10px] text-slate-500 italic">
-                  *Tersedia juga ukuran jumbo (3XL s/d 7XL) & ukuran custom tailor sesuai permintaan khusus pemesan.
+                  *Tersedia juga ukuran jumbo &amp; ukuran custom tailor sesuai permintaan khusus pemesan.
                 </p>
               </div>
-            )}
+              );
+            })()}
 
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
               <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
@@ -3328,7 +3349,7 @@ function KatalogContent() {
 
       {/* FOOTER */}
       <footer className="mt-auto border-t border-slate-800 py-6 px-4 sm:px-6 text-center text-xs text-slate-500">
-        <p>© 2026 ARMEY CUSTOM — Pabrik Konveksi & Garment Terpercaya. Seluruh Hak Cipta Dilindungi.</p>
+        <p>© {new Date().getFullYear()} {branding.brandName} — {branding.tagline || 'Pabrik Konveksi & Garment Terpercaya'}. Seluruh Hak Cipta Dilindungi.</p>
         <p className="mt-1">Melayani Pengiriman ke Seluruh Indonesia via JNE, J&T, Lion Parcel, Dakota Cargo, & Wahana.</p>
       </footer>
     </div>
@@ -3342,7 +3363,7 @@ export default function KatalogPage() {
         <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">
           <div className="flex items-center gap-3">
             <div className="h-6 w-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-            <span className="text-sm font-bold">Memuat Katalog ARMEY CUSTOM...</span>
+            <span className="text-sm font-bold">Memuat Katalog...</span>
           </div>
         </div>
       }

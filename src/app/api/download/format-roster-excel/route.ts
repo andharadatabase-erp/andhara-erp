@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { generateBlankRosterExcelHtml, generateBlankRosterCsv } from '@/lib/shippingCalculator';
+import { getSystemSettingsDb } from '@/lib/dbClient';
+import { DEFAULT_SYSTEM_SETTINGS } from '@/lib/systemSettings';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +9,9 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format') || 'excel';
+    const settings = getSystemSettingsDb();
+    const brandName = (settings?.company?.brandName && settings.company.brandName.trim()) || DEFAULT_SYSTEM_SETTINGS.company.brandName;
+    const safeBrand = brandName.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
 
     if (format === 'csv') {
       const csvData = generateBlankRosterCsv();
@@ -15,7 +20,7 @@ export async function GET(request: Request) {
       return new NextResponse(csvWithBom, {
         headers: {
           'Content-Type': 'text/csv; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="FORMAT_DATA_NAMA_UKURAN_SERAGAM_ARMEY_CUSTOM.csv"',
+          'Content-Disposition': `attachment; filename="FORMAT_DATA_NAMA_UKURAN_SERAGAM_${safeBrand}.csv"`,
           'Cache-Control': 'no-cache',
         },
       });
@@ -26,7 +31,7 @@ export async function GET(request: Request) {
     return new NextResponse(htmlTable, {
       headers: {
         'Content-Type': 'application/vnd.ms-excel; charset=utf-8',
-        'Content-Disposition': 'attachment; filename="FORMAT_DATA_NAMA_UKURAN_SERAGAM_ARMEY_CUSTOM.xls"',
+        'Content-Disposition': `attachment; filename="FORMAT_DATA_NAMA_UKURAN_SERAGAM_${safeBrand}.xls"`,
         'Cache-Control': 'no-cache',
       },
     });

@@ -241,8 +241,8 @@ export const WorkMusicPlayer: React.FC = () => {
         <div
           className={`fixed z-40 select-none print:hidden transition-all duration-300 ${
             isMinimized
-              ? 'bottom-16 right-16 sm:right-20 md:bottom-5 md:right-22'
-              : 'bottom-16 sm:bottom-18 md:bottom-16 right-3 sm:right-6'
+              ? 'bottom-20 left-3 sm:left-auto sm:right-48 md:bottom-5 md:right-22'
+              : 'bottom-20 left-3 right-3 sm:left-auto sm:right-6 md:bottom-16'
           }`}
         >
           {isMinimized ? (

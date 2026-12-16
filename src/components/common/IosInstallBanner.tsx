@@ -166,7 +166,7 @@ export const IosInstallBanner: React.FC<IosInstallBannerProps> = ({ onOpenModal 
 
       {/* FLOATING BANNER */}
       <div 
-        className="fixed bottom-3 inset-x-3 z-40 max-w-lg mx-auto animate-in slide-in-from-bottom-5 duration-300 print:hidden"
+        className="fixed bottom-20 md:bottom-4 inset-x-3 z-40 max-w-lg mx-auto animate-in slide-in-from-bottom-5 duration-300 print:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div className={`rounded-2xl p-3 shadow-2xl border flex items-center gap-3 backdrop-blur-md ${

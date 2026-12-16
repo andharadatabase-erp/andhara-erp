@@ -70,74 +70,71 @@ export const DigitalMarketingDedicatedDashboard: React.FC = () => {
   const avgRoas = campaigns.length > 0 ? (campaigns.reduce((acc, c) => acc + c.roas, 0) / campaigns.length).toFixed(1) : '0';
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* 1. Header Banner Digital Marketing */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-600 via-blue-700 to-indigo-950 p-6 sm:p-8 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-cyan-200 text-xs font-black uppercase tracking-wider border border-white/20">
-              <Zap className="h-3.5 w-3.5 text-cyan-300" />
-              <span>Akuisisi Prospek Digital & Manajemen Iklan Berbayar</span>
+    <div className="space-y-5 animate-in fade-in duration-200">
+      {/* 1. Header Digital Marketing */}
+      <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
+              <Zap className="h-3.5 w-3.5 text-slate-600" />
+              <span>Akuisisi Prospek Digital &amp; Manajemen Iklan</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Pusat Komando Digital Marketing & Ads Performance
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Digital Marketing &amp; Ads Performance
             </h1>
-            <p className="text-xs sm:text-sm text-cyan-100 max-w-2xl font-medium">
-              Pantau alokasi budget iklan Meta & TikTok Ads, konversi leads masuk ke WhatsApp tim sales, biaya per lead (CPL), dan efektivitas ROAS secara real-time.
+            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+              Pantau alokasi budget iklan, konversi leads masuk ke WhatsApp tim sales, biaya per lead (CPL), dan efektivitas ROAS.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 text-center min-w-[120px]">
-              <span className="text-[10px] text-cyan-200 uppercase font-black block">Target ROAS</span>
-              <span className="text-xl font-black text-amber-300 mt-0.5 block">&gt; 5.0x</span>
-              <span className="text-[9px] text-cyan-200 block">Sangat Profitabel</span>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-center min-w-[110px]">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold block">Target ROAS</span>
+              <span className="text-lg font-bold text-emerald-700 mt-0.5 block">&gt; 5.0x</span>
+              <span className="text-[10px] text-slate-400 block">Profitabel</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 text-center min-w-[120px]">
-              <span className="text-[10px] text-cyan-200 uppercase font-black block">Target CPL</span>
-              <span className="text-xl font-black text-white mt-0.5 block">&lt; Rp 15.000</span>
-              <span className="text-[9px] text-cyan-200 block">Per Lead WA</span>
+            <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-center min-w-[110px]">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold block">Target CPL</span>
+              <span className="text-lg font-bold text-slate-900 mt-0.5 block">&lt; Rp 15.000</span>
+              <span className="text-[10px] text-slate-400 block">Per Lead WA</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* BILAH SWITCHER MODE: Ads Performance vs Trafik Web (Live) */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      {/* BILAH SWITCHER MODE */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
           <button
             onClick={() => setActiveView('ADS')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeView === 'ADS'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Zap className="h-4 w-4" />
-            <span>Manajemen Ads & ROAS</span>
+            <Zap className="h-3.5 w-3.5 text-slate-600" />
+            <span>Manajemen Ads &amp; ROAS</span>
           </button>
 
           <button
             onClick={() => setActiveView('WEB_TRAFFIC')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeView === 'WEB_TRAFFIC'
-                ? 'bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 text-white shadow-sm ring-1 ring-cyan-400/50'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Globe className="h-4 w-4 text-cyan-500" />
-            <span>Trafik Web (Live www.andharagroup.com)</span>
-            <span className="relative flex h-2 w-2 ml-0.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+            <Globe className="h-3.5 w-3.5 text-slate-600" />
+            <span>Trafik Web (Live)</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </button>
         </div>
 
         <div className="hidden sm:flex items-center gap-2 pr-2 text-[11px] text-slate-500">
-          <span>Mode Aktif:</span>
-          <span className="font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-            {activeView === 'ADS' ? '📊 Kampanye Iklan Berbayar' : '🌐 Real-time Beacon Analytics'}
+          <span>Tampilan:</span>
+          <span className="font-semibold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            {activeView === 'ADS' ? 'Kampanye Iklan Berbayar' : 'Statistik Pengunjung Web'}
           </span>
         </div>
       </div>

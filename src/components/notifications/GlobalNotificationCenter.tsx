@@ -581,7 +581,7 @@ export const GlobalNotificationCenter: React.FC<GlobalNotificationCenterProps> =
             ? 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50 shadow-2xs hover:border-indigo-300'
             : 'bg-slate-50/80 border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-100'
         }`}
-        title="Pusat Notifikasi & Antrean Kerja ARMEY"
+        title="Pusat Notifikasi & Antrean Kerja Andhara System"
       >
         <Bell className={`h-4 w-4 ${unreadCount > 0 ? 'text-indigo-600' : ''}`} />
 

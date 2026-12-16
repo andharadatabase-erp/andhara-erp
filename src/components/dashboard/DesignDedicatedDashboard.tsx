@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   Share2,
   Eye,
-  EyeOff,
   ArrowRight,
   Shirt,
   Image as ImageIcon,
@@ -22,20 +21,22 @@ import {
   Send,
   ListTodo,
   LayoutGrid,
-  Coins,
   Video,
   Compass,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';
-import { formatRupiah } from '@/lib/utils';
 import {
-  calculateDesignerBonus,
-  DESIGN_BONUS_RATES,
   resolveDesignCategory,
   isDesignMockupApproved,
 } from '@/lib/designBonusService';
 import { useCompanyBranding } from '@/lib/useCompanyBranding';
+
+const DESIGN_CATEGORY_LABELS: Record<'KONVEKSI' | 'SUBLIME' | 'PERCETAKAN', string> = {
+  KONVEKSI: 'Mockup Konveksi',
+  SUBLIME: 'Mockup Sublime',
+  PERCETAKAN: 'Mockup Percetakan',
+};
 
 interface DesignDedicatedDashboardProps {
   orders: MockOrder[];
@@ -63,34 +64,6 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
   const [filterTab, setFilterTab] = useState<'ALL' | 'WAITING_DESIGN' | 'WAITING_APPROVAL' | 'REVISION' | 'APPROVED'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'TODO_LIST' | 'GRID'>('TODO_LIST');
-
-  // Model Privasi untuk Menyembunyikan / Menampilkan Nominal Bonus
-  const [isPrivacyMode, setIsPrivacyMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('armey_design_bonus_privacy') === 'true';
-    }
-    return false;
-  });
-
-  const togglePrivacyMode = () => {
-    setIsPrivacyMode((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('armey_design_bonus_privacy', String(next));
-      } catch {}
-      return next;
-    });
-  };
-
-  const formatPrivateBonus = (amount: number) => {
-    if (isPrivacyMode) return 'Rp ••••••••';
-    return formatRupiah(amount);
-  };
-
-  // Akumulasi Bonus Desain Realtime (Tersinkron dengan 24+ SPK Ter-ACC)
-  const bonusSummary = useMemo(() => {
-    return calculateDesignerBonus(orders, 'Fariz Arsy', 'THIS_MONTH');
-  }, [orders]);
 
   // Kelompokkan Pesanan Berdasarkan Status Desain (Termasuk yang sudah di-ACC & masuk workshop)
   const designOrders = useMemo(() => {
@@ -291,29 +264,31 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* 1. Header Banner Studio Desain Kreatif */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-800 via-indigo-900 to-slate-950 p-6 sm:p-8 text-white shadow-xl border border-purple-800/40">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="space-y-5 animate-in fade-in duration-200">
+      {/* 1. Header Studio Desain Kreatif */}
+      <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-purple-200 text-xs font-black uppercase tracking-wider border border-white/20">
-              <Sparkles className="h-3.5 w-3.5 text-purple-300" />
-              <span>Dashboard Khusus Divisi Desain Grafis • Fariz Arsy</span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
+                <Palette className="h-3.5 w-3.5 text-slate-600" />
+                <span>Divisi Desain Grafis &bull; {branding.brandName || 'CV ANDHARA'}</span>
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Studio Komando Desain, Mockup ACC & Bonus Kinerja
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Desain &amp; Mockup ACC
             </h1>
-            <p className="text-xs sm:text-sm text-purple-100 max-w-2xl font-medium leading-relaxed">
-              Pantau to-do list antrean mockup, kirim tautan approval ke WhatsApp konsumen, pantau catatan revisi, dan raih bonus desain setiap kali mockup berhasil di-ACC klien!
+            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+              Pantau antrean mockup, kirim tautan approval ke WhatsApp konsumen, dan tangani catatan revisi klien.
             </p>
 
-            {/* Quick Action Buttons to Open Tabs */}
-            <div className="flex flex-wrap items-center gap-2 pt-2">
+            {/* Quick Action Buttons */}
+            <div className="flex flex-wrap items-center gap-2 pt-1.5">
               {onOpenDesignStudio && (
                 <button
                   type="button"
                   onClick={onOpenDesignStudio}
-                  className="px-3 py-1.5 rounded-xl bg-purple-600/80 hover:bg-purple-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-semibold text-xs flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer active:scale-95"
                 >
                   <Palette className="h-3.5 w-3.5" />
                   <span>Studio Mockup 3D</span>
@@ -323,9 +298,9 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
                 <button
                   type="button"
                   onClick={onOpenContentCreator}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Video className="h-3.5 w-3.5" />
+                  <Video className="h-3.5 w-3.5 text-slate-500" />
                   <span>Content Creator Studio</span>
                 </button>
               )}
@@ -333,19 +308,19 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
                 <button
                   type="button"
                   onClick={onOpenProductCatalog}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600/80 hover:bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Tag className="h-3.5 w-3.5" />
-                  <span>Tabel Produk & Harga (121 Item)</span>
+                  <Tag className="h-3.5 w-3.5 text-slate-500" />
+                  <span>Tabel Produk &amp; Harga</span>
                 </button>
               )}
               {onOpenInformationBoard && (
                 <button
                   type="button"
                   onClick={onOpenInformationBoard}
-                  className="px-3 py-1.5 rounded-xl bg-amber-500/80 hover:bg-amber-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Compass className="h-3.5 w-3.5" />
+                  <Compass className="h-3.5 w-3.5 text-slate-500" />
                   <span>Papan Informasi</span>
                 </button>
               )}
@@ -353,175 +328,42 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
           </div>
 
           {/* Quick Metrics Badge */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-center min-w-[110px]">
-              <span className="text-[10px] text-purple-200 uppercase font-black block">SLA Desain</span>
-              <span className="text-xl font-black text-white mt-0.5 block">&lt; 4 Jam</span>
-              <span className="text-[9px] text-purple-300 block">Standar Cepat</span>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-center min-w-[105px]">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold block">SLA Desain</span>
+              <span className="text-lg font-bold text-slate-900 mt-0.5 block">&lt; 4 Jam</span>
+              <span className="text-[10px] text-slate-400 block">Standar Cepat</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-center min-w-[110px]">
-              <span className="text-[10px] text-purple-200 uppercase font-black block">Tingkat ACC</span>
-              <span className="text-xl font-black text-amber-300 mt-0.5 block">98.5%</span>
-              <span className="text-[9px] text-purple-300 block">Klien Puas</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. BAROMETER BONUS DESAIN REALTIME (SINGKRON SLIP GAJI & KEUANGAN) */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-950 via-indigo-900 to-slate-900 p-6 sm:p-7 text-white shadow-xl border-2 border-purple-500/40">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="p-2 rounded-xl bg-amber-400 text-slate-950 font-black">
-                  <Coins className="h-5 w-5" />
-                </span>
-                <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 block">
-                    Sistem Bonus Mockup ACC Realtime
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">
-                    Bonus Desain Terkumpul Bulan Ini
-                  </h3>
-                </div>
-              </div>
-
-              {/* Tombol Model Privasi (Privacy Toggle) */}
-              <button
-                type="button"
-                onClick={togglePrivacyMode}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border shadow-sm ${
-                  isPrivacyMode
-                    ? 'bg-amber-400 text-slate-950 border-amber-300 ring-2 ring-amber-400/40 hover:bg-amber-300'
-                    : 'bg-white/15 hover:bg-white/25 text-white border-white/20 backdrop-blur-md'
-                }`}
-                title={isPrivacyMode ? 'Klik untuk membuka nominal bonus' : 'Klik untuk menyembunyikan nominal bonus (Model Privasi)'}
-              >
-                {isPrivacyMode ? <EyeOff className="h-4 w-4 text-slate-950 shrink-0" /> : <Eye className="h-4 w-4 text-emerald-300 shrink-0" />}
-                <span>{isPrivacyMode ? 'Privasi: Tersembunyi (Sensor ON)' : 'Privasi: Terlihat (Sensor OFF)'}</span>
-              </button>
-            </div>
-
-            {/* Total Bonus Realtime Display */}
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono tracking-tight">
-                {formatPrivateBonus(bonusSummary.totalBonus)}
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-purple-200 bg-purple-900/60 px-3 py-1 rounded-xl border border-purple-500/30">
-                ✅ Dari {bonusSummary.totalAccCount} SPK Mockup Berhasil Di-ACC
-              </span>
-            </div>
-
-            {/* Rincian Tarif Per Kategori */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-purple-200 flex items-center gap-1">
-                    <Shirt className="h-3.5 w-3.5 text-purple-300" />
-                    Mockup Konveksi
-                  </span>
-                  <span className="text-[10px] bg-purple-500/40 text-purple-200 font-black px-1.5 py-0.5 rounded">
-                    {formatRupiah(DESIGN_BONUS_RATES.KONVEKSI.bonusAmount)} / SPK
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{bonusSummary.konveksiAccCount} SPK</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
-                    +{formatPrivateBonus(bonusSummary.konveksiBonus)}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-sky-200 flex items-center gap-1">
-                    <Sparkles className="h-3.5 w-3.5 text-sky-300" />
-                    Mockup Sublime
-                  </span>
-                  <span className="text-[10px] bg-sky-500/40 text-sky-200 font-black px-1.5 py-0.5 rounded">
-                    {formatRupiah(DESIGN_BONUS_RATES.SUBLIME.bonusAmount)} / SPK
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{bonusSummary.sublimeAccCount} SPK</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
-                    +{formatPrivateBonus(bonusSummary.sublimeBonus)}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-amber-200 flex items-center gap-1">
-                    <Tag className="h-3.5 w-3.5 text-amber-300" />
-                    Mockup Percetakan
-                  </span>
-                  <span className="text-[10px] bg-amber-500/40 text-amber-200 font-black px-1.5 py-0.5 rounded">
-                    {formatRupiah(DESIGN_BONUS_RATES.PERCETAKAN.bonusAmount)} / SPK
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{bonusSummary.percetakanAccCount} SPK</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
-                    +{formatPrivateBonus(bonusSummary.percetakanBonus)}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Catatan Sinkronisasi Slip Gaji & Keuangan */}
-            <div className="flex items-center gap-2 text-[11px] text-purple-200/90 pt-1">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-              <span>
-                <b>Otomatis Tersinkron:</b> Bonus langsung dijumlahkan pada <b>Slip Gaji HRD (Fariz Arsy)</b> dan tercatat di <b>Jurnal Pengeluaran Keuangan (Beban Bonus Desain)</b>.
-              </span>
-            </div>
-          </div>
-
-          {/* Potensi Bonus Tertunda */}
-          <div className="lg:max-w-xs w-full p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col justify-between space-y-3">
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block">
-                Potensi Bonus Antrean
-              </span>
-              <span className="text-2xl font-black text-amber-300 font-mono block mt-1">
-                +{formatPrivateBonus(bonusSummary.potentialPendingBonus)}
-              </span>
-              <p className="text-[11px] text-purple-100 mt-1 leading-snug">
-                Peluang bonus tambahan jika mockup yang sedang dikerjakan atau menunggu di-ACC disetujui oleh konsumen.
-              </p>
-            </div>
-
-            <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs font-bold text-purple-200">
-              <span>Total Antrean Desain:</span>
-              <span className="font-mono text-white">{bonusSummary.totalQueueCount} SPK</span>
+            <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-center min-w-[105px]">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold block">Tingkat ACC</span>
+              <span className="text-lg font-bold text-emerald-700 mt-0.5 block">98.5%</span>
+              <span className="text-[10px] text-slate-400 block">Klien Puas</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. Top Metrik 4 Kartu Status Desain */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 2. Top Metrik 4 Kartu Status Desain */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Antrean Mockup Baru */}
         <div 
           onClick={() => setFilterTab('WAITING_DESIGN')}
-          className={`p-5 rounded-3xl border transition-all cursor-pointer ${
-            filterTab === 'WAITING_DESIGN' ? 'bg-purple-50 border-purple-400 shadow-md ring-2 ring-purple-400/30' : 'bg-white border-slate-200 hover:shadow-md'
+          className={`p-5 rounded-2xl border bg-white transition-all cursor-pointer shadow-2xs ${
+            filterTab === 'WAITING_DESIGN' ? 'border-slate-900 ring-1 ring-slate-900/10' : 'border-slate-200 hover:border-slate-300'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-purple-700">
+            <span className="text-xs font-semibold text-slate-500">
               Antrean Mockup Baru
             </span>
-            <div className="p-2.5 rounded-2xl bg-purple-100 text-purple-700">
-              <Clock className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
+              <Clock className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-3xl font-black text-purple-950 mt-2">
-            {queueWaitingDesign.length} <span className="text-sm text-purple-600 font-bold">SPK</span>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
+            {queueWaitingDesign.length} <span className="text-sm text-slate-500 font-medium">SPK</span>
           </h3>
-          <p className="text-[11px] text-purple-700 font-medium mt-1">
+          <p className="text-[11px] text-slate-500 mt-1">
             Menunggu visualisasi desain 2D/3D
           </p>
         </div>
@@ -529,22 +371,22 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
         {/* Menunggu ACC Klien */}
         <div 
           onClick={() => setFilterTab('WAITING_APPROVAL')}
-          className={`p-5 rounded-3xl border transition-all cursor-pointer ${
-            filterTab === 'WAITING_APPROVAL' ? 'bg-pink-50 border-pink-400 shadow-md ring-2 ring-pink-400/30' : 'bg-white border-slate-200 hover:shadow-md'
+          className={`p-5 rounded-2xl border bg-white transition-all cursor-pointer shadow-2xs ${
+            filterTab === 'WAITING_APPROVAL' ? 'border-slate-900 ring-1 ring-slate-900/10' : 'border-slate-200 hover:border-slate-300'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-pink-700">
+            <span className="text-xs font-semibold text-slate-500">
               Menunggu ACC Klien
             </span>
-            <div className="p-2.5 rounded-2xl bg-pink-100 text-pink-700">
-              <Share2 className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
+              <Share2 className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-3xl font-black text-pink-950 mt-2">
-            {queueWaitingApproval.length} <span className="text-sm text-pink-600 font-bold">Mockup</span>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
+            {queueWaitingApproval.length} <span className="text-sm text-slate-500 font-medium">Mockup</span>
           </h3>
-          <p className="text-[11px] text-pink-700 font-medium mt-1">
+          <p className="text-[11px] text-slate-500 mt-1">
             Link approval sudah terkirim ke konsumen
           </p>
         </div>
@@ -552,73 +394,73 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
         {/* Revisi Masuk */}
         <div 
           onClick={() => setFilterTab('REVISION')}
-          className={`p-5 rounded-3xl border transition-all cursor-pointer ${
-            filterTab === 'REVISION' ? 'bg-amber-50 border-amber-400 shadow-md ring-2 ring-amber-400/30' : 'bg-white border-slate-200 hover:shadow-md'
+          className={`p-5 rounded-2xl border bg-white transition-all cursor-pointer shadow-2xs ${
+            filterTab === 'REVISION' ? 'border-slate-900 ring-1 ring-slate-900/10' : 'border-slate-200 hover:border-slate-300'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
+            <span className="text-xs font-semibold text-slate-500">
               Revisi Desain Masuk
             </span>
-            <div className="p-2.5 rounded-2xl bg-amber-100 text-amber-700">
-              <AlertTriangle className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-100">
+              <AlertTriangle className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-3xl font-black text-amber-950 mt-2">
-            {queueRevision.length} <span className="text-sm text-amber-600 font-bold">Permintaan</span>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
+            {queueRevision.length} <span className="text-sm text-slate-500 font-medium">Permintaan</span>
           </h3>
-          <p className="text-[11px] text-amber-700 font-medium mt-1">
+          <p className="text-[11px] text-slate-500 mt-1">
             Catatan revisi dari konsumen
           </p>
         </div>
 
-        {/* Selesai Di-ACC (Bonus Cair) */}
+        {/* Selesai Di-ACC */}
         <div 
           onClick={() => setFilterTab('APPROVED')}
-          className={`p-5 rounded-3xl border transition-all cursor-pointer ${
-            filterTab === 'APPROVED' ? 'bg-emerald-50 border-emerald-400 shadow-md ring-2 ring-emerald-400/30' : 'bg-white border-slate-200 hover:shadow-md'
+          className={`p-5 rounded-2xl border bg-white transition-all cursor-pointer shadow-2xs ${
+            filterTab === 'APPROVED' ? 'border-slate-900 ring-1 ring-slate-900/10' : 'border-slate-200 hover:border-slate-300'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800">
-              Desain Di-ACC (Bonus Cair)
+            <span className="text-xs font-semibold text-slate-500">
+              Desain Di-ACC
             </span>
-            <div className="p-2.5 rounded-2xl bg-emerald-100 text-emerald-700">
-              <CheckCircle2 className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100">
+              <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-3xl font-black text-emerald-950 mt-2">
-            {queueApproved.length} <span className="text-sm text-emerald-600 font-bold">SPK</span>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
+            {queueApproved.length} <span className="text-sm text-slate-500 font-medium">SPK</span>
           </h3>
-          <p className="text-[11px] text-emerald-700 font-medium mt-1">
-            Diteruskan ke Purchasing & Meja Potong
+          <p className="text-[11px] text-slate-500 mt-1">
+            Diteruskan ke Purchasing &amp; Meja Potong
           </p>
         </div>
       </div>
 
-      {/* 4. Controls: Toggle Mode Tampilan (Tabel To-Do List vs Grid Kartu) + Filter + Search */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-4 rounded-3xl border border-slate-200 shadow-xs">
+      {/* 4. Controls: Toggle Mode Tampilan + Filter + Search */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2">
           {/* Mode Tampilan Switcher */}
           <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
             <button
               type="button"
               onClick={() => setViewMode('TODO_LIST')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'TODO_LIST'
-                  ? 'bg-purple-700 text-white shadow-xs'
+                  ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <ListTodo className="h-3.5 w-3.5" />
-              <span>Tabel To-Do List Desain</span>
+              <span>Tabel To-Do List</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('GRID')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'GRID'
-                  ? 'bg-purple-700 text-white shadow-xs'
+                  ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -631,40 +473,40 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
           <div className="flex flex-wrap items-center gap-1">
             <button
               onClick={() => setFilterTab('ALL')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                filterTab === 'ALL' ? 'bg-purple-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                filterTab === 'ALL' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               Semua ({designOrders.length})
             </button>
             <button
               onClick={() => setFilterTab('WAITING_DESIGN')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                filterTab === 'WAITING_DESIGN' ? 'bg-purple-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                filterTab === 'WAITING_DESIGN' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               Butuh Mockup ({queueWaitingDesign.length})
             </button>
             <button
               onClick={() => setFilterTab('WAITING_APPROVAL')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                filterTab === 'WAITING_APPROVAL' ? 'bg-pink-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                filterTab === 'WAITING_APPROVAL' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               Menunggu ACC ({queueWaitingApproval.length})
             </button>
             <button
               onClick={() => setFilterTab('REVISION')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                filterTab === 'REVISION' ? 'bg-amber-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                filterTab === 'REVISION' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               Revisi ({queueRevision.length})
             </button>
             <button
               onClick={() => setFilterTab('APPROVED')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                filterTab === 'APPROVED' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                filterTab === 'APPROVED' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               Di-ACC ({queueApproved.length})
@@ -686,20 +528,20 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
 
       {/* 5A. TABEL TO-DO LIST DESAIN (REQUEST UTAMA USER) */}
       {viewMode === 'TODO_LIST' ? (
-        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
           <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ListTodo className="h-5 w-5 text-purple-600" />
+              <ListTodo className="h-5 w-5 text-slate-700" />
               <div>
-                <h3 className="text-sm font-black text-slate-900">
-                  Tabel To-Do List Desain & Antrean Mockup
+                <h3 className="text-sm font-bold text-slate-900">
+                  Tabel To-Do List Desain &amp; Antrean Mockup
                 </h3>
                 <p className="text-[11px] text-slate-500">
                   Daftar pekerjaan desain visual yang harus diselesaikan dan status persetujuan (ACC) konsumen.
                 </p>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200">
+            <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
               {filteredList.length} Item Ditampilkan
             </span>
           </div>
@@ -707,13 +549,12 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-600 font-black text-[11px] uppercase tracking-wider">
-                  <th className="p-3.5">No. & SPK</th>
-                  <th className="p-3.5">Konsumen & Instansi</th>
-                  <th className="p-3.5">Produk & Qty</th>
+                <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-600 font-bold text-[11px] uppercase tracking-wider">
+                  <th className="p-3.5">No. &amp; SPK</th>
+                  <th className="p-3.5">Konsumen &amp; Instansi</th>
+                  <th className="p-3.5">Produk &amp; Qty</th>
                   <th className="p-3.5">Kategori Desain</th>
                   <th className="p-3.5">Status Mockup</th>
-                  <th className="p-3.5 text-right">Nilai Bonus Desain</th>
                   <th className="p-3.5">Deadline</th>
                   <th className="p-3.5 text-center">Aksi Cepat</th>
                 </tr>
@@ -721,14 +562,14 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
               <tbody className="divide-y divide-slate-100 font-medium">
                 {filteredList.map((order, idx) => {
                   const category = resolveDesignCategory(order);
-                  const rule = DESIGN_BONUS_RATES[category];
+                  const categoryLabel = DESIGN_CATEGORY_LABELS[category];
                   const isApproved = isDesignMockupApproved(order);
                   const isRevision = !isApproved && (order.designStatus === 'REVISION' || order.spkApprovalStatus === 'REVISION_REQUESTED');
                   const isWaitingAcc = !isApproved && !isRevision && (order.productionStatus === 'WAITING_APPROVAL' || Boolean(order.mockupDesign));
                   const isWaitingMockup = !isApproved && !isRevision && !order.mockupDesign && order.productionStatus === 'WAITING_DESIGN';
 
                   return (
-                    <tr key={order.id} className="hover:bg-purple-50/40 transition-colors">
+                    <tr key={order.id} className="hover:bg-slate-50/80 transition-colors">
                       {/* No & SPK */}
                       <td className="p-3.5">
                         <div className="flex items-center gap-2">
@@ -736,7 +577,7 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
                             #{idx + 1}
                           </span>
                           <div>
-                            <span className="font-mono font-black text-purple-700 block">
+                            <span className="font-mono font-bold text-slate-900 block">
                               {order.spkNumber || order.id}
                             </span>
                             <span className="text-[10px] text-slate-400">
@@ -770,62 +611,33 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
                         </div>
                       </td>
 
-                      {/* Kategori Desain & Badge Tarif */}
+                      {/* Kategori Desain */}
                       <td className="p-3.5">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10px] font-black border ${
-                          category === 'KONVEKSI'
-                            ? 'bg-purple-50 text-purple-700 border-purple-200'
-                            : category === 'SUBLIME'
-                            ? 'bg-sky-50 text-sky-700 border-sky-200'
-                            : 'bg-amber-50 text-amber-700 border-amber-200'
-                        }`}>
-                          {category === 'KONVEKSI' && <Shirt className="h-3 w-3" />}
-                          {category === 'SUBLIME' && <Sparkles className="h-3 w-3" />}
-                          {category === 'PERCETAKAN' && <Tag className="h-3 w-3" />}
-                          <span>{rule.label}</span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                          {category === 'KONVEKSI' && <Shirt className="h-3 w-3 text-slate-500" />}
+                          {category === 'SUBLIME' && <Sparkles className="h-3 w-3 text-slate-500" />}
+                          {category === 'PERCETAKAN' && <Tag className="h-3 w-3 text-slate-500" />}
+                          <span>{categoryLabel}</span>
                         </span>
                       </td>
 
                       {/* Status Mockup */}
                       <td className="p-3.5">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black border ${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
                           isApproved
-                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                             : isRevision
-                            ? 'bg-amber-100 text-amber-800 border-amber-300 animate-pulse'
+                            ? 'bg-amber-50 text-amber-700 border-amber-200'
                             : isWaitingAcc
-                            ? 'bg-pink-100 text-pink-800 border-pink-300'
-                            : 'bg-purple-100 text-purple-800 border-purple-300'
+                            ? 'bg-sky-50 text-sky-700 border-sky-200'
+                            : 'bg-slate-100 text-slate-700 border-slate-200'
                         }`}>
-                          {isApproved ? '✅ SUDAH DI-ACC' : isRevision ? '⚠️ REVISI MASUK' : isWaitingAcc ? '⏳ MENUNGGU ACC' : '⚡ BUTUH MOCKUP'}
+                          {isApproved ? 'Sudah Di-ACC' : isRevision ? 'Revisi Masuk' : isWaitingAcc ? 'Menunggu ACC' : 'Butuh Mockup'}
                         </span>
                         {isRevision && (order.revisionNotes || order.spkRevisionNotes) && (
                           <span className="block text-[10px] text-amber-700 italic max-w-xs truncate mt-0.5" title={order.revisionNotes || order.spkRevisionNotes}>
                             &quot;{order.revisionNotes || order.spkRevisionNotes}&quot;
                           </span>
-                        )}
-                      </td>
-
-                      {/* Nilai Bonus Desain */}
-                      <td className="p-3.5 text-right font-mono">
-                        {isApproved ? (
-                          <div>
-                            <span className="font-black text-emerald-700 text-xs">
-                              +{isPrivacyMode ? 'Rp •••••' : formatRupiah(rule.bonusAmount)}
-                            </span>
-                            <span className="block text-[9px] text-emerald-600 font-bold">
-                              Masuk Slip Gaji ✅
-                            </span>
-                          </div>
-                        ) : (
-                          <div>
-                            <span className="font-bold text-amber-600 text-xs">
-                              Potensi {isPrivacyMode ? 'Rp •••••' : formatRupiah(rule.bonusAmount)}
-                            </span>
-                            <span className="block text-[9px] text-slate-400">
-                              (Menunggu ACC)
-                            </span>
-                          </div>
                         )}
                       </td>
 
@@ -871,7 +683,7 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
 
                 {filteredList.length === 0 && (
                   <tr>
-                    <td colSpan={8} className="p-10 text-center text-slate-400 italic">
+                    <td colSpan={7} className="p-10 text-center text-slate-400 italic">
                       Tidak ada to-do list desain pada filter ini.
                     </td>
                   </tr>
@@ -885,7 +697,7 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredList.map((order) => {
             const category = resolveDesignCategory(order);
-            const rule = DESIGN_BONUS_RATES[category];
+            const categoryLabel = DESIGN_CATEGORY_LABELS[category];
             const isApproved = isDesignMockupApproved(order);
             const isRevision = !isApproved && (order.designStatus === 'REVISION' || order.spkApprovalStatus === 'REVISION_REQUESTED');
             const isWaitingAcc = !isApproved && !isRevision && (order.productionStatus === 'WAITING_APPROVAL' || Boolean(order.mockupDesign));
@@ -894,63 +706,60 @@ export const DesignDedicatedDashboard: React.FC<DesignDedicatedDashboardProps> =
             return (
               <div
                 key={order.id}
-                className={`rounded-3xl border bg-white p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4 ${
-                  isRevision ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-200'
+                className={`rounded-2xl border bg-white p-5 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between space-y-4 ${
+                  isRevision ? 'border-amber-300 ring-1 ring-amber-300/30' : 'border-slate-200'
                 }`}
               >
                 <div className="space-y-3">
                   {/* Header Kartu */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-xs font-black text-purple-700 block">
+                      <span className="font-mono text-xs font-bold text-slate-700 block">
                         {order.spkNumber || order.id}
                       </span>
-                      <h4 className="font-black text-sm text-slate-900 leading-snug mt-0.5">
+                      <h4 className="font-bold text-sm text-slate-900 leading-snug mt-0.5">
                         {order.customerName}
                       </h4>
                       <p className="text-[11px] text-slate-500">{order.organization || 'Konsumen Perorangan'}</p>
                     </div>
 
-                    <div className="text-right space-y-1">
-                      <span className={`px-2.5 py-1 rounded-xl text-[10px] font-black border block ${
+                    <div className="text-right">
+                      <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border block ${
                         isApproved
-                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                           : isRevision
-                          ? 'bg-amber-100 text-amber-800 border-amber-300 animate-pulse'
+                          ? 'bg-amber-50 text-amber-700 border-amber-200'
                           : isWaitingAcc
-                          ? 'bg-pink-100 text-pink-800 border-pink-300'
-                          : 'bg-purple-100 text-purple-800 border-purple-300'
+                          ? 'bg-sky-50 text-sky-700 border-sky-200'
+                          : 'bg-slate-100 text-slate-700 border-slate-200'
                       }`}>
-                        {isApproved ? 'SUDAH ACC' : isRevision ? 'REVISI MASUK' : isWaitingAcc ? 'MENUNGGU ACC' : 'BUTUH MOCKUP'}
-                      </span>
-                      <span className="text-[10px] font-mono font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200 block">
-                        Bonus: {isPrivacyMode ? 'Rp •••••' : formatRupiah(rule.bonusAmount)}
+                        {isApproved ? 'Sudah ACC' : isRevision ? 'Revisi Masuk' : isWaitingAcc ? 'Menunggu ACC' : 'Butuh Mockup'}
                       </span>
                     </div>
                   </div>
 
                   {/* Catatan Revisi Jika Ada */}
                   {isRevision && (order.revisionNotes || order.spkRevisionNotes) && (
-                    <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
                       <span className="font-bold flex items-center gap-1 text-[11px] text-amber-800">
                         <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                         Catatan Revisi dari Konsumen:
                       </span>
-                      <p className="text-[11px] italic bg-white/70 p-2 rounded-xl border border-amber-100 font-medium">
+                      <p className="text-[11px] italic bg-white/70 p-2 rounded-lg border border-amber-100 font-medium">
                         &quot;{order.revisionNotes || order.spkRevisionNotes}&quot;
                       </p>
                     </div>
                   )}
 
                   {/* Spesifikasi Produk */}
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5 text-xs">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between font-bold">
                       <span className="text-slate-600">Produk:</span>
                       <span className="text-slate-900">{order.productType} ({order.totalQty} Pcs)</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500">Kategori & Tarif:</span>
-                      <span className="font-bold text-purple-700">{rule.label}</span>
+                      <span className="text-slate-500">Kategori:</span>
+                      <span className="font-semibold text-slate-700">{categoryLabel}</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-500">Bahan:</span>

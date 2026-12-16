@@ -1144,20 +1144,6 @@ export const OwnerExecutiveDashboard: React.FC<OwnerExecutiveDashboardProps> = (
                     </button>
                   )}
 
-                  {onNavigateTab && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsToolsMenuOpen(false);
-                        onNavigateTab('marketing_canvassing');
-                      }}
-                      className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
-                    >
-                      <Compass className="h-3.5 w-3.5 text-slate-500" />
-                      <span>Peta Prospek Lapangan</span>
-                    </button>
-                  )}
-
                   <button
                     type="button"
                     onClick={() => {

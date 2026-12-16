@@ -9,9 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['var(--font-sans)', 'Plus Jakarta Sans', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Lato', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['var(--font-sans)', 'Lato', 'sans-serif'],
         mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        xs: ['0.84375rem', { lineHeight: '1.35rem' }],
+        sm: ['0.9375rem', { lineHeight: '1.45rem' }],
+        base: ['1.03125rem', { lineHeight: '1.55rem' }],
+        lg: ['1.15625rem', { lineHeight: '1.7rem' }],
+        xl: ['1.3125rem', { lineHeight: '1.85rem' }],
+        '2xl': ['1.5625rem', { lineHeight: '2.05rem' }],
+        '3xl': ['1.9375rem', { lineHeight: '2.35rem' }],
       },
       colors: {
         armey: {

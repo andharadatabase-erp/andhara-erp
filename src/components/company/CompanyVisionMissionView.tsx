@@ -39,7 +39,7 @@ const DEFAULT_DATA: VisionMissionData = {
   missions: [
     'Memberikan pelayanan tercepat, ramah, dan solutif dengan garansi mutu 100% bebas cacat bagi setiap konsumen setia.',
     'Menerapkan otomasi teknologi manufaktur modern, smart ERP, mesin bordir & sablon digital presisi tinggi untuk memimpin industri apparel nasional.',
-    'Membangun budaya kerja kekeluargaan yang disiplin, religius, berintegritas tinggi, dan menjamin kesejahteraan lahir batin seluruh tim ARMEY.',
+    'Membangun budaya kerja kekeluargaan yang disiplin, religius, berintegritas tinggi, dan menjamin kesejahteraan lahir batin seluruh tim CV ANDHARA.',
     'Mewujudkan efisiensi rantai pasok zero-waste, ketepatan waktu pengiriman tanpa kompromi, dan harga yang kompetitif bagi seluruh lapisan masyarakat.',
     'Menjadikan setiap helai pakaian sebagai sarana ibadah dan keberkahan dengan komitmen sedekah rutin, Jumat Berkah, dan kepedulian lingkungan hidup.',
   ],
@@ -77,7 +77,7 @@ const DEFAULT_DATA: VisionMissionData = {
     { year: '2029', title: 'Tender Korporasi BUMN & Ekspor Asia Tenggara', desc: 'Menjadi mitra pengadaan seragam instansi BUMN skala nasional dan mulai penetrasi pasar seragam regional.' },
     { year: '2030', title: 'Pabrik Garment Terpadu Ramah Lingkungan', desc: 'Kawasan industri konveksi hijau mandiri dengan fasilitas asrama karyawan dan kesejahteraan paripurna.' },
   ],
-  ceoMessage: 'Perusahaan ini dibangun bukan sekadar untuk mencari laba, melainkan wadah perjuangan kita bersama untuk membanggakan keluarga, memajukan industri sandang Indonesia, dan menebar kebaikan. Setiap helai benang yang Anda jahit, setiap desain yang Anda ciptakan, dan setiap pesanan yang Anda kemas adalah bukti kehebatan tangan-tangan berkah tim ARMEY.',
+  ceoMessage: 'Perusahaan ini dibangun bukan sekadar untuk mencari laba, melainkan wadah perjuangan kita bersama untuk membanggakan keluarga, memajukan industri sandang Indonesia, dan menebar kebaikan. Setiap helai benang yang Anda jahit, setiap desain yang Anda ciptakan, dan setiap pesanan yang Anda kemas adalah bukti kehebatan tangan-tangan berkah tim CV ANDHARA.',
   lastUpdated: 'September 2026',
 };
 
@@ -288,7 +288,7 @@ export const CompanyVisionMissionView: React.FC<CompanyVisionMissionViewProps> =
                 Langkah Nyata Eksekusi Harian
               </span>
               <h2 className="text-xl font-black text-slate-900 tracking-tight">
-                5 MISI STRATEGIS ARMEY
+                5 MISI STRATEGIS {(branding.brandName || 'CV ANDHARA').toUpperCase()}
               </h2>
             </div>
           </div>
@@ -358,7 +358,7 @@ export const CompanyVisionMissionView: React.FC<CompanyVisionMissionViewProps> =
             </div>
           </div>
           <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-            DNA Insan ARMEY
+            DNA Insan {branding.brandName || 'CV ANDHARA'}
           </span>
         </div>
 

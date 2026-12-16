@@ -632,98 +632,87 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* 1. Header Banner Purchasing & Shipping */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-800 via-emerald-800 to-slate-950 p-6 sm:p-8 text-white shadow-xl border border-teal-700/40">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-teal-200 text-xs font-black uppercase tracking-wider border border-white/20">
-              <Boxes className="h-3.5 w-3.5 text-teal-300" />
-              <span>Divisi Terpadu Purchasing, Heat Press & Logistik • Faisal Akbar</span>
+    <div className="space-y-5 animate-in fade-in duration-200">
+      {/* 1. Header Purchasing & Shipping */}
+      <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
+              <Boxes className="h-3.5 w-3.5 text-slate-600" />
+              <span>Divisi Purchasing, Heat Press &amp; Logistik &bull; {branding.brandName || 'CV ANDHARA'}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Pusat Komando Purchasing, Heat Press & Shipping
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Purchasing, Heat Press &amp; Shipping
             </h1>
-            <p className="text-xs sm:text-sm text-teal-100 max-w-2xl font-medium leading-relaxed">
-              Kelola pengadaan bahan kain gudang, catat hasil pekerjaan heat press & sablon harian/lembur berbonus langsung cair ke slip gaji, hingga pengemasan dan cetak resi ekspedisi.
+            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+              Kelola pengadaan bahan kain gudang, catat pekerjaan heat press &amp; lembur, hingga pengemasan dan resi ekspedisi.
             </p>
           </div>
 
           {/* Quick Action Tools */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {onTabChange && (
-              <button
-                type="button"
-                onClick={() => onTabChange('inventory')}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-teal-500/25 hover:bg-teal-500/35 text-white font-bold text-xs border border-teal-300/40 backdrop-blur-md transition-all cursor-pointer shadow-xs active:scale-95"
-                title="Buka Stok Gudang Bahan Baku & Katalog Roll Kain"
-              >
-                <Boxes className="h-4 w-4 text-teal-300" />
-                <span>Stok Gudang Bahan</span>
-              </button>
-            )}
-            {onOpenBarcodeScanner && (
-              <button
-                type="button"
-                onClick={() => onOpenBarcodeScanner()}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-teal-900 hover:bg-teal-50 font-black text-xs shadow-lg transition-all active:scale-95 cursor-pointer"
-              >
-                <Scan className="h-4 w-4 text-teal-600" />
-                <span>Scan Barcode Roll</span>
-              </button>
-            )}
-            {onOpenFabricCalc && (
-              <button
-                type="button"
-                onClick={onOpenFabricCalc}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/30 hover:bg-black/40 text-white font-bold text-xs border border-white/30 backdrop-blur-md transition-all cursor-pointer"
-              >
-                <Calculator className="h-4 w-4 text-emerald-400" />
-                <span>Hitung Yard/Kg Kain</span>
-              </button>
-            )}
-            {onOpenShippingLabel && (
-              <button
-                type="button"
-                onClick={() => onOpenShippingLabel()}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/20 transition-all cursor-pointer"
-              >
-                <Printer className="h-4 w-4 text-sky-300" />
-                <span>Cetak Label Resi</span>
-              </button>
-            )}
-            {onOpenSuratJalan && (
-              <button
-                type="button"
-                onClick={() => onOpenSuratJalan()}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-teal-500/30 hover:bg-teal-500/40 text-white font-bold text-xs border border-teal-300/40 transition-all cursor-pointer shadow-sm active:scale-95"
-                title="Buat & Cetak Surat Jalan Ekspedisi"
-              >
-                <FileText className="h-4 w-4 text-amber-300" />
-                <span>Bikin Surat Jalan</span>
-              </button>
-            )}
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 setSelectedPurchasingOrder(null);
                 setIsPurchasingModalOpen(true);
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black text-xs shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-semibold text-xs shadow-2xs transition-all active:scale-95 cursor-pointer"
               title="Catat Belanja Bahan Kain, Benang & Aksesoris"
             >
-              <ShoppingBag className="h-4 w-4 text-slate-950" />
+              <ShoppingBag className="h-3.5 w-3.5" />
               <span>Catat Belanja Bahan</span>
             </button>
+            {onOpenBarcodeScanner && (
+              <button
+                type="button"
+                onClick={() => onOpenBarcodeScanner()}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
+              >
+                <Scan className="h-3.5 w-3.5 text-slate-500" />
+                <span>Scan Barcode Roll</span>
+              </button>
+            )}
             {onOpenReceiptOcr && (
               <button
                 type="button"
                 onClick={() => onOpenReceiptOcr()}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg transition-all active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
                 title="AI Scan otomatis nota belanja"
               >
-                <Camera className="h-4 w-4 text-slate-950" />
+                <Camera className="h-3.5 w-3.5 text-slate-500" />
                 <span>AI Scan Nota</span>
+              </button>
+            )}
+            {onOpenSuratJalan && (
+              <button
+                type="button"
+                onClick={() => onOpenSuratJalan()}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
+                title="Buat & Cetak Surat Jalan Ekspedisi"
+              >
+                <FileText className="h-3.5 w-3.5 text-slate-500" />
+                <span>Surat Jalan</span>
+              </button>
+            )}
+            {onOpenShippingLabel && (
+              <button
+                type="button"
+                onClick={() => onOpenShippingLabel()}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
+              >
+                <Printer className="h-3.5 w-3.5 text-slate-500" />
+                <span>Label Resi</span>
+              </button>
+            )}
+            {onOpenFabricCalc && (
+              <button
+                type="button"
+                onClick={onOpenFabricCalc}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
+              >
+                <Calculator className="h-3.5 w-3.5 text-slate-500" />
+                <span>Hitung Kain</span>
               </button>
             )}
           </div>
@@ -731,22 +720,20 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
       </div>
 
       {/* ==================== 1.5. NAVIGASI UTAMA DIVISI PURCHASING ==================== */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2.5 rounded-3xl border border-slate-200 shadow-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
           <button
             type="button"
             onClick={() => setMainNavTab('OPERASIONAL')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mainNavTab === 'OPERASIONAL'
-                ? 'bg-gradient-to-r from-teal-700 to-emerald-700 text-white shadow-md'
-                : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Boxes className="h-4 w-4" />
-            <span>Antrean Bahan & Shipping</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-              mainNavTab === 'OPERASIONAL' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
-            }`}>
+            <Boxes className="h-3.5 w-3.5 text-slate-600" />
+            <span>Antrean Bahan &amp; Shipping</span>
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200/80 text-slate-700">
               {allOrders.length} SPK
             </span>
           </button>
@@ -754,22 +741,20 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
           <button
             type="button"
             onClick={() => setMainNavTab('EXPENSES')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mainNavTab === 'EXPENSES'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md'
-                : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Receipt className="h-4 w-4" />
-            <span>Pengeluaran Belanja Purchasing</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-              mainNavTab === 'EXPENSES' ? 'bg-black/20 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'
-            }`}>
+            <Receipt className="h-3.5 w-3.5 text-slate-600" />
+            <span>Belanja Purchasing</span>
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200/80 text-slate-700">
               {purchasingTransactions.length} Nota
             </span>
             {unrecordedOrders.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black animate-pulse shadow-xs">
-                {unrecordedOrders.length} SPK Belum Diinput
+              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-semibold">
+                {unrecordedOrders.length} Belum Diinput
               </span>
             )}
           </button>
@@ -777,17 +762,15 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
           <button
             type="button"
             onClick={() => setMainNavTab('PRESS_BONUS')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mainNavTab === 'PRESS_BONUS'
-                ? 'bg-gradient-to-r from-emerald-700 to-teal-800 text-white shadow-md'
-                : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Flame className="h-4 w-4 text-amber-400" />
-            <span>Bonus Heat Press & Lembur</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black font-mono ${
-              mainNavTab === 'PRESS_BONUS' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-            }`}>
+            <Flame className="h-3.5 w-3.5 text-slate-600" />
+            <span>Bonus Heat Press &amp; Lembur</span>
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
               +{formatPrivateBonus(pressSummary.grandTotalApproved)}
             </span>
           </button>
@@ -796,40 +779,40 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
             <button
               type="button"
               onClick={() => onTabChange('inventory')}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black text-slate-700 hover:text-teal-700 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 transition-all cursor-pointer shadow-xs active:scale-95 ml-1"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer"
               title="Akses modul lengkap Stok Gudang Bahan Baku & Katalog Roll Kain"
             >
-              <Package className="h-4 w-4 text-teal-600" />
-              <span>Stok Gudang Bahan Baku</span>
+              <Package className="h-3.5 w-3.5 text-slate-500" />
+              <span>Stok Gudang</span>
             </button>
           )}
         </div>
 
         {/* Live Sync Status Indicator */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Sync Keuangan Real-Time (Cash Flow & Kas)</span>
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-medium">
+          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sync Keuangan Real-Time</span>
         </div>
       </div>
 
       {/* ==================== 2. SUITE PENGELUARAN BELANJA PURCHASING ==================== */}
       {mainNavTab === 'EXPENSES' && (
-        <div className="space-y-6 animate-in fade-in duration-200">
+        <div className="space-y-5 animate-in fade-in duration-200">
           {/* Header Card Rekap Finansial Purchasing */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-950 via-slate-900 to-teal-950 p-6 sm:p-7 text-white shadow-xl border-2 border-amber-500/30">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="space-y-3 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="p-2.5 rounded-2xl bg-amber-400 text-slate-950 font-black shadow-md">
+                  <div className="flex items-center gap-2.5">
+                    <span className="p-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
                       <Receipt className="h-5 w-5" />
                     </span>
                     <div>
-                      <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 block">
-                        Buku Kas Pengeluaran Khusus Purchasing • Faisal Akbar
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                        Buku Kas Pengeluaran Purchasing &bull; {branding.brandName || 'CV ANDHARA'}
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-white">
-                        Riwayat Belanja Bahan Baku & Pengeluaran Logistik
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                        Riwayat Belanja Bahan Baku &amp; Logistik
                       </h3>
                     </div>
                   </div>
@@ -839,37 +822,36 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                     <button
                       type="button"
                       onClick={togglePrivacyMode}
-                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black transition-all cursor-pointer border shadow-xs ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                         isPrivacyMode
-                          ? 'bg-amber-400 text-slate-950 border-amber-300'
-                          : 'bg-white/15 hover:bg-white/25 text-white border-white/20 backdrop-blur-md'
+                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                          : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                       }`}
                       title={isPrivacyMode ? 'Buka nominal' : 'Sembunyikan nominal (Mode Privasi)'}
                     >
-                      {isPrivacyMode ? <EyeOff className="h-4 w-4 text-slate-950 shrink-0" /> : <Eye className="h-4 w-4 text-amber-300 shrink-0" />}
+                      {isPrivacyMode ? <EyeOff className="h-3.5 w-3.5 text-amber-600 shrink-0" /> : <Eye className="h-3.5 w-3.5 text-slate-500 shrink-0" />}
                       <span>{isPrivacyMode ? 'Sensor ON' : 'Sensor OFF'}</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Subtitle Deskripsi */}
-                <p className="text-xs sm:text-sm text-amber-100 max-w-2xl font-medium leading-relaxed">
-                  Data pengeluaran belanja bahan kain, aksesoris, kancing, benang, dan kargo yang diinput oleh tim purchasing. <b>100% tersinkron secara real-time</b> ke Buku Kas Umum dan Laporan Cash Flow Pengeluaran perusahaan.
+                <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+                  Data pengeluaran belanja bahan kain, aksesoris, dan kargo yang tersinkron real-time ke Buku Kas Umum dan Laporan Cash Flow.
                 </p>
 
                 {/* Filter Periode Waktu Belanja Purchasing */}
                 <div className="space-y-2.5 pt-1">
-                  <div className="flex flex-wrap items-center gap-1.5 bg-black/40 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md">
-                    <Calendar className="h-4 w-4 text-amber-300 ml-1.5 mr-0.5" />
-                    <span className="text-xs font-bold text-amber-200 mr-1 hidden sm:inline">Periode:</span>
+                  <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-fit">
+                    <Calendar className="h-3.5 w-3.5 text-slate-500 ml-2 mr-1" />
 
                     <button
                       type="button"
                       onClick={() => setExpenseTimeFilter('THIS_MONTH')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         expenseTimeFilter === 'THIS_MONTH'
-                          ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                          : 'text-amber-100 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-slate-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Bulan Ini
@@ -878,10 +860,10 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                     <button
                       type="button"
                       onClick={() => setExpenseTimeFilter('LAST_MONTH')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         expenseTimeFilter === 'LAST_MONTH'
-                          ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                          : 'text-amber-100 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-slate-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Bulan Lalu
@@ -890,10 +872,10 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                     <button
                       type="button"
                       onClick={() => setExpenseTimeFilter('TODAY')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         expenseTimeFilter === 'TODAY'
-                          ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                          : 'text-amber-100 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-slate-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Hari Ini
@@ -902,10 +884,10 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                     <button
                       type="button"
                       onClick={() => setExpenseTimeFilter('ALL')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         expenseTimeFilter === 'ALL'
-                          ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                          : 'text-amber-100 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-slate-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Semua
@@ -914,10 +896,10 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                     <button
                       type="button"
                       onClick={() => setExpenseTimeFilter('CUSTOM')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         expenseTimeFilter === 'CUSTOM'
-                          ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                          : 'text-amber-100 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-slate-900 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Custom Tanggal
@@ -926,25 +908,25 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
 
                   {/* Datepicker untuk Custom Tanggal */}
                   {expenseTimeFilter === 'CUSTOM' && (
-                    <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-2xl bg-black/50 border border-amber-500/30 backdrop-blur-md animate-in fade-in duration-150">
-                      <span className="text-xs font-bold text-amber-200">Rentang Tanggal:</span>
-                      <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/20">
-                        <span className="text-[11px] text-amber-200 font-bold">Dari:</span>
+                    <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 animate-in fade-in duration-150">
+                      <span className="text-xs font-semibold text-slate-600">Rentang Tanggal:</span>
+                      <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                        <span className="text-[11px] text-slate-500 font-medium">Dari:</span>
                         <input
                           type="date"
                           value={customStartDate}
                           onChange={(e) => setCustomStartDate(e.target.value)}
-                          className="bg-transparent text-white text-xs font-mono font-bold focus:outline-none [color-scheme:dark]"
+                          className="bg-transparent text-slate-900 text-xs font-mono font-semibold focus:outline-none"
                         />
                       </div>
-                      <span className="text-xs text-amber-300 font-bold">s/d</span>
-                      <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/20">
-                        <span className="text-[11px] text-amber-200 font-bold">Sampai:</span>
+                      <span className="text-xs text-slate-400">s/d</span>
+                      <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                        <span className="text-[11px] text-slate-500 font-medium">Sampai:</span>
                         <input
                           type="date"
                           value={customEndDate}
                           onChange={(e) => setCustomEndDate(e.target.value)}
-                          className="bg-transparent text-white text-xs font-mono font-bold focus:outline-none [color-scheme:dark]"
+                          className="bg-transparent text-slate-900 text-xs font-mono font-semibold focus:outline-none"
                         />
                       </div>
                       <button
@@ -1472,23 +1454,23 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
         </div>
       )}
 
-      {/* ==================== 2. BAROMETER BONUS HEAT PRESS & LEMBUR (REQUEST USER) ==================== */}
+      {/* ==================== 2. BAROMETER BONUS HEAT PRESS & LEMBUR ==================== */}
       {mainNavTab === 'PRESS_BONUS' && (
       <div className="space-y-6 animate-in fade-in duration-200">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 p-6 sm:p-7 text-white shadow-xl border-2 border-emerald-500/40">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 flex-1">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div className="space-y-4 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="p-2 rounded-xl bg-emerald-400 text-slate-950 font-black shadow-md">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
                   <Flame className="h-5 w-5" />
-                </span>
+                </div>
                 <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-300 block">
-                    Sistem Bonus Heat Press Kaos, Totebag & Syal Realtime
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                    Sistem Bonus Heat Press Kaos, Totebag &amp; Syal
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">
-                    Bonus Press & Lembur Disetujui (ACC) Bulan Ini
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                    Bonus Press &amp; Lembur Disetujui (ACC) Bulan Ini
                   </h3>
                 </div>
               </div>
@@ -1498,108 +1480,108 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
                 <button
                   type="button"
                   onClick={() => setIsNewPressModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-xs shadow-md active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#1a3c6b] text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer"
                 >
-                  <Plus className="h-4 w-4 text-slate-950 stroke-[3]" />
-                  <span>+ Catat Hasil Press Baru</span>
+                  <Plus className="h-4 w-4 shrink-0" />
+                  <span>Catat Hasil Press Baru</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={togglePrivacyMode}
-                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black transition-all cursor-pointer border shadow-sm ${
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
                     isPrivacyMode
-                      ? 'bg-emerald-400 text-slate-950 border-emerald-300'
-                      : 'bg-white/15 hover:bg-white/25 text-white border-white/20 backdrop-blur-md'
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                   }`}
                   title={isPrivacyMode ? 'Buka nominal' : 'Sembunyikan nominal (Mode Privasi)'}
                 >
-                  {isPrivacyMode ? <EyeOff className="h-4 w-4 text-slate-950 shrink-0" /> : <Eye className="h-4 w-4 text-emerald-300 shrink-0" />}
+                  {isPrivacyMode ? <EyeOff className="h-4 w-4 shrink-0" /> : <Eye className="h-4 w-4 text-slate-500 shrink-0" />}
                   <span>{isPrivacyMode ? 'Sensor ON' : 'Sensor OFF'}</span>
                 </button>
               </div>
             </div>
 
             {/* Total Bonus Realtime Display */}
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl sm:text-4xl font-black text-emerald-300 font-mono tracking-tight">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-3xl sm:text-4xl font-bold text-slate-900 font-mono tracking-tight">
                 {formatPrivateBonus(pressSummary.grandTotalApproved)}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-xl border border-emerald-500/30">
-                ✅ Dari {pressSummary.totalApprovedPcs} Pcs Disetujui ({pressSummary.approvedRecordsCount} Tugas ACC)
+              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                Dari {pressSummary.totalApprovedPcs} Pcs Disetujui ({pressSummary.approvedRecordsCount} Tugas ACC)
                 {pressSummary.totalOvertimeBonus > 0 && ` • Termasuk Lembur ${formatPrivateBonus(pressSummary.totalOvertimeBonus)}`}
               </span>
             </div>
 
             {/* Rincian Tarif Per Kategori Press */}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3 rounded-2xl bg-emerald-900/40 border border-emerald-500/30 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-emerald-200 flex items-center gap-1">
-                    <Shirt className="h-3.5 w-3.5 text-emerald-300" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
+                    <Shirt className="h-3.5 w-3.5 text-slate-500" />
                     Press Kaos
                   </span>
-                  <span className="text-[10px] bg-emerald-500/30 text-emerald-200 font-black px-1.5 py-0.5 rounded border border-emerald-500/30">
-                    Rp 1.500 / pcs
+                  <span className="text-[10px] bg-white text-slate-700 font-semibold px-1.5 py-0.5 rounded border border-slate-200">
+                    Rp 1.500/pcs
                   </span>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{pressSummary.kaosPcs} Pcs</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
+                  <span className="text-lg font-bold text-slate-900">{pressSummary.kaosPcs} Pcs</span>
+                  <span className="text-xs font-mono font-semibold text-emerald-600">
                     +{formatPrivateBonus(pressSummary.kaosBonus)}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-teal-900/40 border border-teal-500/30 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-teal-200 flex items-center gap-1">
-                    <ShoppingBag className="h-3.5 w-3.5 text-teal-300" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
+                    <ShoppingBag className="h-3.5 w-3.5 text-slate-500" />
                     Press Totebag
                   </span>
-                  <span className="text-[10px] bg-teal-500/30 text-teal-200 font-black px-1.5 py-0.5 rounded border border-teal-500/30">
-                    Rp 650 / pcs
+                  <span className="text-[10px] bg-white text-slate-700 font-semibold px-1.5 py-0.5 rounded border border-slate-200">
+                    Rp 650/pcs
                   </span>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{pressSummary.totebagPcs} Pcs</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
+                  <span className="text-lg font-bold text-slate-900">{pressSummary.totebagPcs} Pcs</span>
+                  <span className="text-xs font-mono font-semibold text-emerald-600">
                     +{formatPrivateBonus(pressSummary.totebagBonus)}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-emerald-900/40 border border-emerald-500/30 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-emerald-200 flex items-center gap-1">
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-slate-500" />
                     Press Syal / Slayer
                   </span>
-                  <span className="text-[10px] bg-emerald-500/30 text-emerald-200 font-black px-1.5 py-0.5 rounded border border-emerald-500/30">
-                    Rp 450 / pcs
+                  <span className="text-[10px] bg-white text-slate-700 font-semibold px-1.5 py-0.5 rounded border border-slate-200">
+                    Rp 450/pcs
                   </span>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">{pressSummary.syalPcs} Pcs</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
+                  <span className="text-lg font-bold text-slate-900">{pressSummary.syalPcs} Pcs</span>
+                  <span className="text-xs font-mono font-semibold text-emerald-600">
                     +{formatPrivateBonus(pressSummary.syalBonus)}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-teal-900/40 border border-teal-500/30 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-teal-200 flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-teal-300" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-slate-500" />
                     Lembur Press
                   </span>
-                  <span className="text-[10px] bg-teal-500/30 text-teal-200 font-black px-1.5 py-0.5 rounded border border-teal-500/30">
-                    Rp 15.000 / jam
+                  <span className="text-[10px] bg-white text-slate-700 font-semibold px-1.5 py-0.5 rounded border border-slate-200">
+                    Rp 15.000/jam
                   </span>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-black text-white">Tambahan</span>
-                  <span className="text-xs font-mono font-bold text-emerald-300">
+                  <span className="text-lg font-bold text-slate-900">Tambahan</span>
+                  <span className="text-xs font-mono font-semibold text-emerald-600">
                     +{formatPrivateBonus(pressSummary.totalOvertimeBonus)}
                   </span>
                 </div>
@@ -1607,31 +1589,31 @@ export const PurchasingShippingDedicatedDashboard: React.FC<PurchasingShippingDe
             </div>
 
             {/* Info Sinkronisasi */}
-            <div className="flex items-center gap-2 text-[11px] text-emerald-200/90 pt-1">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
               <span>
-                <b>Alur Verifikasi:</b> Setelah selesai press & kirim bukti foto, <b>Admin/Owner meng-ACC</b> pengajuan &rarr; bonus otomatis cair ke <b>Slip Gaji Faisal Akbar</b> dan dicatat di <b>Jurnal Pengeluaran Keuangan</b>.
+                <strong>Alur Verifikasi:</strong> Setelah selesai press &amp; kirim bukti foto, <strong>Admin/Owner meng-ACC</strong> pengajuan &rarr; bonus otomatis masuk ke <strong>Slip Gaji Purchasing &amp; Shipping</strong> dan dicatat di <strong>Jurnal Pengeluaran Keuangan</strong>.
               </span>
             </div>
           </div>
 
           {/* Box Potensi Menunggu ACC */}
-          <div className="lg:max-w-xs w-full p-4 rounded-2xl bg-emerald-900/40 border border-emerald-500/30 backdrop-blur-sm flex flex-col justify-between space-y-3">
+          <div className="lg:w-72 shrink-0 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Potensi Menunggu ACC
               </span>
-              <span className="text-2xl font-black text-emerald-300 font-mono block mt-1">
+              <span className="text-2xl font-bold text-slate-900 font-mono block mt-1">
                 +{formatPrivateBonus(pressSummary.totalPendingBonus)}
               </span>
-              <p className="text-[11px] text-emerald-100/90 mt-1 leading-snug">
+              <p className="text-[11px] text-slate-500 mt-1 leading-snug">
                 {pressSummary.pendingRecordsCount} pengajuan press ({pressSummary.totalPendingPcs} pcs) menunggu verifikasi bukti foto dari Admin/Owner.
               </p>
             </div>
 
-            <div className="pt-2 border-t border-emerald-500/20 flex items-center justify-between text-xs font-bold text-emerald-200">
+            <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-600">
               <span>Total Catatan Riwayat:</span>
-              <span className="font-mono text-white">{pressRecords.length} Data</span>
+              <span className="font-mono text-slate-900">{pressRecords.length} Data</span>
             </div>
           </div>
         </div>

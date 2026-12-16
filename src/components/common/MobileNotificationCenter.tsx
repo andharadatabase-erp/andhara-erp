@@ -193,7 +193,7 @@ export const MobileNotificationCenter: React.FC = () => {
       showNotification({
         id: `test-instant-${Date.now()}`,
         type: 'order',
-        title: 'Tes Notifikasi HP ARMEY 🎉',
+        title: 'Tes Notifikasi Andhara System 🎉',
         message: 'Suara, getaran HP, dan notifikasi status bar berfungsi dengan sempurna!',
         timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         badge: 'TES SUKSES',
@@ -415,7 +415,7 @@ export const MobileNotificationCenter: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-black text-sm sm:text-base text-white leading-tight">
-                      Aktifkan Notifikasi HP ARMEY
+                      Aktifkan Notifikasi Andhara System
                     </h4>
                     <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-400 text-slate-950 uppercase tracking-wider">
                       Wajib
@@ -525,7 +525,7 @@ export const MobileNotificationCenter: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-base font-black text-white">
-                  Panduan Notifikasi HP ARMEY
+                  Panduan Notifikasi Andhara System
                 </h3>
                 <p className="text-xs text-slate-400">
                   Status Saat Ini: <b className={permissionState === 'granted' ? 'text-emerald-400' : permissionState === 'denied' ? 'text-rose-400' : 'text-amber-400'}>
@@ -543,11 +543,11 @@ export const MobileNotificationCenter: React.FC = () => {
                 <ol className="list-decimal list-inside space-y-1.5 leading-relaxed text-slate-300">
                   <li>Ketuk ikon <b>Gembok 🔒</b> di sebelah kiri alamat web browser (paling atas).</li>
                   <li>Pilih <b>Izin Situs (Permissions) &rarr; Notifikasi &rarr; Izinkan (Allow)</b>.</li>
-                  <li>Atau buka <b>Setelan HP &rarr; Aplikasi &rarr; Kelola Aplikasi &rarr; Chrome / ARMEY ERP &rarr; Notifikasi: Aktifkan Semua</b>.</li>
+                  <li>Atau buka <b>Setelan HP &rarr; Aplikasi &rarr; Kelola Aplikasi &rarr; Chrome / ANDHARA ERP &rarr; Notifikasi: Aktifkan Semua</b>.</li>
                   <li>Setelah itu, ketuk tombol <b>"Periksa Ulang Izin"</b> di bawah ini.</li>
                 </ol>
                 <div className="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200">
-                  ⚡ <b>Penting (Xiaomi/Oppo/Vivo/Samsung):</b> Buka Info Aplikasi ARMEY ERP &rarr; <b>Penghemat Baterai &rarr; Pilih "Tidak Ada Pembatasan" (Unrestricted)</b> agar Android tidak mematikan notifikasi saat HP standby/terkunci.
+                  ⚡ <b>Penting (Xiaomi/Oppo/Vivo/Samsung):</b> Buka Info Aplikasi ANDHARA ERP &rarr; <b>Penghemat Baterai &rarr; Pilih "Tidak Ada Pembatasan" (Unrestricted)</b> agar Android tidak mematikan notifikasi saat HP standby/terkunci.
                 </div>
               </div>
 
@@ -558,7 +558,7 @@ export const MobileNotificationCenter: React.FC = () => {
                 <ol className="list-decimal list-inside space-y-1.5 leading-relaxed text-slate-300">
                   <li>Buka website di Safari, ketuk tombol <b>Bagikan (Share) 📤</b>.</li>
                   <li>Pilih menu <b>"Tambah ke Layar Utama" (Add to Home Screen)</b>.</li>
-                  <li>Buka ARMEY ERP dari ikon di Layar Utama iPhone, lalu ketuk <b>"Izinkan Notifikasi"</b>.</li>
+                  <li>Buka ANDHARA ERP dari ikon di Layar Utama iPhone, lalu ketuk <b>"Izinkan Notifikasi"</b>.</li>
                 </ol>
               </div>
             </div>

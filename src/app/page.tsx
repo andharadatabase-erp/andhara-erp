@@ -91,7 +91,6 @@ const DesignWorkspaceView = dynamic(() => import('@/components/design/DesignWork
 const HrdKpiDashboardView = dynamic(() => import('@/components/hrd/HrdKpiDashboardView').then(m => m.HrdKpiDashboardView), { ssr: false });
 const EmployeeCalendarView = dynamic(() => import('@/components/calendar/EmployeeCalendarView').then(m => m.EmployeeCalendarView), { ssr: false });
 const CompanyFeedbackView = dynamic(() => import('@/components/feedback/CompanyFeedbackView').then(m => m.CompanyFeedbackView), { ssr: false });
-const ContentCreatorStudioView = dynamic(() => import('@/components/marketing/ContentCreatorStudioView').then(m => m.ContentCreatorStudioView), { ssr: false });
 const ProductionPartnersView = dynamic(() => import('@/components/partners/ProductionPartnersView').then(m => m.ProductionPartnersView), { ssr: false });
 const SupplierPartnersView = dynamic(() => import('@/components/partners/SupplierPartnersView').then(m => m.SupplierPartnersView), { ssr: false });
 const CompanyVisionMissionView = dynamic(() => import('@/components/company/CompanyVisionMissionView').then(m => m.CompanyVisionMissionView), { ssr: false });
@@ -111,11 +110,9 @@ const ProductionFloorCommandView = dynamic(() => import('@/components/production
 const PwaInstallModal = dynamic(() => import('@/components/common/PwaInstallModal').then(m => m.PwaInstallModal), { ssr: false });
 const IosInstallBanner = dynamic(() => import('@/components/common/IosInstallBanner').then(m => m.IosInstallBanner), { ssr: false });
 const OwnerFieldRadarView = dynamic(() => import('@/components/owner/OwnerFieldRadarView').then(m => m.OwnerFieldRadarView), { ssr: false });
-const MarketingCanvassingHunterView = dynamic(() => import('@/components/marketing/MarketingCanvassingHunterView').then(m => m.MarketingCanvassingHunterView), { ssr: false });
 const SilentGpsTracker = dynamic(() => import('@/components/common/SilentGpsTracker').then(m => m.SilentGpsTracker), { ssr: false });
 const InventoryWarehouseView = dynamic(() => import('@/components/inventory/InventoryWarehouseView').then(m => m.InventoryWarehouseView), { ssr: false });
 const SystemSettingsSuite = dynamic(() => import('@/components/settings/SystemSettingsSuite').then(m => m.SystemSettingsSuite), { ssr: false });
-const SponsorshipManagementSuite = dynamic(() => import('@/components/marketing/SponsorshipManagementSuite').then(m => m.SponsorshipManagementSuite), { ssr: false });
 const BardiCctvWorkshopView = dynamic(() => import('@/components/cctv/BardiCctvWorkshopView').then(m => m.BardiCctvWorkshopView), { ssr: false });
 const ManualInvoiceManagerView = dynamic(() => import('@/components/finance/ManualInvoiceManagerView').then(m => m.ManualInvoiceManagerView), { ssr: false });
 
@@ -330,7 +327,7 @@ export default function ArmeyErpMainPage() {
     } else if (roleKey === 'marketing') {
       setActiveTab('marketing');
     } else if (roleKey === 'content') {
-      setActiveTab('content_creator');
+      setActiveTab('dashboard');
     } else if (roleKey === 'purchasing' || roleKey === 'shipping') {
       setActiveTab('inventory');
     } else if (roleKey === 'produksi' || ['cutting', 'sewing', 'cutting_sewing', 'lobang_kancing', 'steam', 'packing', 'buang_benang', 'finishing', 'potong', 'jahit'].includes(roleKey) || roleKey.includes('jahit') || roleKey.includes('cutting')) {
@@ -3805,11 +3802,6 @@ export default function ArmeyErpMainPage() {
               <SystemSettingsSuite currentRole={currentRole} />
             )}
 
-            {/* TAB: PENGAJUAN SPONSORSHIP & KEMITRAAN EVENT */}
-            {activeTab === 'sponsorship_proposals' && isAllowedTab && (
-              <SponsorshipManagementSuite />
-            )}
-
             {/* TAB: TRAFIK WEB LIVE (100% REALTIME DARI www.armeycustom.com) */}
             {activeTab === 'web_analytics' && (
               <div className="space-y-4">
@@ -3918,7 +3910,6 @@ export default function ArmeyErpMainPage() {
                   onOpenProductionTable={() => setActiveTab('production')}
                   onOpenTracking={() => setActiveTab('tracking')}
                   onOpenCalendar={() => setActiveTab('production_calendar')}
-                  onOpenContentCreator={() => setActiveTab('content_creator')}
                 />
               ) : currentRole === 'desain' ? (
                 <DesignDedicatedDashboard
@@ -3927,7 +3918,6 @@ export default function ArmeyErpMainPage() {
                   onViewSpk={(ord) => setSelectedSpkOrder(ord)}
                   onOpenRelayPipeline={() => setActiveTab('relay')}
                   onOpenDesignStudio={() => setActiveTab('design_studio')}
-                  onOpenContentCreator={() => setActiveTab('content_creator')}
                   onOpenProductCatalog={() => setActiveTab('tabel_produk')}
                   onOpenInformationBoard={() => setActiveTab('vision_mission')}
                 />
@@ -6086,11 +6076,6 @@ export default function ArmeyErpMainPage() {
               <EmployeeCalendarView currentRole={currentRole} />
             )}
 
-            {/* TAB 12: CONTENT CREATOR STUDIO */}
-            {activeTab === 'content_creator' && (
-              <ContentCreatorStudioView currentRole={currentRole} />
-            )}
-
             {/* TAB 13: KOTAK ADUAN, KRITIK & SARAN PERUSAHAAN */}
             {activeTab === 'feedback_center' && (
               <CompanyFeedbackView currentRole={currentRole} />
@@ -6168,15 +6153,6 @@ export default function ArmeyErpMainPage() {
             {/* TAB: RADAR GPS TIM LAPANGAN (LIVE STEALTH MONITORING OWNER & ADMIN) */}
             {activeTab === 'field_radar' && isAllowedTab && (
               <OwnerFieldRadarView currentRole={currentRole} />
-            )}
-
-            {/* TAB: RADAR CANVASSING & LAHAN BASAH (SALES & MARKETING HUNTER) */}
-            {activeTab === 'marketing_canvassing' && isAllowedTab && (
-              <MarketingCanvassingHunterView
-                currentRole={currentRole}
-                onOpenOrderModal={() => setIsOrderModalOpen(true)}
-                onOpenPriceSimulator={() => setIsMarketingPriceSimulatorOpen(true)}
-              />
             )}
 
             {/* TAB: TABEL PRODUK & ESTIMASI HARGA JUAL MASTER ERP */}
@@ -6712,25 +6688,25 @@ export default function ArmeyErpMainPage() {
       />
 
       {/* MOBILE BOTTOM NAVIGATION BAR (KHUSUS HP / SMARTPHONE) */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-lg select-none print:hidden">
+      <nav className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-2 flex items-center justify-around shadow-lg select-none print:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
+          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-600 hover:text-slate-900'
             }`}
         >
-          <LayoutDashboard className="h-4 w-4" />
-          <span className="text-[10px]">Ringkasan</span>
+          <LayoutDashboard className="h-5 w-5" />
+          <span className="text-[11px]">Ringkasan</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('relay')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
+          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-600 hover:text-slate-900'
             }`}
         >
-          <GitMerge className="h-4 w-4" />
-          <span className="text-[10px]">Estafet</span>
+          <GitMerge className="h-5 w-5" />
+          <span className="text-[11px]">Estafet</span>
           {currentRolePendingTasks > 0 && (
             <span className="absolute top-0 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
           )}
@@ -6746,8 +6722,8 @@ export default function ArmeyErpMainPage() {
           className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer active:scale-95"
           title="Scan QR SPK Shop-Floor (Kamera HP Operator)"
         >
-          <Scan className="h-4 w-4 text-indigo-600" />
-          <span className="text-[10px] font-bold text-indigo-700">Scan SPK</span>
+          <Scan className="h-5 w-5 text-indigo-600" />
+          <span className="text-[11px] font-bold text-indigo-700">Scan SPK</span>
         </button>
 
         <button
@@ -6756,8 +6732,8 @@ export default function ArmeyErpMainPage() {
           className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer active:scale-95"
           title="Absen Vermuk (Verifikasi Muka & GPS Karyawan Seluruh Divisi)"
         >
-          <Camera className="h-4 w-4 text-emerald-600" />
-          <span className="text-[10px] font-bold text-emerald-700">Absen</span>
+          <Camera className="h-5 w-5 text-emerald-600" />
+          <span className="text-[11px] font-bold text-emerald-700">Absen</span>
         </button>
 
         {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
@@ -6766,10 +6742,10 @@ export default function ArmeyErpMainPage() {
             onClick={() => {
               if (unifiedOrders.length > 0) setSelectedShippingOrder(unifiedOrders[0]);
             }}
-            className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+            className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <Truck className="h-4 w-4" />
-            <span className="text-[10px]">Resi</span>
+            <Truck className="h-5 w-5" />
+            <span className="text-[11px]">Resi</span>
           </button>
         )}
 
@@ -6780,10 +6756,10 @@ export default function ArmeyErpMainPage() {
             e.stopPropagation();
             setIsMobileSidebarOpen(true);
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
         >
-          <Menu className="h-4 w-4" />
-          <span className="text-[10px]">Menu</span>
+          <Menu className="h-5 w-5" />
+          <span className="text-[11px]">Menu</span>
         </button>
       </nav>
     </div>

@@ -29,7 +29,7 @@ export const ERP_SIDEBAR_MENUS: ErpSidebarMenuItem[] = [
   // 1. Operasional
   { id: 'dashboard', label: 'Dashboard Overview', category: 'Operasional', tabKey: 'dashboard' },
   { id: 'relay', label: 'Rantai Estafet Antrean', category: 'Operasional', tabKey: 'relay' },
-  { id: 'vision_mission', label: 'Visi Misi ARMEY', category: 'Operasional', tabKey: 'vision_mission' },
+  { id: 'vision_mission', label: 'Visi Misi CV ANDHARA', category: 'Operasional', tabKey: 'vision_mission' },
   { id: 'meeting_schedule', label: 'Meeting & Libur', category: 'Operasional', tabKey: 'meeting_schedule' },
   { id: 'daily_activity', label: 'Aktivitas & Logbook', category: 'Operasional', tabKey: 'daily_activity' },
   { id: 'feedback_center', label: 'Kotak Aduan & Saran', category: 'Operasional', tabKey: 'feedback_center' },
@@ -62,12 +62,9 @@ export const ERP_SIDEBAR_MENUS: ErpSidebarMenuItem[] = [
   // 4. Marketing & Sales
   { id: 'web_analytics', label: 'Trafik Web (Live)', category: 'Marketing & Sales', tabKey: 'web_analytics' },
   { id: 'wa_blast', label: 'WA Blast (Anti-Banned)', category: 'Marketing & Sales', tabKey: 'wa_blast' },
-  { id: 'content_creator', label: 'Content Planner & Studio', category: 'Marketing & Sales', tabKey: 'content_creator' },
-  { id: 'marketing_canvassing', label: 'Radar Canvassing & Sekolah', category: 'Marketing & Sales', tabKey: 'marketing_canvassing' },
-  { id: 'sponsorship_proposals', label: 'Pengajuan Sponsorship Web', category: 'Marketing & Sales', tabKey: 'sponsorship_proposals' },
   { id: 'reseller', label: 'Reseller & Kemitraan', category: 'Marketing & Sales', tabKey: 'reseller' },
   { id: 'marketing', label: 'Ranking Tim Marketing', category: 'Marketing & Sales', tabKey: 'marketing' },
-  { id: 'armey_branches', label: 'Cabang ARMEY Nasional', category: 'Marketing & Sales', tabKey: 'armey_branches' },
+  { id: 'armey_branches', label: 'Cabang CV ANDHARA Nasional', category: 'Marketing & Sales', tabKey: 'armey_branches' },
 
   // 5. Keuangan & Kas
   { id: 'finance_pnl', label: 'Laporan Laba Rugi (P&L)', category: 'Keuangan & Kas', tabKey: 'finance_pnl' },
@@ -160,7 +157,7 @@ export const DEFAULT_ROLES: RolePermissionConfig[] = [
     description: 'Tim Penjualan, CRM Konsumen, Edukasi Pelanggan, WA Blast & Promosi.',
     permissions: [
       'dashboard',
-      'web_analytics', 'wa_blast', 'content_creator', 'marketing_canvassing', 'sponsorship_proposals', 'reseller', 'marketing', 'armey_branches',
+      'web_analytics', 'wa_blast', 'reseller', 'marketing', 'armey_branches',
       'customer_database', 'tabel_produk',
       'production', 'production_calendar',
       'orders', 'finance_invoice',
@@ -175,7 +172,7 @@ export const DEFAULT_ROLES: RolePermissionConfig[] = [
     name: 'Desain',
     description: 'Studio Desain Mockup 3D & File Cetak Produksi.',
     permissions: [
-      'dashboard', 'relay', 'design_studio', 'content_creator', 'tracking', 'tabel_produk',
+      'dashboard', 'relay', 'design_studio', 'tracking', 'tabel_produk',
       'vision_mission', 'meeting_schedule', 'daily_activity', 'feedback_center',
       'hr_attendance_scan', 'hr_overtime', 'hr_reimburse', 'hr_kasbon', 'sedekah',
     ],
@@ -409,7 +406,7 @@ export function hasMenuAccess(roleName: string | undefined, menuIdOrTab: string)
     // Fallback untuk content
     if (key === 'content') {
       return checkPermissions([
-        'dashboard', 'content_creator', 'tabel_produk', 'vision_mission',
+        'dashboard', 'tabel_produk', 'vision_mission',
         'meeting_schedule', 'daily_activity', 'feedback_center',
         'hr_attendance_scan', 'hr_overtime', 'hr_reimburse', 'hr_kasbon', 'sedekah'
       ]);

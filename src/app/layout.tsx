@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'CV ANDHARA GROUP ERP - Konveksi & Garment Management System',
   description: 'Enterprise Resource Planning untuk Jasa Konveksi CV ANDHARA GROUP',
-  manifest: '/manifest.json?v=9.5',
+  manifest: '/manifest.json?v=10.0',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -21,15 +21,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.png?v=9.5', sizes: '64x64', type: 'image/png' },
-      { url: '/icon-192.png?v=9.5', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png?v=9.5', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico?v=10.0', sizes: 'any' },
+      { url: '/favicon.png?v=10.0', sizes: '64x64', type: 'image/png' },
+      { url: '/andhara-icon-192.png?v=10.0', sizes: '192x192', type: 'image/png' },
+      { url: '/andhara-icon-512.png?v=10.0', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/icon-192.png?v=9.5',
+    shortcut: '/favicon.ico?v=10.0',
     apple: [
-      { url: '/apple-touch-icon.png?v=9.5', sizes: '180x180', type: 'image/png' },
-      { url: '/apple-touch-icon-152x152.png?v=9.5', sizes: '152x152', type: 'image/png' },
-      { url: '/apple-touch-icon-120x120.png?v=9.5', sizes: '120x120', type: 'image/png' },
+      { url: '/apple-touch-icon.png?v=10.0', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon-152x152.png?v=10.0', sizes: '152x152', type: 'image/png' },
+      { url: '/apple-touch-icon-120x120.png?v=10.0', sizes: '120x120', type: 'image/png' },
     ],
   },
 };
@@ -44,20 +45,21 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
         <meta name="format-detection" content="telephone=no" />
-        <link rel="icon" href="/favicon.png?v=9.5" sizes="64x64" type="image/png" />
-        <link rel="icon" href="/icon-192.png?v=9.5" sizes="192x192" type="image/png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=9.5" sizes="180x180" />
-        <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png?v=9.5" />
-        <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png?v=9.5" />
-        <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png?v=9.5" />
-        <link rel="manifest" href="/manifest.json?v=9.5" />
+        <link rel="icon" href="/favicon.ico?v=10.0" sizes="any" />
+        <link rel="icon" href="/favicon.png?v=10.0" sizes="64x64" type="image/png" />
+        <link rel="icon" href="/andhara-icon-192.png?v=10.0" sizes="192x192" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10.0" sizes="180x180" />
+        <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png?v=10.0" />
+        <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png?v=10.0" />
+        <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png?v=10.0" />
+        <link rel="manifest" href="/manifest.json?v=10.0" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="ANDHARA ERP" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -97,7 +99,7 @@ export default function RootLayout({
               if (typeof window !== 'undefined' && 'caches' in window) {
                 caches.keys().then(function(names) {
                   names.forEach(function(name) {
-                    if (name !== 'andhara-erp-cache-v9.5') {
+                    if (name !== 'andhara-erp-cache-v10.0') {
                       caches.delete(name);
                     }
                   });

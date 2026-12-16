@@ -55,6 +55,7 @@ import {
   fetchRolesFromServer,
   normalizeRoleKey,
 } from '@/lib/rolePermissionService';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 
 interface OfficialEmployeeDatabaseViewProps {
   currentRole: UserRole;
@@ -160,6 +161,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
   currentRole,
   onSelectEmployeeForLogin,
 }) => {
+  const branding = useCompanyBranding();
   const [employees, setEmployees] = useState<ArmeyOfficialEmployee[]>(() => getOfficialEmployees());
   const [viewMode, setViewMode] = useState<'CARDS' | 'TABLE'>('CARDS');
   const [searchQuery, setSearchQuery] = useState('');
@@ -389,7 +391,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
       division: 'produksi',
       role: 'Produksi',
       username: '',
-      password: 'armey' + Math.floor(1000 + Math.random() * 9000),
+      password: 'andhara' + Math.floor(1000 + Math.random() * 9000),
       status: 'AKTIF',
       email: '',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80',
@@ -2096,7 +2098,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                   className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-bold text-slate-900 font-mono"
                 />
                 <span className="text-[10px] text-slate-500 mt-0.5 block">
-                  Standar ARMEY: Rp 8.500 / hari kehadiran (Dikalikan jumlah hari masuk di slip gaji)
+                  Standar {branding.brandName || 'CV ANDHARA'}: Rp 8.500 / hari kehadiran (Dikalikan jumlah hari masuk di slip gaji)
                 </span>
               </div>
 
@@ -2128,7 +2130,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
                 <h3 className="text-base font-black text-slate-900">
-                  {editingEmployee ? `Edit Data Resmi: ${editingEmployee.fullName}` : 'Tambah Karyawan Resmi ARMEY'}
+                  {editingEmployee ? `Edit Data Resmi: ${editingEmployee.fullName}` : `Tambah Karyawan Resmi ${branding.brandName || 'CV ANDHARA'}`}
                 </h3>
                 <p className="text-xs text-slate-500">
                   Pastikan NIK 16 digit, Rekening Bank, dan Kredensial Login akurat sesuai dokumen legal.
@@ -2426,7 +2428,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                     <span className="text-[10px] text-slate-500 mt-0.5 block">
                       {formData.salaryType === 'BORONGAN'
                         ? 'Jatah makan borongan: Rp 50.000 / minggu (Otomatis ditambahkan pada slip sabtuan).'
-                        : 'Standar ARMEY: Rp 8.500 / hari masuk kerja (Dikalikan jumlah kehadiran).'}
+                        : `Standar ${branding.brandName || 'CV ANDHARA'}: Rp 8.500 / hari masuk kerja (Dikalikan jumlah kehadiran).`}
                     </span>
                   </div>
                 </div>
@@ -2626,6 +2628,11 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                       placeholder={editingEmployee ? 'Kosongkan jika tidak ubah password' : 'Password login akun'}
                       className="w-full font-mono rounded-xl border border-slate-300 p-2 text-xs font-bold text-purple-900 bg-white"
                     />
+                    {editingEmployee && !formData.password && (
+                      <p className="text-[10px] text-amber-700 mt-1 leading-snug">
+                        Password aktif tersimpan terenkripsi satu arah (scrypt) sehingga tidak dapat ditampilkan ulang. Ketik password baru atau klik <b>Acak Sandi</b> jika ingin mengganti.
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -2643,7 +2650,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
                   type="submit"
                   className="px-6 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-black shadow-md shadow-purple-700/20 transition-all cursor-pointer"
                 >
-                  {editingEmployee ? 'Simpan Perubahan Data' : 'Simpan Karyawan Resmi ARMEY'}
+                  {editingEmployee ? 'Simpan Perubahan Data' : `Simpan Karyawan Resmi ${branding.brandName || 'CV ANDHARA'}`}
                 </button>
               </div>
             </form>
@@ -2651,7 +2658,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
         </div>
       )}
 
-      {/* MODAL: ID CARD RESMI KARYAWAN ARMEY CUSTOM */}
+      {/* MODAL: ID CARD RESMI KARYAWAN */}
       {idCardEmployee && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl space-y-4 text-center">
@@ -2670,7 +2677,7 @@ export const OfficialEmployeeDatabaseView: React.FC<OfficialEmployeeDatabaseView
 
             <div className="rounded-2xl border-2 border-slate-900 bg-slate-900 text-white p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-black tracking-wider text-amber-400 uppercase">ARMEY CUSTOM</span>
+                <span className="text-xs font-black tracking-wider text-amber-400 uppercase">{branding.brandName || 'CV ANDHARA'}</span>
                 <span className="text-[9px] bg-white/20 px-2 py-0.5 rounded text-white font-mono">STAFF BADGE</span>
               </div>
 

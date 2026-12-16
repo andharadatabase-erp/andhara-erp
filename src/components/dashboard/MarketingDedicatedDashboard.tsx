@@ -248,105 +248,90 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* 1. Header Banner Profesional Marketing */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 via-amber-600 to-indigo-900 p-6 sm:p-8 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-amber-200 text-xs font-black uppercase tracking-wider border border-white/20">
-              <Flame className="h-3.5 w-3.5 text-amber-300" />
-              <span>Divisi Komersial & Revenue Growth</span>
+    <div className="space-y-5 animate-in fade-in duration-200">
+      {/* 1. Header Profesional Marketing */}
+      <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
+              <TrendingUp className="h-3.5 w-3.5 text-slate-600" />
+              <span>Divisi Komersial &amp; Sales &bull; {branding.brandName || 'CV ANDHARA'}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Pusat Komando Marketing & Sales Closing
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Marketing &amp; Sales Closing
             </h1>
-            <p className="text-xs sm:text-sm text-orange-100 max-w-2xl font-medium">
-              Pantau seluruh pipeline prospek konsumen, target closing sales harian/bulanan, tagihan piutang, dan percepat closing pesanan custom di satu dashboard.
+            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+              Pantau pipeline prospek konsumen, target closing harian/bulanan, dan tagihan piutang dalam satu layar.
             </p>
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={onOpenNewOrder}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-orange-950 hover:bg-orange-50 font-black text-xs shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-semibold text-xs shadow-2xs transition-all active:scale-95 cursor-pointer"
             >
-              <Plus className="h-4 w-4 text-orange-600" />
-              <span>+ Buat SPK Closing Baru</span>
+              <Plus className="h-3.5 w-3.5" />
+              <span>Buat SPK Closing</span>
             </button>
             {onOpenProductionTable && (
               <button
                 onClick={onOpenProductionTable}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
                 title="Buka Tabel Spreadsheet Progres Produksi"
               >
-                <Table className="h-4 w-4 text-amber-300" />
+                <Table className="h-3.5 w-3.5 text-slate-500" />
                 <span>Tabel Produksi</span>
               </button>
             )}
             {onOpenCalendar && (
               <button
                 onClick={onOpenCalendar}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
                 title="Buka Kalender Deadline SPK Produksi"
               >
-                <Calendar className="h-4 w-4 text-indigo-200" />
-                <span>Kalender Produksi</span>
+                <Calendar className="h-3.5 w-3.5 text-slate-500" />
+                <span>Kalender</span>
               </button>
             )}
             {onOpenContentCreator && (
               <button
                 onClick={onOpenContentCreator}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
                 title="Buka Studio Content Creator & Jadwal Editorial"
               >
-                <Video className="h-4 w-4 text-rose-300" />
+                <Video className="h-3.5 w-3.5 text-slate-500" />
                 <span>Content Creator</span>
               </button>
             )}
             {onOpenTracking && (
               <button
                 onClick={onOpenTracking}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
                 title="Buka Tracking Foto Bukti Pengerjaan"
               >
-                <Camera className="h-4 w-4 text-purple-200" />
+                <Camera className="h-3.5 w-3.5 text-slate-500" />
                 <span>Foto Bukti</span>
               </button>
             )}
             <button
               onClick={handleCopyCatalogLink}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-all cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer"
             >
-              {copiedLink ? <Check className="h-4 w-4 text-emerald-400" /> : <Share2 className="h-4 w-4 text-slate-200" />}
-              <span>{copiedLink ? 'Link Tersalin!' : 'Bagikan Katalog Klien'}</span>
-            </button>
-            <button
-              onClick={() => setMarketingMainView(marketingMainView === 'WEB_TRAFFIC' ? 'OVERVIEW' : 'WEB_TRAFFIC')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-black text-xs border backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-md ${
-                marketingMainView === 'WEB_TRAFFIC'
-                  ? 'bg-cyan-500 text-slate-950 border-cyan-300'
-                  : 'bg-white/15 hover:bg-white/25 text-white border-white/30'
-              }`}
-            >
-              <Globe className="h-4 w-4 text-cyan-300" />
-              <span>Trafik Web (Live)</span>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
+              {copiedLink ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Share2 className="h-3.5 w-3.5 text-slate-500" />}
+              <span>{copiedLink ? 'Link Tersalin' : 'Bagikan Katalog'}</span>
             </button>
           </div>
         </div>
 
         {/* Filter Periode Waktu */}
-        <div className="mt-6 pt-5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-orange-200">
-            <Calendar className="h-4 w-4" />
-            <span>Periode Data: <b className="text-white">{periodData.title}</b></span>
+        <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <Calendar className="h-3.5 w-3.5 text-slate-400" />
+            <span>Periode Data: <b className="text-slate-900">{periodData.title}</b></span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-black/25 p-1 rounded-2xl border border-white/15 backdrop-blur-md">
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
             {(['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'] as MarketingPeriod[]).map((p) => {
               const labels: Record<MarketingPeriod, string> = {
                 DAILY: 'Harian',
@@ -359,8 +344,8 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
                 <button
                   key={p}
                   onClick={() => setPeriod(p)}
-                  className={`px-3 py-1.5 text-xs font-black rounded-xl transition-all cursor-pointer ${
-                    active ? 'bg-white text-orange-950 shadow-sm' : 'text-orange-200 hover:text-white'
+                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                    active ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {labels[p]}
@@ -371,42 +356,39 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
         </div>
       </div>
 
-      {/* BILAH SWITCHER MODE MARKETING: Closing & Target Sales vs Trafik Web (Live) */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      {/* BILAH SWITCHER MODE MARKETING */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
           <button
             onClick={() => setMarketingMainView('OVERVIEW')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               marketingMainView === 'OVERVIEW'
-                ? 'bg-orange-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <TrendingUp className="h-4 w-4" />
-            <span>Target Closing & SPK Marketing</span>
+            <TrendingUp className="h-3.5 w-3.5 text-slate-600" />
+            <span>Target Closing &amp; SPK Marketing</span>
           </button>
 
           <button
             onClick={() => setMarketingMainView('WEB_TRAFFIC')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               marketingMainView === 'WEB_TRAFFIC'
-                ? 'bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 text-white shadow-sm ring-1 ring-cyan-400/50'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Globe className="h-4 w-4 text-cyan-500" />
-            <span>Trafik Web (Live www.andharagroup.com)</span>
-            <span className="relative flex h-2 w-2 ml-0.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+            <Globe className="h-3.5 w-3.5 text-slate-600" />
+            <span>Trafik Web (Live)</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </button>
         </div>
 
         <div className="hidden sm:flex items-center gap-2 pr-2 text-[11px] text-slate-500">
-          <span>Mode Aktif:</span>
-          <span className="font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-            {marketingMainView === 'OVERVIEW' ? 'Pipeline Closing & Omset' : 'Real-time Beacon Analytics'}
+          <span>Tampilan:</span>
+          <span className="font-semibold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            {marketingMainView === 'OVERVIEW' ? 'Pipeline Closing & Omset' : 'Statistik Pengunjung Web'}
           </span>
         </div>
       </div>
@@ -416,131 +398,131 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
       ) : (
         <>
           {/* 2. Top Metrik Finansial Sales */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Omset Penjualan */}
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold text-slate-500">
               Total Omset Closing
             </span>
-            <div className="rounded-2xl bg-orange-100 p-2.5 text-orange-600">
-              <TrendingUp className="h-5 w-5" />
+            <div className="rounded-xl bg-slate-100 p-2 text-slate-700">
+              <TrendingUp className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
             {formatRupiah(totalOmzet)}
           </h3>
-          <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-bold mt-2">
-            <ArrowUpRight className="h-4 w-4" />
+          <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 font-semibold mt-2">
+            <ArrowUpRight className="h-3.5 w-3.5" />
             <span>Target: {formatRupiah(periodData.target)}</span>
           </div>
         </div>
 
         {/* Kas Masuk (DP & Lunas) */}
-        <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/40 p-5 shadow-xs hover:shadow-md transition-shadow">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800">
+            <span className="text-xs font-semibold text-slate-500">
               Kas Masuk Tervalidasi
             </span>
-            <div className="rounded-2xl bg-emerald-100 p-2.5 text-emerald-700">
-              <DollarSign className="h-5 w-5" />
+            <div className="rounded-xl bg-emerald-50 p-2 text-emerald-700 border border-emerald-100">
+              <DollarSign className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-emerald-950 mt-2">
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
             {formatRupiah(totalCashIn)}
           </h3>
-          <p className="text-[11px] text-emerald-700 font-medium mt-2">
-            Pembayaran DP & Pelunasan rekening bank
+          <p className="text-[11px] text-slate-500 mt-2">
+            Pembayaran DP &amp; pelunasan masuk rekening
           </p>
         </div>
 
         {/* Piutang Pelanggan */}
-        <div className="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50/50 via-white to-orange-50/40 p-5 shadow-xs hover:shadow-md transition-shadow">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
+            <span className="text-xs font-semibold text-slate-500">
               Piutang Pelanggan (Sisa DP)
             </span>
-            <div className="rounded-2xl bg-amber-100 p-2.5 text-amber-700">
-              <Clock className="h-5 w-5" />
+            <div className="rounded-xl bg-amber-50 p-2 text-amber-700 border border-amber-100">
+              <Clock className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-amber-950 mt-2">
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
             {formatRupiah(totalPiutang)}
           </h3>
-          <p className="text-[11px] text-amber-700 font-medium mt-2">
+          <p className="text-[11px] text-slate-500 mt-2">
             Wajib lunas sebelum pesanan dikirim
           </p>
         </div>
 
         {/* Total Pcs Terjual */}
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold text-slate-500">
               Volume Produksi Closing
             </span>
-            <div className="rounded-2xl bg-indigo-100 p-2.5 text-indigo-700">
-              <Shirt className="h-5 w-5" />
+            <div className="rounded-xl bg-slate-100 p-2 text-slate-700">
+              <Shirt className="h-4 w-4" />
             </div>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-            {totalPcs.toLocaleString('id-ID')} <span className="text-base text-slate-500 font-bold">Pcs</span>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2.5 tabular-nums">
+            {totalPcs.toLocaleString('id-ID')} <span className="text-sm text-slate-500 font-medium">Pcs</span>
           </h3>
-          <p className="text-[11px] text-indigo-700 font-bold mt-2">
-            {periodData.orders.length} SPK Pesanan Masuk
+          <p className="text-[11px] text-slate-500 mt-2">
+            {periodData.orders.length} SPK pesanan masuk
           </p>
         </div>
       </div>
 
       {/* 3. Target Pacing Bar & Progress Kuota */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-orange-100 text-orange-700">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
               <Target className="h-4 w-4" />
             </div>
             <div>
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
-                Pencapaian Kuota Sales Target ({period})
+              <h4 className="text-xs font-bold text-slate-900">
+                Pencapaian Target Sales ({period})
               </h4>
               <p className="text-[11px] text-slate-500">
-                Omset tercapai <b>{formatRupiah(totalOmzet)}</b> dari target kuota <b>{formatRupiah(periodData.target)}</b>
+                Omset tercapai <b className="text-slate-700">{formatRupiah(totalOmzet)}</b> dari target <b className="text-slate-700">{formatRupiah(periodData.target)}</b>
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-black text-orange-600">{targetPercentage}%</span>
-            <span className="text-xs font-bold text-slate-500">Tercapai</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-xl font-bold text-slate-900 tabular-nums">{targetPercentage}%</span>
+            <span className="text-xs font-medium text-slate-500">Tercapai</span>
           </div>
         </div>
 
-        <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200">
+        <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
           <div
-            className="bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-500 h-full rounded-full transition-all duration-700"
+            className="bg-[#0f294a] h-full rounded-full transition-all duration-700"
             style={{ width: `${targetPercentage}%` }}
           />
         </div>
       </div>
 
       {/* 4. Pipeline Alur Klien & Status Order */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-2xl bg-indigo-100 text-indigo-700">
+            <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
               <Layers className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-900">Pipeline Penjualan & Estafet Pesanan</h3>
-              <p className="text-[11px] text-slate-500">Status pesanan terkini yang memerlukan tindakan sales</p>
+              <h3 className="text-sm font-bold text-slate-900">Pipeline Penjualan &amp; Estafet Pesanan</h3>
+              <p className="text-[11px] text-slate-500">Status pesanan terkini yang memerlukan tindak lanjut sales</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {onOpenProductionTable && (
               <button
                 type="button"
                 onClick={onOpenProductionTable}
-                className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1.5 cursor-pointer bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-xl transition-all shadow-2xs"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl transition-all"
               >
-                <Table className="h-3.5 w-3.5 text-amber-600" />
+                <Table className="h-3.5 w-3.5 text-slate-500" />
                 <span>Tabel Produksi</span>
               </button>
             )}
@@ -548,19 +530,19 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
               <button
                 type="button"
                 onClick={onOpenCalendar}
-                className="text-xs font-bold text-indigo-700 hover:text-indigo-800 flex items-center gap-1.5 cursor-pointer bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-xl transition-all shadow-2xs"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl transition-all"
               >
-                <Calendar className="h-3.5 w-3.5 text-indigo-600" />
-                <span>Kalender Produksi</span>
+                <Calendar className="h-3.5 w-3.5 text-slate-500" />
+                <span>Kalender</span>
               </button>
             )}
             {onOpenContentCreator && (
               <button
                 type="button"
                 onClick={onOpenContentCreator}
-                className="text-xs font-bold text-rose-700 hover:text-rose-800 flex items-center gap-1.5 cursor-pointer bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-xl transition-all shadow-2xs"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl transition-all"
               >
-                <Video className="h-3.5 w-3.5 text-rose-600" />
+                <Video className="h-3.5 w-3.5 text-slate-500" />
                 <span>Content Creator</span>
               </button>
             )}
@@ -568,9 +550,9 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
               <button
                 type="button"
                 onClick={onOpenTracking}
-                className="text-xs font-bold text-purple-700 hover:text-purple-800 flex items-center gap-1.5 cursor-pointer bg-purple-50 hover:bg-purple-100 border border-purple-200 px-2.5 py-1 rounded-xl transition-all shadow-2xs"
+                className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl transition-all"
               >
-                <Camera className="h-3.5 w-3.5 text-purple-600" />
+                <Camera className="h-3.5 w-3.5 text-slate-500" />
                 <span>Foto Bukti</span>
               </button>
             )}
@@ -578,7 +560,7 @@ export const MarketingDedicatedDashboard: React.FC<MarketingDedicatedDashboardPr
               <button
                 type="button"
                 onClick={onOpenRelayPipeline}
-                className="text-xs font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-xl transition-all"
+                className="text-xs font-semibold text-white flex items-center gap-1 cursor-pointer bg-[#0f294a] hover:bg-[#173b69] px-3 py-1.5 rounded-xl transition-all"
               >
                 <span>Rantai Estafet</span>
                 <ArrowRight className="h-3.5 w-3.5" />

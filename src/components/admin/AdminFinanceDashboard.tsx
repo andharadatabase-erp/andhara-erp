@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   DollarSign,
   Clock,
@@ -32,6 +32,8 @@ import {
   Pencil,
   Compass,
   Globe,
+  SlidersHorizontal,
+  ChevronDown,
 } from 'lucide-react';
 import { MockOrder } from '@/lib/mockData';
 import { UserRole, WorkflowStage } from '@/lib/types';
@@ -96,6 +98,18 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
   const [searchKeyword, setSearchKeyword] = useState<string>('');
   const [selectedOrderForQuickPay, setSelectedOrderForQuickPay] = useState<MockOrder | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const toolsMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (toolsMenuRef.current && !toolsMenuRef.current.contains(e.target as Node)) {
+        setIsToolsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   // Permintaan Bantuan Password Divisi (Notifikasi ke Admin)
   const [passwordRequests, setPasswordRequests] = useState<any[]>([]);
@@ -417,220 +431,205 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
       )}
 
       {/* 1. HEADER PUSAT KENDALI ADMIN & TOOLBAR OPERASIONAL CEPAT */}
-      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-6 md:p-8 text-white shadow-xl border border-slate-700/60 relative overflow-hidden">
-        {/* Ambient background glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-400/30">
-                <ShieldCheck className="h-5 w-5" />
+      <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-2xs border border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-lg border border-slate-200">
+                <ShieldCheck className="h-3.5 w-3.5 text-slate-600" />
+                <span>Admin & Keuangan</span>
               </span>
-              <span className="text-xs font-black uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-500/30">
-                Pusat Kendali Admin & Keuangan (Finance)
-              </span>
-              <span className="text-xs text-slate-400 hidden sm:inline">•</span>
-              <span className="text-xs text-slate-300 font-medium hidden sm:inline">
-                Single Pane of Glass: Seluruh Divisi & Arus Kas Konsumen
+              <span className="text-[11px] text-slate-400">•</span>
+              <span className="text-xs text-slate-500">
+                Monitoring operasional, kas, piutang & antrean workshop
               </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">
-              Dashboard Operasional & Keuangan Workshop
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Operasional & Keuangan
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Pantau arus kas masuk, piutang tagihan, status produksi 7 divisi, pendaftaran reseller, dan pesanan konsumen dalam satu layar terintegrasi.
-            </p>
           </div>
 
-          {/* Action Toolbar Admin 1-Klik */}
-          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-            {/* Buat Order Baru */}
+          {/* Action Toolbar Ringkas & Terstruktur */}
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={onOpenNewOrder}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition-all cursor-pointer active:scale-95"
             >
-              <Plus className="h-4 w-4" />
-              <span>+ Buat Order Baru</span>
+              <Plus className="h-3.5 w-3.5" />
+              <span>Buat Order Baru</span>
             </button>
 
-            {/* Buat Invoice Manual (Multi-Template) */}
-            {onNavigateTab && (
-              <button
-                onClick={() => onNavigateTab('finance_invoice')}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl bg-purple-700 hover:bg-purple-600 px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-purple-700/30 transition-all cursor-pointer"
-                title="Buka Modul Pembuat Invoice Manual dengan 4 Pilihan Template Desain"
-              >
-                <FileText className="h-4 w-4" />
-                <span>+ Bikin Invoice Manual</span>
-              </button>
-            )}
-
-            {/* Scan Barcode Kain */}
-            <button
-              onClick={() => onOpenBarcodeScanner?.()}
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 text-xs font-bold text-slate-200 transition-all cursor-pointer"
-              title="Scan Barcode Bahan Kain & Aksesoris Gudang"
-            >
-              <QrCode className="h-4 w-4 text-emerald-400" />
-              <span className="hidden sm:inline">Scan Barcode</span>
-            </button>
-
-            {/* Scan OCR Nota */}
-            {onOpenReceiptOcr && (
-              <button
-                onClick={onOpenReceiptOcr}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 text-xs font-bold text-slate-200 transition-all cursor-pointer"
-                title="Scan OCR Foto Nota Belanja Bahan Baku"
-              >
-                <Receipt className="h-4 w-4 text-amber-400" />
-                <span className="hidden sm:inline">OCR Nota</span>
-              </button>
-            )}
-
-            {/* Absen Vermuk */}
-            {onOpenAttendance && (
-              <button
-                onClick={onOpenAttendance}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 text-xs font-bold text-slate-200 transition-all cursor-pointer"
-                title="Presensi Wajah Biometrik & GPS Workshop"
-              >
-                <UserCheck className="h-4 w-4 text-indigo-400" />
-                <span className="hidden sm:inline">Absen Vermuk</span>
-              </button>
-            )}
-
-            {/* Bikin Surat Jalan */}
-            {onOpenSuratJalan && (
-              <button
-                onClick={() => onOpenSuratJalan()}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-800/90 hover:bg-teal-700 border border-teal-500/50 px-3.5 py-2.5 text-xs font-bold text-teal-100 transition-all cursor-pointer shadow-sm active:scale-95"
-                title="Buat & Cetak Surat Jalan Resmi Pengiriman Produk / Bahan Baku"
-              >
-                <FileText className="h-4 w-4 text-amber-300" />
-                <span>Bikin Surat Jalan</span>
-              </button>
-            )}
-
-            {/* Rantai Estafet Pipeline */}
             <button
               onClick={onOpenRelayPipeline}
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer"
-              title="Lihat Papan Rantai Estafet 10 Tahapan Produksi"
+              className="flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition-all cursor-pointer"
+              title="Lihat Papan Rantai Estafet Tahapan Produksi"
             >
-              <Layers className="h-4 w-4" />
+              <Layers className="h-3.5 w-3.5 text-slate-500" />
               <span>Rantai Estafet</span>
             </button>
 
-            {/* Radar Canvassing (Sekolah & Kampus) */}
             {onNavigateTab && (
               <button
-                onClick={() => onNavigateTab('marketing_canvassing')}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer border border-emerald-400/40"
-                title="Peta Radar Canvassing Sekolah, Kampus & Instansi Se-Jawa Barat"
+                onClick={() => onNavigateTab('finance_invoice')}
+                className="flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition-all cursor-pointer"
+                title="Buka Modul Pembuat Invoice Manual"
               >
-                <Compass className="h-4 w-4 text-amber-300" />
-                <span>Radar Canvassing</span>
+                <FileText className="h-3.5 w-3.5 text-slate-500" />
+                <span>Invoice Manual</span>
               </button>
             )}
 
-            {/* Trafik Web (Live www.andharagroup.com) */}
-            <button
-              onClick={() => {
-                if (onNavigateTab) {
-                  onNavigateTab('web_analytics');
-                } else {
-                  setAdminMainView('WEB_TRAFFIC');
-                }
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer border border-cyan-400/50"
-              title="Pantau Trafik Web Live www.andharagroup.com"
-            >
-              <Globe className="h-4 w-4 text-cyan-200" />
-              <span>Trafik Web (Live)</span>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-            </button>
-          </div>
-        </div>
+            {/* Dropdown Alat & Format Dokumen */}
+            <div className="relative" ref={toolsMenuRef}>
+              <button
+                type="button"
+                onClick={() => setIsToolsOpen((prev) => !prev)}
+                className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                  isToolsOpen
+                    ? 'bg-slate-100 border-slate-300 text-slate-900'
+                    : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" />
+                <span>Alat &amp; Dokumen</span>
+                <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${isToolsOpen ? 'rotate-180' : ''}`} />
+              </button>
 
-        {/* Quick Format Documents Download Sub-bar */}
-        <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-slate-400">
-            <Download className="h-3.5 w-3.5 text-amber-400" />
-            <span className="font-bold text-slate-300">Format Dokumen Resmi Siap Pakai:</span>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
-              onClick={() => downloadBlankSpkWordDoc()}
-              className="flex items-center gap-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-3 py-1.5 font-bold text-amber-300 transition-colors cursor-pointer"
-              title={`Unduh file dokumen format Word kosongan resmi ${branding.brandName}`}
-            >
-              <FileText className="h-3.5 w-3.5 text-amber-400" />
-              <span>Format Order Kosong (.DOCX)</span>
-            </button>
+              {isToolsOpen && (
+                <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsOpen(false);
+                      onOpenBarcodeScanner?.();
+                    }}
+                    className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                  >
+                    <QrCode className="h-3.5 w-3.5 text-slate-500" />
+                    <span>Scan Barcode Bahan / SPK</span>
+                  </button>
 
-            <button
-              onClick={downloadRosterTemplateExcel}
-              className="flex items-center gap-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-3 py-1.5 font-bold text-emerald-300 transition-colors cursor-pointer"
-              title="Unduh file template Excel 24 baris dengan garis batas penuh dan judul instansi"
-            >
-              <BarChart3 className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Format Excel Roster (24 Baris)</span>
-            </button>
+                  {onOpenReceiptOcr && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsOpen(false);
+                        onOpenReceiptOcr();
+                      }}
+                      className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                    >
+                      <Receipt className="h-3.5 w-3.5 text-slate-500" />
+                      <span>AI Scan OCR Nota Belanja</span>
+                    </button>
+                  )}
 
-            <a
-              href="/pesan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 px-3 py-1.5 font-bold text-indigo-300 transition-colors"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>Buka Portal Pesan Konsumen</span>
-            </a>
+                  {onOpenAttendance && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsOpen(false);
+                        onOpenAttendance();
+                      }}
+                      className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                    >
+                      <UserCheck className="h-3.5 w-3.5 text-slate-500" />
+                      <span>Absen Wajah &amp; GPS</span>
+                    </button>
+                  )}
+
+                  {onOpenSuratJalan && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsToolsOpen(false);
+                        onOpenSuratJalan();
+                      }}
+                      className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                    >
+                      <FileText className="h-3.5 w-3.5 text-slate-500" />
+                      <span>Bikin Surat Jalan</span>
+                    </button>
+                  )}
+
+                  <div className="my-1 border-t border-slate-100" />
+                  <p className="px-3.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    Format Dokumen &amp; Portal
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsOpen(false);
+                      downloadBlankSpkWordDoc();
+                    }}
+                    className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                  >
+                    <Download className="h-3.5 w-3.5 text-slate-500" />
+                    <span>Format Order Kosong (.DOCX)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsToolsOpen(false);
+                      downloadRosterTemplateExcel();
+                    }}
+                    className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 text-slate-500" />
+                    <span>Format Excel Roster (24 Baris)</span>
+                  </button>
+
+                  <a
+                    href="/pesan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsToolsOpen(false)}
+                    className="w-full px-3.5 py-2 text-left flex items-center gap-2.5 hover:bg-slate-50 text-slate-700 font-medium"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                    <span>Buka Portal Pesan Konsumen</span>
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
       {/* BILAH SWITCHER MODE: Operasional & Keuangan vs Trafik Web (Live) */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
           <button
             onClick={() => setAdminMainView('OVERVIEW')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               adminMainView === 'OVERVIEW'
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span>Operasional & Keuangan</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-slate-600" />
+            <span>Operasional &amp; Keuangan</span>
           </button>
 
           <button
             onClick={() => setAdminMainView('WEB_TRAFFIC')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               adminMainView === 'WEB_TRAFFIC'
-                ? 'bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 text-white shadow-sm ring-1 ring-cyan-400/50'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Globe className="h-4 w-4 text-cyan-500" />
-            <span>Trafik Web (Live www.andharagroup.com)</span>
-            <span className="relative flex h-2 w-2 ml-0.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+            <Globe className="h-3.5 w-3.5 text-slate-600" />
+            <span>Trafik Web (Live)</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </button>
         </div>
 
         <div className="hidden sm:flex items-center gap-2 pr-2 text-[11px] text-slate-500">
-          <span>Mode Aktif:</span>
-          <span className="font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-            {adminMainView === 'OVERVIEW' ? 'Matriks SPK & Finansial' : '🌐 Real-time Beacon Analytics'}
+          <span>Tampilan:</span>
+          <span className="font-semibold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+            {adminMainView === 'OVERVIEW' ? 'Matriks SPK & Finansial' : 'Statistik Pengunjung Web'}
           </span>
         </div>
       </div>
@@ -640,92 +639,92 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
       ) : (
         <>
           {/* 2. KARTU 4 PILAR KEUANGAN & WORKSHOP (FINANCIAL PULSE) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Pilar 1: Saldo Kas Likuid Bersih */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs relative overflow-hidden group hover:border-emerald-300 transition-all">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Saldo Kas Likuid (Net)</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <span className="text-xs font-semibold text-slate-500">Saldo Kas Likuid (Net)</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100">
               <DollarSign className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+          <div className="mt-2.5">
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
               {formatRupiah(financeMetrics.netCashBalance)}
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-              <span className="text-emerald-600 font-bold">Total Masuk:</span> {formatRupiah(financeMetrics.totalRealizedIncome)}
+            <p className="text-[11px] text-slate-500 mt-1">
+              Masuk: <span className="text-emerald-700 font-semibold">{formatRupiah(financeMetrics.totalRealizedIncome)}</span>
             </p>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <span className="text-slate-400">Pengeluaran:</span>
-            <span className="font-bold text-rose-600">-{formatRupiah(financeMetrics.totalExpenses)}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span className="text-slate-400">Pengeluaran</span>
+            <span className="font-semibold text-rose-600 tabular-nums">-{formatRupiah(financeMetrics.totalExpenses)}</span>
           </div>
         </div>
 
-        {/* Pilar 2: Total Piutang Aktif Konsumen (Outstanding) */}
-        <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/50 via-white to-white p-5 shadow-xs relative overflow-hidden group hover:border-amber-300 transition-all">
+        {/* Pilar 2: Total Piutang Aktif Konsumen */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-900 uppercase tracking-wider">Total Piutang Konsumen</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+            <span className="text-xs font-semibold text-slate-500">Total Piutang Konsumen</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-100">
               <Clock className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-black text-amber-950 tracking-tight">
+          <div className="mt-2.5">
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
               {formatRupiah(financeMetrics.totalReceivables)}
             </h3>
-            <p className="text-[11px] text-amber-800 mt-1 font-medium">
-              Dari {financeMetrics.waitingDpCount} pesanan baru + pelunasan
+            <p className="text-[11px] text-slate-500 mt-1">
+              {financeMetrics.waitingDpCount} pesanan menunggu DP / pelunasan
             </p>
           </div>
-          <div className="mt-3 pt-3 border-t border-amber-100 flex items-center justify-between text-[11px]">
-            <span className="text-amber-800">Menunggu DP 50%:</span>
-            <span className="font-bold text-amber-900">{formatRupiah(financeMetrics.waitingDpAmount)}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span className="text-slate-400">Menunggu DP 50%</span>
+            <span className="font-semibold text-amber-700 tabular-nums">{formatRupiah(financeMetrics.waitingDpAmount)}</span>
           </div>
         </div>
 
-        {/* Pilar 3: Siap Tagih Pelunasan (Barang Beres QC) */}
-        <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/50 via-white to-white p-5 shadow-xs relative overflow-hidden group hover:border-indigo-300 transition-all">
+        {/* Pilar 3: Siap Tagih Pelunasan */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-indigo-900 uppercase tracking-wider">Siap Tagih Pelunasan</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+            <span className="text-xs font-semibold text-slate-500">Siap Tagih Pelunasan</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
               <BadgeCheck className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-black text-indigo-950 tracking-tight">
+          <div className="mt-2.5">
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
               {formatRupiah(financeMetrics.readyToCollectAmount)}
             </h3>
-            <p className="text-[11px] text-indigo-700 mt-1 font-medium">
+            <p className="text-[11px] text-slate-500 mt-1">
               {financeMetrics.readyToCollectCount} pesanan selesai QC, siap kirim
             </p>
           </div>
-          <div className="mt-3 pt-3 border-t border-indigo-100 flex items-center justify-between text-[11px]">
-            <span className="text-indigo-800">Syarat:</span>
-            <span className="font-bold text-indigo-900">Pelunasan sebelum resi aktif</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span className="text-slate-400">Syarat</span>
+            <span className="font-medium text-slate-700">Lunas sebelum kirim</span>
           </div>
         </div>
 
         {/* Pilar 4: Total Omset Kotor Pesanan Berjalan */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs relative overflow-hidden group hover:border-slate-300 transition-all">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Omset Berjalan (Semua SPK)</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+            <span className="text-xs font-semibold text-slate-500">Omset Berjalan (Semua SPK)</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
               <BarChart3 className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+          <div className="mt-2.5">
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
               {formatRupiah(financeMetrics.totalGrossRevenue)}
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1 font-medium">
+            <p className="text-[11px] text-slate-500 mt-1">
               Total {orders.length} pesanan terdaftar di sistem
             </p>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <span className="text-slate-400">Aktif Diproduksi:</span>
-            <span className="font-bold text-emerald-700">{divisionPulse.totalActive} SPK aktif</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span className="text-slate-400">Aktif Diproduksi</span>
+            <span className="font-semibold text-emerald-700">{divisionPulse.totalActive} SPK aktif</span>
           </div>
         </div>
 
@@ -733,17 +732,17 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
 
       {/* 3. URGENT ACTION DESK: TINDAKAN MENDESAK ADMIN KEUANGAN */}
       {(financeMetrics.waitingDpCount > 0 || financeMetrics.readyToCollectCount > 0) && (
-        <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5 space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-2xs space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-white">
-                <Flame className="h-4 w-4" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
+                <AlertCircle className="h-4 w-4" />
               </div>
-              <h3 className="text-sm font-black text-amber-950">
-                Tindakan Mendesak Admin Keuangan (Urgent Action Desk)
+              <h3 className="text-sm font-bold text-slate-900">
+                Tindakan Mendesak Keuangan
               </h3>
             </div>
-            <span className="text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
               {financeMetrics.waitingDpCount + financeMetrics.readyToCollectCount} Perlu Ditindaklanjuti
             </span>
           </div>
@@ -751,25 +750,25 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Box 1: Pesanan Menunggu DP 50% */}
             {financeMetrics.waitingDpCount > 0 && (
-              <div className="rounded-xl border border-amber-200 bg-white p-4 shadow-2xs space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500 animate-ping" />
-                    <h4 className="text-xs font-black text-amber-900">
-                      {financeMetrics.waitingDpCount} Pesanan Baru Menunggu DP 50%
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    <h4 className="text-xs font-bold text-slate-900">
+                      {financeMetrics.waitingDpCount} Pesanan Menunggu DP 50%
                     </h4>
                   </div>
-                  <span className="text-xs font-bold text-amber-900 font-mono">
+                  <span className="text-xs font-bold text-slate-900 font-mono">
                     {formatRupiah(financeMetrics.waitingDpAmount)}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500">
-                  Konsumen telah mengisi rencana order. Kirim invoice penawaran & verifikasi DP agar produksi dapat segera dipotong kainnya.
+                  Verifikasi DP agar pesanan dapat langsung dijadwalkan ke proses potong kain.
                 </p>
-                <div className="flex items-center gap-2 pt-1">
+                <div className="pt-0.5">
                   <button
                     onClick={() => setFinanceFilter('WAITING_DP')}
-                    className="flex-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 py-1.5 text-xs font-bold transition-colors cursor-pointer text-center"
+                    className="w-full rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 py-1.5 text-xs font-semibold transition-colors cursor-pointer text-center"
                   >
                     Filter Pesanan Belum DP
                   </button>
@@ -779,25 +778,25 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
 
             {/* Box 2: Pesanan Selesai QC Siap Tagih Pelunasan */}
             {financeMetrics.readyToCollectCount > 0 && (
-              <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-2xs space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-indigo-500 animate-ping" />
-                    <h4 className="text-xs font-black text-indigo-900">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <h4 className="text-xs font-bold text-slate-900">
                       {financeMetrics.readyToCollectCount} Pesanan Siap Tagih Pelunasan
                     </h4>
                   </div>
-                  <span className="text-xs font-bold text-indigo-900 font-mono">
+                  <span className="text-xs font-bold text-slate-900 font-mono">
                     {formatRupiah(financeMetrics.readyToCollectAmount)}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500">
-                  Produksi telah selesai dan lolos QC. Tagih pelunasan sisa 50% sebelum paket diserahkan ke kurir ekspedisi.
+                  Produksi selesai QC. Tagih sisa pelunasan sebelum paket diserahkan ke ekspedisi.
                 </p>
-                <div className="flex items-center gap-2 pt-1">
+                <div className="pt-0.5">
                   <button
                     onClick={() => setFinanceFilter('WAITING_PAYMENT')}
-                    className="flex-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 py-1.5 text-xs font-bold transition-colors cursor-pointer text-center"
+                    className="w-full rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 py-1.5 text-xs font-semibold transition-colors cursor-pointer text-center"
                   >
                     Filter Siap Pelunasan
                   </button>
@@ -809,67 +808,37 @@ export const AdminFinanceDashboard: React.FC<AdminFinanceDashboardProps> = ({
       )}
 
       {/* 4. OMNI-DIVISION LIVE ACTIVITY MATRIX (PANTAUAN 7 DIVISI WORKSHOP) */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <Layers className="h-5 w-5 text-indigo-600" />
-              Matriks Pantauan 7 Divisi Workshop & Logistik
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Layers className="h-4 w-4 text-slate-600" />
+              <span>Matriks Pantauan 7 Divisi Workshop &amp; Logistik</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Lihat beban kerja, antrean SPK, dan titik bottleneck di setiap divisi dalam satu pandangan utuh
+              Pantau beban kerja, antrean SPK, dan progres setiap divisi dalam satu layar
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button
-              onClick={() => setDivisionFilter('ALL')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'ALL' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Semua Divisi
-            </button>
-            <button
-              onClick={() => setDivisionFilter('MARKETING')}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'MARKETING' ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Marketing
-            </button>
-            <button
-              onClick={() => setDivisionFilter('DESAIN')}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'DESAIN' ? 'bg-purple-600 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Desain
-            </button>
-            <button
-              onClick={() => setDivisionFilter('PURCHASING')}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'PURCHASING' ? 'bg-teal-600 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Purchasing
-            </button>
-            <button
-              onClick={() => setDivisionFilter('PRODUKSI')}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'PRODUKSI' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Produksi
-            </button>
-            <button
-              onClick={() => setDivisionFilter('QC_SHIPPING')}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                divisionFilter === 'QC_SHIPPING' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              QC & Kirim
-            </button>
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 flex-wrap">
+            {([
+              { id: 'ALL', label: 'Semua' },
+              { id: 'MARKETING', label: 'Marketing' },
+              { id: 'DESAIN', label: 'Desain' },
+              { id: 'PURCHASING', label: 'Purchasing' },
+              { id: 'PRODUKSI', label: 'Produksi' },
+              { id: 'QC_SHIPPING', label: 'QC & Kirim' },
+            ] as const).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setDivisionFilter(tab.id)}
+                className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  divisionFilter === tab.id ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 

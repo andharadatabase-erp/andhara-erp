@@ -17,10 +17,10 @@ export default function GlobalError({
     console.error('[Global Client Exception]:', error);
     try {
       const cfg = getSystemSettingsClient();
-      if (cfg?.companyLegalName) {
-        setCompanyLabel(cfg.companyLegalName);
-      } else if (cfg?.brandName) {
-        setCompanyLabel(cfg.brandName);
+      if (cfg?.company?.legalName) {
+        setCompanyLabel(cfg.company.legalName);
+      } else if (cfg?.company?.brandName) {
+        setCompanyLabel(cfg.company.brandName);
       }
     } catch {
       // Fallback aman agar error boundary tetap tampil bila storage/config bermasalah

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* ARMEY Brand Tokens (Royal Purple Discipline) */
@@ -24,7 +24,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   touch-action: pan-x pan-y;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -33,6 +32,8 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
   color: #0f172a;
   background-color: #f8fafc;
   overflow-x: hidden;
@@ -42,16 +43,48 @@ body {
 }
 
 /* ==========================================================================
-   ARMEY CUSTOM ERP - TABULAR NUMBERS (CLEAN FINANCIAL FIGURES)
-   Menggunakan Plus Jakarta Sans Tabular Figures (Rapi, Bersih, Nol Tanpa Titik/Coret)
+   TABULAR NUMBERS (CLEAN FINANCIAL FIGURES - LATO)
    ========================================================================== */
 .tabular-nums,
 .financial-num,
 [data-numeric] {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.005em;
+}
+
+/* Penyesuaian keterbacaan teks kecil di layar (Desktop & Mobile) tanpa mengubah dokumen cetak */
+@media screen {
+  .text-\[9px\]:not([class*="sm:text-"]):not([class*="md:text-"]):not([class*="lg:text-"]) {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+  .text-\[10px\]:not([class*="sm:text-"]):not([class*="md:text-"]):not([class*="lg:text-"]) {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .text-\[11px\]:not([class*="sm:text-"]):not([class*="md:text-"]):not([class*="lg:text-"]) {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  #printable-spk .text-\[9px\],
+  #printable-quotation .text-\[9px\],
+  #printable-payslip .text-\[9px\],
+  #shipping-label-printable .text-\[9px\] {
+    font-size: 9px;
+  }
+  #printable-spk .text-\[10px\],
+  #printable-quotation .text-\[10px\],
+  #printable-payslip .text-\[10px\],
+  #shipping-label-printable .text-\[10px\] {
+    font-size: 10px;
+  }
+  #printable-spk .text-\[11px\],
+  #printable-quotation .text-\[11px\],
+  #printable-payslip .text-\[11px\],
+  #shipping-label-printable .text-\[11px\] {
+    font-size: 11px;
+  }
 }
 
 /* Khusus Kode Teknis / SPK ID / Barcode Monospace */

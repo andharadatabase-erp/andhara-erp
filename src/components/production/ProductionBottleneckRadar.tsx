@@ -108,47 +108,47 @@ export const ProductionBottleneckRadar: React.FC<ProductionBottleneckRadarProps>
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
-      {/* Header Block Minimalis Dark Slate */}
-      <div className="relative overflow-hidden rounded-xl bg-slate-900 text-white p-3.5 sm:p-4 border border-slate-800 shadow-2xs">
-        <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+      {/* Header Block Minimalis Netral */}
+      <div className="rounded-xl bg-slate-50/80 text-slate-900 p-3.5 sm:p-4 border border-slate-200/80">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
-            <div className={`p-2 rounded-xl border shadow-inner ${
-              hasAnyBottleneck 
-                ? 'bg-rose-500/25 border-rose-400/40 text-rose-300 animate-pulse' 
-                : 'bg-white/10 border-white/15 text-slate-200'
+            <div className={`p-2 rounded-xl border ${
+              hasAnyBottleneck
+                ? 'bg-rose-50 border-rose-200 text-rose-600'
+                : 'bg-white border-slate-200 text-slate-700'
             }`}>
-              {hasAnyBottleneck ? <AlertTriangle className="h-4 w-4 text-rose-300" /> : <Zap className="h-4 w-4 text-slate-200" />}
+              {hasAnyBottleneck ? <AlertTriangle className="h-4 w-4 text-rose-600" /> : <Zap className="h-4 w-4 text-slate-700" />}
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900">
                   Radar Antrean Workshop
                 </h2>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">
                   Target: 2.000 Pcs/Bulan
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                   Utilisasi: {stats.monthlyUtilizationRate}%
                 </span>
                 {hasAnyBottleneck ? (
-                  <span className="rounded-full bg-rose-500/30 text-rose-200 text-[10px] font-bold px-2 py-0.5 border border-rose-400/40">
+                  <span className="rounded-full bg-rose-50 text-rose-700 text-[10px] font-semibold px-2 py-0.5 border border-rose-200">
                     Perhatian: Macet Terdeteksi
                   </span>
                 ) : (
-                  <span className="rounded-full bg-emerald-500/25 text-emerald-200 text-[10px] font-semibold px-2 py-0.5 border border-emerald-400/30">
+                  <span className="rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 border border-emerald-200">
                     Semua Jalur Lancar
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-300 mt-0.5">
+              <p className="text-[11px] text-slate-500 mt-0.5">
                 Monitoring beban estafet kerja real-time terhadap kapasitas produksi 2.000 pcs/bulan.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs">
-            <span className="text-[11px] text-slate-200 bg-white/10 px-3 py-1 rounded-full border border-white/15 font-semibold tabular-nums">
-              Beban Berjalan: <b className="text-white font-bold">{stats.totalActiveQty} Pcs</b> <span className="text-slate-300 font-normal">/ {stats.monthlyCapacity} Pcs ({stats.activeCount} SPK Aktif)</span>
+          <div className="flex items-center gap-2.5 text-xs shrink-0">
+            <span className="text-[11px] text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 font-medium tabular-nums">
+              Beban Berjalan: <b className="text-slate-900 font-bold">{stats.totalActiveQty} Pcs</b> <span className="text-slate-400 font-normal">/ {stats.monthlyCapacity} Pcs ({stats.activeCount} SPK Aktif)</span>
             </span>
           </div>
         </div>

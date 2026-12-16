@@ -1,19 +1,23 @@
 // Service Worker ANDHARA ERP PWA - High Reliability & Auto Update
-const CACHE_NAME = 'andhara-erp-cache-v9.5';
+const CACHE_NAME = 'andhara-erp-cache-v10.0';
 
 // Assets to pre-cache for offline capability (DO NOT cache root HTML to avoid stale UI)
 const STATIC_ASSETS = [
-  '/manifest.json?v=9.5',
+  '/manifest.json?v=10.0',
   '/manifest.json',
-  '/icon-192.png?v=9.5',
-  '/icon-192-maskable.png?v=9.5',
-  '/icon-512.png?v=9.5',
-  '/icon-512-maskable.png?v=9.5',
-  '/apple-touch-icon.png?v=9.5',
-  '/apple-touch-icon-152x152.png?v=9.5',
-  '/apple-touch-icon-120x120.png?v=9.5',
+  '/favicon.ico?v=10.0',
+  '/favicon.ico',
+  '/andhara-icon-192.png?v=10.0',
+  '/andhara-icon-192-maskable.png?v=10.0',
+  '/andhara-icon-512.png?v=10.0',
+  '/andhara-icon-512-maskable.png?v=10.0',
+  '/apple-touch-icon.png?v=10.0',
+  '/apple-touch-icon-152x152.png?v=10.0',
+  '/apple-touch-icon-120x120.png?v=10.0',
   '/apple-touch-icon-152x152.png',
   '/apple-touch-icon-120x120.png',
+  '/andhara-icon-192.png',
+  '/andhara-icon-512.png',
   '/icon-192.png',
   '/icon-512.png',
   '/badge.png',

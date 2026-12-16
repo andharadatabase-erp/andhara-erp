@@ -85,7 +85,6 @@ export type ActiveTab =
   | 'hr_recruitment'
   | 'employee_calendar'
   | 'marketing'
-  | 'content_creator'
   | 'reseller'
   | 'armey_ai'
   | 'customer_database'
@@ -104,10 +103,8 @@ export type ActiveTab =
   | 'hr_attendance'
   | 'enterprise_workflows'
   | 'field_radar'
-  | 'marketing_canvassing'
   | 'tabel_produk'
   | 'system_settings'
-  | 'sponsorship_proposals'
   | 'bardi_cctv'
   | 'owner_commission'
   | 'purchasing_expenses'
@@ -191,7 +188,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (['production', 'production_calendar', 'design_studio', 'tracking', 'inventory', 'tabel_produk', 'mitra_produksi', 'mitra_supplier'].includes(activeTab)) {
       setOpenSections((prev) => (prev.production ? prev : { ...prev, production: true }));
     }
-    if (['web_analytics', 'wa_blast', 'content_creator', 'marketing_canvassing', 'sponsorship_proposals', 'reseller', 'marketing', 'armey_branches'].includes(activeTab)) {
+    if (['web_analytics', 'wa_blast', 'reseller', 'marketing', 'armey_branches'].includes(activeTab)) {
       setOpenSections((prev) => (prev.marketing ? prev : { ...prev, marketing: true }));
     }
     if (['finance_pnl', 'finance_utang_piutang', 'finance_spk_costing', 'finance_neraca', 'finance_cashflow', 'finance_accounting', 'orders', 'finance_invoice'].includes(activeTab)) {
@@ -303,14 +300,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <button
         type="button"
         onClick={handleClick}
-        className={`group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none ${
+        className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 md:py-2 text-sm md:text-xs transition-all cursor-pointer select-none ${
           isActive
             ? 'bg-slate-900 text-white font-bold shadow-xs'
-            : 'text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium'
+            : 'text-slate-700 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium'
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <Icon className={`h-4 w-4 shrink-0 transition-colors ${
+          <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors ${
             isActive ? 'text-indigo-400' : 'text-slate-400 group-hover:text-slate-600'
           }`} />
           <span className="truncate">{label}</span>
@@ -369,16 +366,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => toggleSection(id)}
-          className={`group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none font-semibold ${
+          className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 md:py-2 text-sm md:text-xs transition-all cursor-pointer select-none font-semibold ${
             hasActiveChild && !isOpen
               ? 'bg-white text-slate-950 border border-slate-200/90 shadow-2xs font-bold'
               : isOpen
                 ? 'bg-white text-slate-950 border border-slate-200/90 shadow-2xs font-bold'
-                : 'text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium'
+                : 'text-slate-700 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium'
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <Icon className={`h-4 w-4 shrink-0 transition-colors ${
+            <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors ${
               hasActiveChild || isOpen ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'
             }`} />
             <span className="truncate">{label}</span>
@@ -463,9 +460,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       // 4. Marketing & Sales
       { id: 'web_analytics', label: 'Trafik Web (Live)', category: 'Marketing & Sales', tab: 'web_analytics', icon: Globe },
       { id: 'wa_blast', label: 'WA Blast (Anti-Banned)', category: 'Marketing & Sales', tab: 'wa_blast', icon: Send },
-      { id: 'content_creator', label: 'Content Planner & Studio', category: 'Marketing & Sales', tab: 'content_creator', icon: Video },
-      { id: 'marketing_canvassing', label: 'Radar Canvassing & Sekolah', category: 'Marketing & Sales', tab: 'marketing_canvassing', icon: Target },
-      { id: 'sponsorship_proposals', label: 'Pengajuan Sponsorship Web', category: 'Marketing & Sales', tab: 'sponsorship_proposals', icon: Handshake },
       { id: 'reseller', label: 'Reseller & Kemitraan', category: 'Marketing & Sales', tab: 'reseller', icon: Share2 },
       { id: 'marketing', label: 'Ranking Tim Marketing', category: 'Marketing & Sales', tab: 'marketing', icon: Award },
       { id: 'armey_branches', label: `Cabang ${branding.brandName} Nasional`, category: 'Marketing & Sales', tab: 'armey_branches', icon: Building2 },
@@ -540,7 +534,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }
           ${isCollapsed
             ? 'md:w-0 md:min-w-0 md:p-0 md:border-r-0 md:opacity-0 md:-translate-x-full md:pointer-events-none overflow-hidden'
-            : 'md:w-64 md:min-w-[16rem] md:p-3.5 md:opacity-100 md:translate-x-0'
+            : 'md:w-[272px] md:min-w-[272px] md:p-3.5 md:opacity-100 md:translate-x-0'
           }
         `}
       >
@@ -788,7 +782,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
 
                 {/* SEKSI 4: MARKETING & SALES */}
-                {(can('web_analytics') || can('wa_blast') || can('content_creator') || can('marketing_canvassing') || can('sponsorship_proposals') || can('reseller') || can('marketing') || can('armey_branches')) && (
+                {(can('web_analytics') || can('wa_blast') || can('reseller') || can('marketing') || can('armey_branches')) && (
                   <div className="space-y-0.5">
                     <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Marketing & Sales
@@ -798,14 +792,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       id: 'marketing',
                       label: 'Marketing & Sales',
                       icon: TrendingUp,
-                      childTabs: ['web_analytics', 'wa_blast', 'content_creator', 'marketing_canvassing', 'sponsorship_proposals', 'reseller', 'marketing', 'armey_branches'],
+                      childTabs: ['web_analytics', 'wa_blast', 'reseller', 'marketing', 'armey_branches'],
                       children: (
                         <>
                           {can('web_analytics') && renderMenuItem({ tab: 'web_analytics', label: 'Trafik Web (Live)', icon: Globe })}
                           {can('wa_blast') && renderMenuItem({ tab: 'wa_blast', label: 'WA Blast (Anti-Banned)', icon: Send })}
-                          {can('content_creator') && renderMenuItem({ tab: 'content_creator', label: 'Content Planner & Studio', icon: Video })}
-                          {can('marketing_canvassing') && renderMenuItem({ tab: 'marketing_canvassing', label: 'Radar Canvassing & Sekolah', icon: Target })}
-                          {can('sponsorship_proposals') && renderMenuItem({ tab: 'sponsorship_proposals', label: 'Pengajuan Sponsorship Web', icon: Handshake })}
                           {can('reseller') && renderMenuItem({ tab: 'reseller', label: 'Reseller & Kemitraan', icon: Share2 })}
                           {can('marketing') && renderMenuItem({ tab: 'marketing', label: 'Ranking Tim Marketing', icon: Award })}
                           {can('armey_branches') && renderMenuItem({ tab: 'armey_branches', label: `Cabang ${branding.brandName} Nasional`, icon: Building2 })}
@@ -919,71 +910,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Ornamen Konveksi & Manufaktur: Mesin Jahit, Gunting & Jarum */}
-        <div className="my-auto py-5 flex flex-col items-center justify-center pointer-events-none select-none text-slate-400 opacity-40 hover:opacity-60 transition-opacity">
-          <svg width="170" height="135" viewBox="0 0 200 150" fill="none" stroke="currentColor">
-            {/* Mesin Jahit Base Table */}
-            <rect x="22" y="98" width="112" height="9" rx="2.5" strokeWidth="1.6" />
-            {/* Penggaris Meja Jahit */}
-            <line x1="34" y1="98" x2="34" y2="102" strokeWidth="1.2" />
-            <line x1="44" y1="98" x2="44" y2="104" strokeWidth="1.2" />
-            <line x1="54" y1="98" x2="54" y2="102" strokeWidth="1.2" />
-            <line x1="64" y1="98" x2="64" y2="104" strokeWidth="1.2" />
-            <line x1="74" y1="98" x2="74" y2="102" strokeWidth="1.2" />
-            <line x1="84" y1="98" x2="84" y2="104" strokeWidth="1.2" />
-
-            {/* Lengan & Tiang Mesin Jahit (Body) */}
-            <path d="M 108 98 L 108 56 C 108 44 98 38 88 38 L 44 38 C 34 38 30 44 30 54 L 30 72 C 30 77 34 80 40 80 L 68 80 C 76 80 82 85 82 92 L 82 98" strokeWidth="1.6" strokeLinejoin="round" />
-
-            {/* Roda Putar Mesin (Handwheel) */}
-            <rect x="110" y="52" width="5" height="22" rx="1.5" strokeWidth="1.4" />
-
-            {/* Tiang Benang & Gulungan Benang Spool */}
-            <line x1="92" y1="38" x2="92" y2="24" strokeWidth="1.4" />
-            <rect x="86" y="24" width="12" height="9" rx="1.5" strokeWidth="1.4" />
-            <line x1="86" y1="27" x2="98" y2="27" strokeWidth="1" strokeDasharray="1 1" />
-            <line x1="86" y1="30" x2="98" y2="30" strokeWidth="1" strokeDasharray="1 1" />
-
-            {/* Jalur Benang Menuju Jarum */}
-            <path d="M 92 24 C 76 16 48 22 42 46 C 38 60 36 72 36 90" strokeWidth="1.2" strokeDasharray="3 2" />
-
-            {/* Batang Jarum & Sepatu Jahit (Presser Foot & Needle) */}
-            <line x1="36" y1="80" x2="36" y2="92" strokeWidth="1.5" />
-            <line x1="36" y1="92" x2="36" y2="97" strokeWidth="1" />
-            <path d="M 32 91 L 40 91 M 32 91 L 32 96 L 38 96" strokeWidth="1.2" strokeLinecap="round" />
-
-            {/* Knop Pengatur Tegangan Benang */}
-            <circle cx="52" cy="52" r="3.5" strokeWidth="1.4" />
-
-            {/* Jahitan Benang di Bawah (Stitch Line) */}
-            <line x1="12" y1="98" x2="35" y2="98" strokeWidth="1.4" strokeDasharray="3 2" />
-
-            {/* GUNTING POTONG KONVEKSI (Tailor Shears) */}
-            {/* Gagang Atas */}
-            <ellipse cx="148" cy="98" rx="8" ry="13" transform="rotate(-30 148 98)" strokeWidth="1.5" />
-            {/* Gagang Bawah */}
-            <ellipse cx="162" cy="110" rx="6" ry="10" transform="rotate(-30 162 110)" strokeWidth="1.5" />
-            {/* Baut Poros Gunting */}
-            <circle cx="140" cy="80" r="2.5" fill="currentColor" />
-            {/* Bilah Gunting 1 */}
-            <path d="M 138 78 L 118 42 C 121 43 124 46 142 76 Z" strokeWidth="1.3" />
-            {/* Bilah Gunting 2 */}
-            <path d="M 142 82 L 124 46 C 122 45 120 47 136 84 Z" strokeWidth="1.3" />
-
-            {/* JARUM JAHIT DI ATAS (Sewing Needle) */}
-            <ellipse cx="158" cy="30" rx="1.5" ry="4" transform="rotate(35 158 30)" strokeWidth="1" />
-            <line x1="159" y1="33" x2="136" y2="65" strokeWidth="1.3" strokeLinecap="round" />
-            {/* Benang masuk ke jarum */}
-            <path d="M 172 20 C 165 24 160 28 158 30 C 156 32 162 38 165 44" strokeWidth="1.2" strokeDasharray="2 2" />
-
-            {/* TYPOGRAPHY IDENTITAS WORKSHOP */}
-            <text x="96" y="124" textAnchor="middle" fontSize="7.5" fontWeight="700" letterSpacing="1.5" fill="currentColor" stroke="none">ARMEY KONVEKSI</text>
-            <text x="96" y="135" textAnchor="middle" fontSize="6" fontWeight="500" letterSpacing="0.8" fill="currentColor" stroke="none">MANUFAKTUR & WORKSHOP</text>
-          </svg>
-        </div>
-
         {/* Quick Action Footer: Aplikasi Mobile, Pengaturan Sistem & Logout */}
-        <div className="space-y-1 pt-2 border-t border-slate-200/80 my-1 relative z-10">
+        <div className="mt-auto space-y-1 pt-2 border-t border-slate-200/80 my-1 relative z-10">
           <button
             type="button"
             onClick={() => {
@@ -991,11 +919,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 window.dispatchEvent(new CustomEvent('armey_open_pwa_modal'));
               }
             }}
-            className="group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium"
-            title="Pasang Aplikasi ARMEY ERP di HP Android / iPhone"
+            className="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 md:py-2 text-sm md:text-xs transition-all cursor-pointer select-none text-slate-700 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium"
+            title={`Pasang Aplikasi ${branding.brandName} ERP di HP Android / iPhone`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Smartphone className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-600" />
+              <Smartphone className="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-slate-600" />
               <span>Pasang Aplikasi HP</span>
             </div>
           </button>
@@ -1028,8 +956,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }
               }
             }}
-            className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-rose-700 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer text-left shadow-2xs group mt-1"
-            title="Keluar dari akun aplikasi ARMEY ERP"
+            className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 md:py-2 text-sm md:text-xs font-bold text-rose-700 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer text-left shadow-2xs group mt-1"
+            title={`Keluar dari akun aplikasi ${branding.brandName} ERP`}
           >
             <span className="flex items-center gap-2">
               <LogOut className="h-3.5 w-3.5 text-rose-600 shrink-0 group-hover:-translate-x-0.5 transition-transform" />

@@ -54,10 +54,9 @@ import {
   ArmeyVoucher 
 } from '@/lib/voucherService';
 import { WebsiteVisitorAnalyticsSuite } from '@/components/analytics/WebsiteVisitorAnalyticsSuite';
-import { SponsorshipManagementSuite } from './SponsorshipManagementSuite';
 
 export type TimeFilterPeriod = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'LAST_MONTH' | 'YEARLY';
-export type DashboardTab = 'OVERVIEW' | 'COMMISSION' | 'LEADERBOARD' | 'PROMOS' | 'WEB_ANALYTICS' | 'SPONSORSHIPS';
+export type DashboardTab = 'OVERVIEW' | 'COMMISSION' | 'LEADERBOARD' | 'PROMOS' | 'WEB_ANALYTICS';
 
 interface MarketingDashboardProps {
   orders?: MockOrder[];
@@ -611,16 +610,6 @@ export const MarketingDashboard: React.FC<MarketingDashboardProps> = ({
                 <span>Hitung Harga Jual</span>
               </button>
             )}
-            {onNavigateToTab && (
-              <button
-                onClick={() => onNavigateToTab('marketing_canvassing')}
-                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-xs"
-                title="Buka Peta Radar Canvassing Sekolah & Kampus Jawa Barat"
-              >
-                <Compass className="h-4 w-4 text-indigo-600" />
-                <span>Radar Canvassing</span>
-              </button>
-            )}
             <button
               onClick={() => setIsAddModalOpen(true)}
               className="flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all active:scale-95"
@@ -703,25 +692,10 @@ export const MarketingDashboard: React.FC<MarketingDashboardProps> = ({
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
             </button>
-
-            <button
-              onClick={() => setActiveTab('SPONSORSHIPS')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                activeTab === 'SPONSORSHIPS'
-                  ? 'bg-white text-violet-950 shadow-xs border border-violet-400 ring-1 ring-violet-500/20'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Handshake className="h-3.5 w-3.5 text-violet-600" />
-              <span>Sponsorship & Event</span>
-              <span className="text-[10px] bg-violet-100 text-violet-800 border border-violet-200 font-bold px-1.5 py-0.2 rounded-full">
-                Website
-              </span>
-            </button>
           </div>
 
           {/* Filter Waktu hanya ditampilkan saat tab OVERVIEW / LEADERBOARD */}
-          {activeTab !== 'COMMISSION' && activeTab !== 'PROMOS' && activeTab !== 'WEB_ANALYTICS' && activeTab !== 'SPONSORSHIPS' && (
+          {activeTab !== 'COMMISSION' && activeTab !== 'PROMOS' && activeTab !== 'WEB_ANALYTICS' && (
             <div className="flex flex-wrap items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80">
               <button
                 onClick={() => setTimeFilter('DAILY')}
@@ -1832,13 +1806,6 @@ export const MarketingDashboard: React.FC<MarketingDashboardProps> = ({
       {/* ------------------------------------------------------------------- */}
       {activeTab === 'WEB_ANALYTICS' && (
         <WebsiteVisitorAnalyticsSuite roleScope="MARKETING" />
-      )}
-
-      {/* ------------------------------------------------------------------- */}
-      {/* TAB 6: PENGAJUAN SPONSORSHIP & KEMITRAAN EVENT                      */}
-      {/* ------------------------------------------------------------------- */}
-      {activeTab === 'SPONSORSHIPS' && (
-        <SponsorshipManagementSuite />
       )}
 
       {/* Modal Tambah Promo & Voucher Baru */}

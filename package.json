@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start -p 3002",
     "start:standalone": "node .next/standalone/server.js",
+    "seed:dummy": "node scripts/seed-dummy-data.mjs",
     "lint": "next lint"
   },
   "dependencies": {

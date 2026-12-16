@@ -32,8 +32,11 @@ import {
   MasterCustomer,
   MasterEmployeeLabor,
   MasterLaborRate,
-  MasterDataArchitectureState
+  MasterDataArchitectureState,
+  SizeChartItem
 } from '@/lib/masterDataTypes';
+import { STANDARD_CONVECTION_SIZE_CHART } from '@/lib/masterProductsCatalog';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   getStoredMasterData,
   saveStoredMasterData,
@@ -55,6 +58,7 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
   currentRole,
 }) => {
   const isOwner = currentRole === 'owner' || hasMenuAccess(currentRole, 'master_data');
+  const branding = useCompanyBranding();
 
   // 5 Menu Utama sesuai spesifikasi sistem konveksi
   const [activeTab, setActiveTab] = useState<'PRODUCTS' | 'MATERIALS_SUPPLIERS' | 'SERVICES' | 'CUSTOMERS' | 'LABOR'>('PRODUCTS');
@@ -74,6 +78,104 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
   // Modal Detail BOM & Size Chart
   const [selectedProductBom, setSelectedProductBom] = useState<MasterProduct | null>(null);
   const [selectedProductSizeChart, setSelectedProductSizeChart] = useState<MasterProduct | null>(null);
+  const [sizeChartDraft, setSizeChartDraft] = useState<SizeChartItem[]>([]);
+  const [isSavingSizeChart, setIsSavingSizeChart] = useState(false);
+
+  useEffect(() => {
+    if (!selectedProductSizeChart) {
+      setSizeChartDraft([]);
+      return;
+    }
+    const existing = selectedProductSizeChart.sizeChart && selectedProductSizeChart.sizeChart.length > 0
+      ? selectedProductSizeChart.sizeChart.map((item) => ({ ...item }))
+      : STANDARD_CONVECTION_SIZE_CHART.map((item) => ({ ...item }));
+    setSizeChartDraft(existing);
+  }, [selectedProductSizeChart]);
+
+  const handleSizeChartFieldChange = (
+    idx: number,
+    field: keyof SizeChartItem,
+    value: string
+  ) => {
+    setSizeChartDraft((prev) =>
+      prev.map((row, i) => {
+        if (i !== idx) return row;
+        if (field === 'size' || field === 'notes') {
+          return { ...row, [field]: value };
+        }
+        const numVal = value === '' ? 0 : Number(value);
+        return { ...row, [field]: Number.isFinite(numVal) ? numVal : 0 };
+      })
+    );
+  };
+
+  const handleAddSizeChartRow = () => {
+    setSizeChartDraft((prev) => [
+      ...prev,
+      {
+        size: '',
+        chestWidthCm: 0,
+        bodyLengthCm: 0,
+        sleeveShortCm: 0,
+        sleeveLongCm: 0,
+        shoulderWidthCm: 0,
+      },
+    ]);
+  };
+
+  const handleRemoveSizeChartRow = (idx: number) => {
+    setSizeChartDraft((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleSaveSizeChart = async (applyToAllKonveksi: boolean) => {
+    if (!isOwner || !selectedProductSizeChart) return;
+    const cleaned: SizeChartItem[] = sizeChartDraft
+      .map((row) => ({
+        ...row,
+        size: (row.size || '').trim(),
+      }))
+      .filter((row) => row.size.length > 0);
+
+    if (cleaned.length === 0) {
+      alert('Minimal harus ada 1 baris ukuran yang terisi.');
+      return;
+    }
+
+    if (
+      applyToAllKonveksi &&
+      !confirm(
+        `Terapkan tabel Size Chart ini ke SELURUH produk kategori Konveksi & Sublim di Master Data?`
+      )
+    ) {
+      return;
+    }
+
+    setIsSavingSizeChart(true);
+    try {
+      const nowIso = new Date().toISOString();
+      const nextProducts = masterState.products.map((p) => {
+        if (applyToAllKonveksi) {
+          if (p.categoryId === 'KONVEKSI' || p.categoryId === 'SUBLIME' || p.id === selectedProductSizeChart.id) {
+            return { ...p, sizeChart: cleaned.map((c) => ({ ...c })), updatedAt: nowIso };
+          }
+          return p;
+        }
+        if (p.id === selectedProductSizeChart.id) {
+          return { ...p, sizeChart: cleaned.map((c) => ({ ...c })), updatedAt: nowIso };
+        }
+        return p;
+      });
+      await handlePersistState({ ...masterState, products: nextProducts });
+      showToast(
+        applyToAllKonveksi
+          ? `Size Chart standar ${branding.brandName} berhasil diterapkan ke seluruh produk Konveksi!`
+          : `Size Chart untuk "${selectedProductSizeChart.name}" berhasil disimpan!`
+      );
+      setSelectedProductSizeChart(null);
+    } finally {
+      setIsSavingSizeChart(false);
+    }
+  };
 
   // Edit / Add Modal Inner States
   const [editingProduct, setEditingProduct] = useState<Partial<MasterProduct> | null>(null);
@@ -1258,49 +1360,166 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
       {/* ======================================================== */}
       {selectedProductSizeChart && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/80 p-3 sm:p-4 backdrop-blur-md">
-          <div className="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="bg-slate-950 p-4 text-white flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Shirt className="h-5 w-5 text-indigo-400" />
-                <h3 className="font-bold text-sm">
-                  Matriks Size Chart Standar: {selectedProductSizeChart.name}
-                </h3>
+          <div className="relative w-full max-w-4xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+            <div className="bg-slate-950 p-4 text-white flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <Shirt className="h-5 w-5 text-indigo-400 shrink-0" />
+                <div className="min-w-0">
+                  <h3 className="font-bold text-sm truncate">
+                    Editor Size Chart: {selectedProductSizeChart.name}
+                  </h3>
+                  <p className="text-[11px] text-slate-400 truncate">
+                    Standar ukuran workshop {branding.brandName} (otomatis sinkron ke Katalog, Form Order, &amp; Cetak SPK)
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedProductSizeChart(null)}
-                className="text-slate-400 hover:text-white"
+                className="text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-5 flex-1 overflow-y-auto space-y-4">
-              <p className="text-xs text-slate-600">
-                Ukuran standar workshop konveksi ARMEY CUSTOM dalam satuan centimeter (cm):
-              </p>
+            <div className="p-4 sm:p-5 flex-1 overflow-y-auto space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-slate-600">
+                  Ukuran standar workshop konveksi <b>{branding.brandName}</b> dalam satuan centimeter (cm):
+                </p>
+                {isOwner && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSizeChartDraft(STANDARD_CONVECTION_SIZE_CHART.map((i) => ({ ...i })))}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer"
+                    >
+                      <RefreshCw className="h-3 w-3" />
+                      <span>Reset Default</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAddSizeChartRow}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer shadow-xs"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Tambah Ukuran</span>
+                    </button>
+                  </div>
+                )}
+              </div>
 
-              <div className="rounded-xl border border-slate-200 overflow-hidden">
+              <div className="rounded-xl border border-slate-200 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-100 font-bold uppercase text-[10px] text-slate-700">
                     <tr>
-                      <th className="p-3 text-center">Ukuran (Size)</th>
-                      <th className="p-3 text-center">Lebar Dada (LD cm)</th>
-                      <th className="p-3 text-center">Panjang Badan (PB cm)</th>
-                      <th className="p-3 text-center">Lengan Pendek (cm)</th>
-                      <th className="p-3 text-center">Lengan Panjang (cm)</th>
-                      <th className="p-3 text-center">Lebar Bahu (cm)</th>
+                      <th className="p-2.5 text-center">Ukuran (Size)</th>
+                      <th className="p-2.5 text-center">Lebar Dada (LD cm)</th>
+                      <th className="p-2.5 text-center">Panjang Badan (PB cm)</th>
+                      <th className="p-2.5 text-center">Lengan Pendek (cm)</th>
+                      <th className="p-2.5 text-center">Lengan Panjang (cm)</th>
+                      <th className="p-2.5 text-center">Lebar Bahu (cm)</th>
+                      {isOwner && <th className="p-2.5 text-center w-12">Hapus</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-mono text-center">
-                    {(selectedProductSizeChart.sizeChart || []).map((sc, idx) => (
+                    {sizeChartDraft.map((sc, idx) => (
                       <tr key={idx} className="hover:bg-slate-50">
-                        <td className="p-3 font-bold font-sans text-indigo-900 bg-indigo-50/50">{sc.size}</td>
-                        <td className="p-3">{sc.chestWidthCm ? `${sc.chestWidthCm} cm` : '-'}</td>
-                        <td className="p-3">{sc.bodyLengthCm ? `${sc.bodyLengthCm} cm` : '-'}</td>
-                        <td className="p-3">{sc.sleeveShortCm ? `${sc.sleeveShortCm} cm` : '-'}</td>
-                        <td className="p-3">{sc.sleeveLongCm ? `${sc.sleeveLongCm} cm` : '-'}</td>
-                        <td className="p-3">{sc.shoulderWidthCm ? `${sc.shoulderWidthCm} cm` : '-'}</td>
+                        <td className="p-2 bg-indigo-50/40">
+                          {isOwner ? (
+                            <input
+                              type="text"
+                              value={sc.size}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'size', e.target.value)}
+                              placeholder="XS / S / M..."
+                              className="w-20 rounded-lg border border-indigo-200 bg-white px-2 py-1 text-center font-sans font-bold text-indigo-900 text-xs focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span className="font-bold font-sans text-indigo-900">{sc.size}</span>
+                          )}
+                        </td>
+                        <td className="p-2">
+                          {isOwner ? (
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.5"
+                              value={sc.chestWidthCm || ''}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'chestWidthCm', e.target.value)}
+                              className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span>{sc.chestWidthCm ? `${sc.chestWidthCm} cm` : '-'}</span>
+                          )}
+                        </td>
+                        <td className="p-2">
+                          {isOwner ? (
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.5"
+                              value={sc.bodyLengthCm || ''}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'bodyLengthCm', e.target.value)}
+                              className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span>{sc.bodyLengthCm ? `${sc.bodyLengthCm} cm` : '-'}</span>
+                          )}
+                        </td>
+                        <td className="p-2">
+                          {isOwner ? (
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.5"
+                              value={sc.sleeveShortCm || ''}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'sleeveShortCm', e.target.value)}
+                              className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span>{sc.sleeveShortCm ? `${sc.sleeveShortCm} cm` : '-'}</span>
+                          )}
+                        </td>
+                        <td className="p-2">
+                          {isOwner ? (
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.5"
+                              value={sc.sleeveLongCm || ''}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'sleeveLongCm', e.target.value)}
+                              className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span>{sc.sleeveLongCm ? `${sc.sleeveLongCm} cm` : '-'}</span>
+                          )}
+                        </td>
+                        <td className="p-2">
+                          {isOwner ? (
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.5"
+                              value={sc.shoulderWidthCm || ''}
+                              onChange={(e) => handleSizeChartFieldChange(idx, 'shoulderWidthCm', e.target.value)}
+                              className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
+                            />
+                          ) : (
+                            <span>{sc.shoulderWidthCm ? `${sc.shoulderWidthCm} cm` : '-'}</span>
+                          )}
+                        </td>
+                        {isOwner && (
+                          <td className="p-2">
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveSizeChartRow(idx)}
+                              className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+                              title="Hapus baris ukuran"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -1308,14 +1527,35 @@ export const MasterDataManagementModal: React.FC<MasterDataManagementModalProps>
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedProductSizeChart(null)}
-                className="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold"
+                className="px-4 py-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 rounded-xl text-xs font-bold cursor-pointer"
               >
-                Tutup Size Chart
+                Tutup
               </button>
+
+              {isOwner && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={isSavingSizeChart}
+                    onClick={() => handleSaveSizeChart(true)}
+                    className="px-4 py-2 bg-indigo-50 border border-indigo-200 text-indigo-800 hover:bg-indigo-100 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+                  >
+                    Terapkan ke Semua Produk Konveksi
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isSavingSizeChart}
+                    onClick={() => handleSaveSizeChart(false)}
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold cursor-pointer shadow-xs disabled:opacity-50"
+                  >
+                    {isSavingSizeChart ? 'Menyimpan...' : 'Simpan untuk Produk Ini'}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

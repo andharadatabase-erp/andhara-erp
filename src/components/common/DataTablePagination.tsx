@@ -87,20 +87,20 @@ export const DataTablePagination: React.FC<DataTablePaginationProps> = ({
       </div>
 
       {/* 2. Navigasi Halaman Nomor & Prev/Next */}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1 max-w-full">
         {/* Tombol Sebelumnya */}
         <button
           type="button"
           disabled={currentPage <= 1 || isAll}
           onClick={() => onPageChange(currentPage - 1)}
-          className="p-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="p-1.5 sm:p-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           title="Halaman Sebelumnya"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
         {/* Angka Halaman */}
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-center gap-1">
           {getPageNumbers().map((pageItem, idx) => {
             if (pageItem === '...') {
               return (

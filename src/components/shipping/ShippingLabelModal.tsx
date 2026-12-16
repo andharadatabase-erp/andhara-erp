@@ -263,7 +263,7 @@ export const ShippingLabelModal: React.FC<ShippingLabelModalProps> = ({
                   <option value="Baraka Sarana Tama">Baraka Sarana Tama</option>
                   <option value="Dakota Cargo">Dakota Cargo</option>
                   <option value="JNE Reguler">JNE Reguler</option>
-                  <option value="Ambil Sendiri di Workshop">Ambil Sendiri di Workshop (Self-Pickup)</option>
+                  <option value="Ambil di Kantor CV. Andhara">Ambil di Kantor CV. Andhara (Self-Pickup)</option>
                 </select>
               </div>
 

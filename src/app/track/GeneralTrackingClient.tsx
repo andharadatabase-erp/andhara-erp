@@ -178,20 +178,22 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* HEADER UTAMA TRACKING */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-6 py-3 shadow-xl">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xl">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
-            <Link href="/katalog" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <Link href="/katalog" className="flex items-center gap-2 hover:opacity-90 transition-opacity min-w-0">
               <ArmeyAppLogo size="sm" showBadge={false} />
-              <div>
-                <h1 className="text-sm font-black tracking-tight text-white leading-tight flex items-center gap-1.5">
-                  ARMEY <span className="text-amber-400">CUSTOM</span>
-                  <span className="hidden sm:inline-flex px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-[9px] text-indigo-300 font-bold uppercase border border-indigo-500/30">
+              <div className="min-w-0">
+                <h1 className="text-sm font-black tracking-tight text-white leading-tight flex items-center gap-1.5 truncate">
+                  <span className="truncate">
+                    ARMEY <span className="text-amber-400">CUSTOM</span>
+                  </span>
+                  <span className="hidden sm:inline-flex shrink-0 px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-[9px] text-indigo-300 font-bold uppercase border border-indigo-500/30">
                     Live Tracking
                   </span>
                 </h1>
-                <p className="text-[10px] text-slate-400">Portal Pelacakan Produksi & Ekspedisi Resmi</p>
+                <p className="text-[10px] text-slate-400 truncate">Portal Pelacakan Produksi & Ekspedisi Resmi</p>
               </div>
             </Link>
           </div>
@@ -220,12 +222,13 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
           )}
 
           {/* Navigasi Katalog & Kontak */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/katalog"
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs"
+              className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-xs whitespace-nowrap shrink-0"
             >
-              Katalog Produk
+              <span className="sm:hidden">Katalog</span>
+              <span className="hidden sm:inline">Katalog Produk</span>
             </Link>
 
             <a
@@ -343,8 +346,8 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
                 <p className="leading-relaxed text-slate-300">{searchError}</p>
                 <div className="pt-1 flex items-center gap-2">
                   <a
-                    href={`https://wa.me/6283173103143?text=${encodeURIComponent(
-                      `Halo Admin ARMEY Custom, saya mencari pesanan saya dengan nomor/kontak: ${inputQuery}, namun belum muncul di sistem tracking. Mohon bantuannya ya.`
+                    href={`https://wa.me/${(branding.whatsapp || branding.phone || '628122000001').replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(
+                      `Halo Admin ${branding.brandName}, saya mencari pesanan saya dengan nomor/kontak: ${inputQuery}, namun belum muncul di sistem tracking. Mohon bantuannya ya.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -406,7 +409,7 @@ function TrackingContent({ initialOrders }: GeneralTrackingClientProps) {
           {/* 4 PILAR TRANSPARANSI PRODUKSI ARMEY */}
           <div className="space-y-4 pt-4 border-t border-slate-900">
             <div className="text-center space-y-1">
-              <h3 className="text-base font-black text-white">Standar Estafet Produksi Workshop ARMEY</h3>
+              <h3 className="text-base font-black text-white">Standar Estafet Produksi Workshop {branding.brandName}</h3>
               <p className="text-xs text-slate-400">Setiap pesanan melewati 10 tahapan kontrol kualitas ketat</p>
             </div>
 

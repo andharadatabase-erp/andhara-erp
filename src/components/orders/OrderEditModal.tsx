@@ -26,11 +26,13 @@ import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { 
   OrderItem, 
   WorkflowStage, 
+  ProductionFlowType,
   PaymentStatus, 
   MemberSizeItem, 
   DesignPlacements, 
   DesignPlacementItem 
 } from '@/lib/types';
+import { PRODUCTION_FLOW_OPTIONS, resolveProductionFlow } from '@/lib/productionFlowHelper';
 import { formatRupiah, sortMemberRoster } from '@/lib/utils';
 import { getJumboSizeSurcharge } from '@/lib/pricing';
 import { compressImageClient } from '@/lib/imageCompression';
@@ -117,6 +119,7 @@ export const OrderEditModal: React.FC<OrderEditModalProps> = ({
   // Status State
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>('UNPAID');
   const [productionStatus, setProductionStatus] = useState<WorkflowStage>('WAITING_DP');
+  const [productionFlow, setProductionFlow] = useState<ProductionFlowType>('CUTTING_TO_APPLICATION');
 
   // Multi-Product Items State
   const [items, setItems] = useState<OrderItem[]>([]);
@@ -237,6 +240,7 @@ export const OrderEditModal: React.FC<OrderEditModalProps> = ({
     setNotes(order.notes || '');
     setPaymentStatus(order.paymentStatus || 'UNPAID');
     setProductionStatus(order.productionStatus || 'WAITING_DP');
+    setProductionFlow(resolveProductionFlow(order));
     setDiscountAmount(order.discountAmount || 0);
     setShippingCost(order.shippingCost || 0);
     setCustomDpAmount(order.dpAmount || 0);
@@ -753,6 +757,7 @@ export const OrderEditModal: React.FC<OrderEditModalProps> = ({
       notes: notes.trim(),
       paymentStatus,
       productionStatus,
+      productionFlow,
       mockupUrl: mockupUrl || order.mockupUrl,
       designPlacements: normalizedPlacements,
       memberRoster: allItemsRoster.length > 0 ? allItemsRoster : undefined,
@@ -2097,6 +2102,24 @@ export const OrderEditModal: React.FC<OrderEditModalProps> = ({
                   <option value="WAITING_FINAL_PAYMENT">Keuangan (Pelunasan)</option>
                   <option value="WAITING_SHIPPING">Shipping (Ekspedisi)</option>
                   <option value="COMPLETED">Selesai 100% (COMPLETED)</option>
+                </select>
+              </div>
+
+              {/* Opsi Alur Proses Pasca-Potong */}
+              <div>
+                <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                  Opsi Alur Proses (Pasca-Potong)
+                </label>
+                <select
+                  value={productionFlow}
+                  onChange={(e) => setProductionFlow(e.target.value as ProductionFlowType)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-800/90 px-3 py-2 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
+                >
+                  {PRODUCTION_FLOW_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 

@@ -303,7 +303,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <button
         type="button"
         onClick={handleClick}
-        className={`group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none ${
+        className={`group flex w-full items-center justify-between rounded-xl px-2.5 py-2.5 md:py-2 text-xs transition-all cursor-pointer select-none ${
           isActive
             ? 'bg-slate-900 text-white font-bold shadow-xs'
             : 'text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium'
@@ -524,29 +524,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Mobile Drawer Backdrop */}
+      {/* Mobile & Tablet Drawer Backdrop */}
       {isMobileOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs md:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs lg:hidden animate-in fade-in duration-200"
           onClick={onCloseMobile}
         />
       )}
 
       <aside
-        className={`border-r border-slate-200/90 bg-white md:bg-[#f8fafc] flex flex-col justify-between overflow-y-auto transition-all duration-300 ease-in-out select-none shrink-0
+        className={`border-r border-slate-200/90 bg-white lg:bg-[#f8fafc] flex flex-col justify-between overflow-y-auto transition-all duration-300 ease-in-out select-none shrink-0
           ${isMobileOpen 
-            ? 'fixed inset-y-0 left-0 z-[60] w-[85vw] max-w-[320px] p-4 pb-28 shadow-2xl flex md:hidden h-[100dvh] max-h-[100dvh] overscroll-contain animate-in slide-in-from-left duration-250' 
-            : 'hidden md:flex sticky top-16 z-20 h-[calc(100vh-4rem)] self-start'
+            ? 'fixed inset-y-0 left-0 z-[60] w-[85vw] max-w-[320px] p-4 pb-28 shadow-2xl flex lg:hidden h-[100dvh] max-h-[100dvh] overscroll-contain animate-in slide-in-from-left duration-250' 
+            : 'hidden lg:flex sticky top-16 z-20 h-[calc(100vh-4rem)] self-start'
           }
           ${isCollapsed
-            ? 'md:w-0 md:min-w-0 md:p-0 md:border-r-0 md:opacity-0 md:-translate-x-full md:pointer-events-none overflow-hidden'
-            : 'md:w-64 md:min-w-[16rem] md:p-3.5 md:opacity-100 md:translate-x-0'
+            ? 'lg:w-0 lg:min-w-0 lg:p-0 lg:border-r-0 lg:opacity-0 lg:-translate-x-full lg:pointer-events-none overflow-hidden'
+            : 'lg:w-64 lg:min-w-[16rem] lg:p-3.5 lg:opacity-100 lg:translate-x-0'
           }
         `}
       >
         <div className="space-y-3 relative z-10">
-          {/* Header Khusus Mobile: Brand Logo + Close Button */}
-          <div className="flex md:hidden items-center justify-between pb-3 mb-1 border-b border-slate-200/80">
+          {/* Header Khusus Mobile & Tablet: Brand Logo + Close Button */}
+          <div className="flex lg:hidden items-center justify-between pb-3 mb-1 border-b border-slate-200/80">
             <div className="flex items-center gap-2.5">
               <ArmeyAppLogo size="sm" />
               <div className="min-w-0">
@@ -567,7 +567,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Header Profil User Executive */}
-          <div className="px-2.5 py-2 border border-slate-200/90 flex items-center justify-between bg-slate-50 md:bg-white rounded-xl shadow-2xs">
+          <div className="px-2.5 py-2 border border-slate-200/90 flex items-center justify-between bg-slate-50 lg:bg-white rounded-xl shadow-2xs">
             <div className="flex items-center gap-2">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
               <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-800">
@@ -581,7 +581,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={onToggleCollapse}
-                  className="hidden md:flex p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                  className="hidden lg:flex p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
                   title="Perluas Layar (Slide Sidebar ke Kiri)"
                 >
                   <PanelLeftClose className="h-4 w-4" />
@@ -992,7 +992,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }
             }}
             className="group flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer select-none text-slate-600 hover:text-slate-950 hover:bg-white hover:border-slate-200/80 hover:shadow-2xs border border-transparent font-medium"
-            title="Pasang Aplikasi ARMEY ERP di HP Android / iPhone"
+            title={`Pasang Aplikasi ${branding.brandName} ERP di HP Android / iPhone`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Smartphone className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-slate-600" />
@@ -1029,7 +1029,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }
             }}
             className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-rose-700 bg-rose-50/80 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer text-left shadow-2xs group mt-1"
-            title="Keluar dari akun aplikasi ARMEY ERP"
+            title={`Keluar dari akun aplikasi ${branding.brandName} ERP`}
           >
             <span className="flex items-center gap-2">
               <LogOut className="h-3.5 w-3.5 text-rose-600 shrink-0 group-hover:-translate-x-0.5 transition-transform" />

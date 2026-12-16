@@ -124,10 +124,18 @@ async function syncBrandingFromServer(): Promise<SystemSettingsConfig | null> {
           brandName: serverCompany.brandName || current.company.brandName,
           tagline: serverCompany.tagline || current.company.tagline,
           logoUrl: serverCompany.logoUrl !== undefined ? serverCompany.logoUrl : current.company.logoUrl,
+          address: serverCompany.address || current.company.address,
           city: serverCompany.city || current.company.city,
           province: serverCompany.province || current.company.province,
+          postalCode: serverCompany.postalCode || current.company.postalCode,
+          phone: serverCompany.phone || current.company.phone,
+          whatsapp: serverCompany.whatsapp || current.company.whatsapp,
+          email: serverCompany.email || current.company.email,
           website: serverCompany.website || current.company.website,
         },
+        banks: Array.isArray(serverCompany.banks) && serverCompany.banks.length > 0
+          ? serverCompany.banks
+          : current.banks,
       };
 
       cachedSyncedSettings = merged;

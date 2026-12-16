@@ -78,7 +78,7 @@ const DEFAULT_BARDI_CAMERAS: BardiCameraConfig[] = [
   {
     id: 'bardi-cam-03',
     name: 'BARDI Cam 03 - Halaman Parkir & Dinding Grafiti',
-    location: 'Area Parkir Depan ARMEY CUSTOM',
+    location: 'Area Parkir Depan Workshop',
     ipAddress: '192.168.1.103',
     port: 554,
     status: 'ONLINE',
@@ -206,7 +206,7 @@ export const BardiCctvWorkshopView: React.FC<BardiCctvWorkshopViewProps> = ({ cu
             </span>
             <h3 className="text-xl font-black text-white">Akses CCTV Pabrik Terkunci</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Siaran langsung kamera keamanan CCTV BARDI Pabrik & Workshop ARMEY hanya dapat diakses oleh akun dengan peran <strong>DIREKTUR / OWNER</strong> demi privasi dan keamanan operasional pabrik.
+              Siaran langsung kamera keamanan CCTV BARDI Pabrik & Workshop hanya dapat diakses oleh akun dengan peran <strong>DIREKTUR / OWNER</strong> demi privasi dan keamanan operasional pabrik.
             </p>
           </div>
           <div className="pt-2">

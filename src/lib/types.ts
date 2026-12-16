@@ -39,6 +39,13 @@ export type WorkflowStage =
   | 'WAITING_SHIPPING'        // Divisi: Shipping (Kirim Paket & Input Resi)
   | 'COMPLETED';              // Selesai & Terkirim
 
+/**
+ * 2 Opsi Alur Proses Produksi Setelah Meja Potong (CUTTING):
+ * - CUTTING_TO_APPLICATION: Potong -> Sablon/Bordir -> Jahit -> QC & Packing (Default)
+ * - CUTTING_TO_SEWING: Potong -> Langsung Jahit -> Sablon/Bordir (atau langsung QC jika polos) -> QC & Packing
+ */
+export type ProductionFlowType = 'CUTTING_TO_APPLICATION' | 'CUTTING_TO_SEWING';
+
 export const WORKSHOP_STAGES_BEYOND_DESIGN: WorkflowStage[] = [
   'WAITING_PURCHASING',
   'CUTTING',
@@ -125,6 +132,7 @@ export type CourierOption =
   | 'Lalamove'
   | 'GoSend'
   | 'Travel'
+  | 'Ambil di Kantor CV. Andhara'
   | 'Ambil ke Kantor';
 
 export interface DesignPlacementItem {

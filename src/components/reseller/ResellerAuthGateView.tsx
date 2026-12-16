@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   Trophy,
   ShieldCheck,
@@ -169,6 +170,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
   setShowRegPasswordConfirm,
   regLoading
 }) => {
+  const branding = useCompanyBranding();
   const [showPosterModal, setShowPosterModal] = React.useState(false);
 
   return (
@@ -263,7 +265,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
                   <div className="relative w-full h-full overflow-hidden flex flex-col justify-between">
                     <img
                       src="/images/reseller-welcome-poster.png"
-                      alt="Poster Resmi Open Recruitment Mitra Reseller ARMEY CUSTOM"
+                      alt={`Poster Resmi Open Recruitment Mitra Reseller ${branding.brandName}`}
                       className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
 
@@ -297,7 +299,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
                         </span>
                       </div>
                       <p className="text-[10px] font-bold text-purple-700 pl-5">
-                        Mari Tumbuh Bersama <span className="text-purple-950 font-black">ARMEY CUSTOM</span>
+                        Mari Tumbuh Bersama <span className="text-purple-950 font-black">{branding.brandName}</span>
                       </p>
                     </div>
 
@@ -334,10 +336,19 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
               <div className="absolute top-0 left-8 right-8 h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-400 rounded-b-full" />
 
               {/* Brand Title on Card */}
-              <div className="text-center space-y-1 pt-1">
+              <div className="text-center space-y-2 pt-1">
+                {branding.logoUrl && (
+                  <div className="flex justify-center">
+                    <img
+                      src={branding.logoUrl}
+                      alt={branding.brandName}
+                      className="h-14 w-14 rounded-2xl object-cover shadow-md ring-2 ring-purple-200 bg-white"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-center gap-2">
                   <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-1.5">
-                    <span>ARMEY CUSTOM</span>
+                    <span>{branding.brandName}</span>
                     <span className="text-[10px] bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-2.5 py-0.5 rounded-full font-black uppercase shadow-xs">
                       PARTNER
                     </span>
@@ -490,7 +501,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
                         Pendaftaran & Akun Berhasil Dibuat!
                       </h3>
                       <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto leading-relaxed">
-                        Demi menjaga eksklusivitas harga modal pabrik tangan pertama, tim verifikator ARMEY CUSTOM sedang meninjau dokumen identitas Anda (Maksimal 1x24 jam kerja).
+                        Demi menjaga eksklusivitas harga modal pabrik tangan pertama, tim verifikator {branding.brandName} sedang meninjau dokumen identitas Anda (Maksimal 1x24 jam kerja).
                       </p>
                     </div>
 
@@ -1009,7 +1020,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
                       )}
                     </button>
                     <p className="text-[10px] text-slate-500 text-center mt-2 font-medium">
-                      🔒 Data identitas Anda aman dan terenkripsi demi verifikasi resmi kemitraan tangan pertama ARMEY CUSTOM.
+                      🔒 Data identitas Anda aman dan terenkripsi demi verifikasi resmi kemitraan tangan pertama {branding.brandName}.
                     </p>
                   </div>
                 </form>
@@ -1068,7 +1079,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-purple-400" />
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  Poster Resmi Kemitraan Reseller ARMEY CUSTOM
+                  Poster Resmi Kemitraan Reseller {branding.brandName}
                 </span>
               </div>
               <button
@@ -1084,7 +1095,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
             <div className="p-3 overflow-auto flex items-center justify-center bg-black/85 max-h-[75vh]">
               <img
                 src="/images/reseller-welcome-poster.png"
-                alt="Poster Resmi Reseller ARMEY"
+                alt={`Poster Resmi Reseller ${branding.brandName}`}
                 className="max-h-[72vh] w-auto rounded-xl object-contain shadow-2xl border border-purple-900/40"
               />
             </div>
@@ -1092,7 +1103,7 @@ export const ResellerAuthGateView: React.FC<ResellerAuthGateViewProps> = ({
             <div className="px-5 py-3 bg-slate-950 border-t border-purple-900/40 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-purple-400" />
-                <span>ARMEY CUSTOM • Vendor Sablon DTF & Konveksi Terpercaya</span>
+                <span>{branding.brandName} • {branding.tagline || 'Vendor Sablon DTF & Konveksi Terpercaya'}</span>
               </div>
               <a
                 href="/images/reseller-welcome-poster.png"

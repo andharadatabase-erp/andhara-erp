@@ -397,7 +397,7 @@ export const QuotationPrintModal: React.FC<QuotationPrintModalProps> = ({
             <div className="rounded-2xl border border-slate-200 p-3 text-center bg-white flex flex-col items-center justify-center">
               <QrCode className="h-12 w-12 text-slate-950 mb-1" />
               <span className="text-[10px] font-black text-slate-900">QR Validasi Dokumen</span>
-              <span className="text-[9px] text-indigo-700 font-mono">{(branding.website || 'app.armeycustom.my.id').replace(/^https?:\/\//, '')}</span>
+              <span className="text-[9px] text-indigo-700 font-mono">{(branding.website || 'andharagroup.my.id').replace(/^https?:\/\//, '')}</span>
               <span className="text-[8px] text-slate-400 font-mono mt-0.5">AUTH: {order.quotationNumber}</span>
             </div>
           </div>

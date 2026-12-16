@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PublicTrackingView } from '@/components/tracking/PublicTrackingView';
-import { getOrderById } from '@/lib/dbClient';
+import { getOrderById, getSystemSettingsDb } from '@/lib/dbClient';
+import { DEFAULT_SYSTEM_SETTINGS } from '@/lib/systemSettings';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -19,11 +20,15 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const decodedId = decodeURIComponent(params.id || '');
   const order = getOrderById(decodedId);
+  const settings = getSystemSettingsDb();
+  const company = settings?.company || DEFAULT_SYSTEM_SETTINGS.company;
+  const brandName = (company.brandName && company.brandName.trim()) || DEFAULT_SYSTEM_SETTINGS.company.brandName;
+  const baseUrl = (company.website || DEFAULT_SYSTEM_SETTINGS.company.website).replace(/\/+$/, '');
 
   if (!order) {
     return {
-      title: 'Pelacakan Pesanan - ARMEY CUSTOM Workshop',
-      description: 'Lacak progres produksi dan lembar SPK pesanan workshop konveksi ARMEY CUSTOM.',
+      title: `Pelacakan Pesanan - ${brandName}`,
+      description: `Lacak progres produksi dan lembar SPK pesanan workshop konveksi ${brandName}.`,
     };
   }
 
@@ -37,12 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // Format menjadi URL absolut agar WhatsApp Crawler dapat membaca gambar dengan sempurna
-  let fullImageUrl = 'https://app.armeycustom.my.id/icon-512.png';
+  let fullImageUrl = `${baseUrl}/icon-512.png`;
   if (mockupFixUrl && typeof mockupFixUrl === 'string') {
     if (mockupFixUrl.startsWith('http')) {
       fullImageUrl = mockupFixUrl;
     } else if (mockupFixUrl.startsWith('/')) {
-      fullImageUrl = `https://app.armeycustom.my.id${mockupFixUrl}`;
+      fullImageUrl = `${baseUrl}${mockupFixUrl}`;
     }
   }
 
@@ -51,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const clientName = order.customerName || 'Konsumen';
 
   const pageTitle = `Mockup Desain Fix: ${productName} (${qty} Pcs) - ${order.spkNumber}`;
-  const pageDesc = `Halo Kak ${clientName}, berikut visual mockup fix & laporan progres pengerjaan pesanan Anda di Workshop ARMEY CUSTOM.`;
+  const pageDesc = `Halo Kak ${clientName}, berikut visual mockup fix & laporan progres pengerjaan pesanan Anda di ${brandName}.`;
 
   return {
     title: pageTitle,
@@ -59,8 +64,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: pageTitle,
       description: pageDesc,
-      url: `https://app.armeycustom.my.id/track/${encodeURIComponent(order.spkNumber || order.id)}`,
-      siteName: 'ARMEY CUSTOM Workshop',
+      url: `${baseUrl}/track/${encodeURIComponent(order.spkNumber || order.id)}`,
+      siteName: `${brandName} Workshop`,
       images: [
         {
           url: fullImageUrl,

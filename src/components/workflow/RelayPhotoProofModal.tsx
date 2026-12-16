@@ -1712,7 +1712,7 @@ export const RelayPhotoProofModal: React.FC<RelayPhotoProofModalProps> = ({
                       <option value="SiCepat Cargo">SiCepat Cargo</option>
                       <option value="Indah Logistik">Indah Logistik</option>
                       <option value="Dakota Cargo">Dakota Cargo</option>
-                      <option value="Kurir Toko / Ambil Sendiri">Kurir Toko / Ambil Sendiri</option>
+                      <option value="Ambil di Kantor CV. Andhara">Ambil di Kantor CV. Andhara</option>
                     </select>
                   </div>
 

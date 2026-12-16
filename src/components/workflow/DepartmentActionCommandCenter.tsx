@@ -33,6 +33,7 @@ import { MockOrder, getOrderItems } from '@/lib/mockData';
 import { UserRole, WorkflowStage } from '@/lib/types';
 import { hasMenuAccess } from '@/lib/rolePermissionService';
 import { formatRupiah } from '@/lib/utils';
+import { getNextProductionStageInfo, resolveProductionFlow } from '@/lib/productionFlowHelper';
 import { WhatsAppTemplates, createWhatsAppDirectLink } from '@/lib/whatsapp';
 import { updateOrderMockup } from '@/actions/orders';
 import { compressImageClient } from '@/lib/imageCompression';
@@ -42,7 +43,7 @@ import { useCompanyBranding } from '@/lib/useCompanyBranding';
 interface DepartmentActionCommandCenterProps {
   orders: MockOrder[];
   currentRole: UserRole;
-  onAdvanceRelay: (orderId: string, nextStage: WorkflowStage, notice: string) => void;
+  onAdvanceRelay: (orderId: string, nextStage: WorkflowStage, notice: string, newPhotos?: any[], additionalUpdates?: Partial<MockOrder>) => void;
   onViewInvoice: (order: MockOrder) => void;
   onViewSpk: (order: MockOrder) => void;
   onOpenBarcodeScanner?: (orderId?: string) => void;
@@ -204,7 +205,13 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
     notice: string
   ) => {
     playChimeSound();
-    onAdvanceRelay(order.id, nextStage, notice);
+    onAdvanceRelay(
+      order.id,
+      nextStage,
+      notice,
+      undefined,
+      order.productionFlow ? { productionFlow: order.productionFlow } : undefined
+    );
 
     setNotificationToast({
       title: `Estafet Berhasil Diteruskan! 🎯`,
@@ -878,45 +885,68 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
                       </>
                     )}
 
-                    {/* 4. AKSI TAHAP CUTTING (PRODUKSI) */}
+                    {/* 4. AKSI TAHAP CUTTING (PRODUKSI) - 2 OPSI ALUR */}
                     {status === 'CUTTING' && (
-                      <button
-                        onClick={() => 
-                          handlePassBaton(
-                            order,
-                            'APPLICATION',
-                            'Meja Potong (Cutting)',
-                            'Sablon & Bordir',
-                            'Tugas Sablon & Bordir: Cetak grafis pakaian sesuai mockup desain.'
-                          )
-                        }
-                        className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-orange-500/20 active:scale-95 transition-all"
-                      >
-                        <CheckCircle2 className="h-4 w-4" />
-                        <span>Potong Kain Selesai → Serahkan ke Bagian Sablon/Bordir</span>
-                        <ArrowRight className="h-4 w-4 ml-1" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => 
+                            handlePassBaton(
+                              { ...order, productionFlow: 'CUTTING_TO_APPLICATION' },
+                              'APPLICATION',
+                              'Meja Potong (Cutting)',
+                              'Sablon & Bordir',
+                              'Tugas Sablon & Bordir: Cetak grafis pakaian sesuai mockup desain.'
+                            )
+                          }
+                          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 px-3.5 py-2 text-xs font-black text-white shadow-md shadow-orange-500/20 active:scale-95 transition-all"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                          <span>Potong Selesai → Oper ke Sablon/Bordir</span>
+                          <ArrowRight className="h-4 w-4 ml-0.5" />
+                        </button>
+                        <button
+                          onClick={() => 
+                            handlePassBaton(
+                              { ...order, productionFlow: 'CUTTING_TO_SEWING' },
+                              'SEWING',
+                              'Meja Potong (Cutting)',
+                              'Operator Jahit (Sewing)',
+                              'Potongan kain selesai (Alur Potong → Jahit). Tugas langsung masuk ke Operator Jahit.'
+                            )
+                          }
+                          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 px-3.5 py-2 text-xs font-black text-white shadow-md shadow-cyan-500/20 active:scale-95 transition-all"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                          <span>Potong Selesai → Langsung ke Jahit</span>
+                          <ArrowRight className="h-4 w-4 ml-0.5" />
+                        </button>
+                      </div>
                     )}
 
                     {/* 5. AKSI TAHAP APPLICATION (PRODUKSI) */}
-                    {status === 'APPLICATION' && (
-                      <button
-                        onClick={() => 
-                          handlePassBaton(
-                            order,
-                            'SEWING',
-                            'Sablon & Bordir',
-                            'Operator Jahit (Sewing)',
-                            'Tugas Operator Jahit: Gabungkan dan jahit potongan kain menjadi pakaian utuh.'
-                          )
-                        }
-                        className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-indigo-600/20 active:scale-95 transition-all"
-                      >
-                        <CheckCircle2 className="h-4 w-4" />
-                        <span>Sablon & Bordir Selesai → Serahkan ke Operator Jahit</span>
-                        <ArrowRight className="h-4 w-4 ml-1" />
-                      </button>
-                    )}
+                    {status === 'APPLICATION' && (() => {
+                      const nextInfo = getNextProductionStageInfo(order, 'APPLICATION');
+                      const targetStage = nextInfo?.nextKey || 'SEWING';
+                      const targetLabel = targetStage === 'QC_PACKING' ? 'Finishing & QC' : 'Operator Jahit (Sewing)';
+                      return (
+                        <button
+                          onClick={() => 
+                            handlePassBaton(
+                              order,
+                              targetStage,
+                              'Sablon & Bordir',
+                              targetLabel,
+                              nextInfo?.nextNotice || 'Tugas Operator Jahit: Gabungkan dan jahit potongan kain menjadi pakaian utuh.'
+                            )
+                          }
+                          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-indigo-600/20 active:scale-95 transition-all"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                          <span>{targetStage === 'QC_PACKING' ? 'Sablon & Bordir Selesai → Serahkan ke QC & Packing' : 'Sablon & Bordir Selesai → Serahkan ke Operator Jahit'}</span>
+                          <ArrowRight className="h-4 w-4 ml-1" />
+                        </button>
+                      );
+                    })()}
 
                     {/* 6. AKSI TAHAP SEWING (PRODUKSI) */}
                     {status === 'SEWING' && (

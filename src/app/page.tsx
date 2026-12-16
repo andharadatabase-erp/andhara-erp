@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useCompanyBranding } from '@/lib/useCompanyBranding';
 import {
   AlertTriangle,
   Clock,
@@ -40,6 +41,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar, ActiveTab } from '@/components/layout/Sidebar';
 import { KanbanBoard } from '@/components/production/KanbanBoard';
 import { DepartmentRelayPipeline, RELAY_STAGE_ORDER_MAP } from '@/components/workflow/DepartmentRelayPipeline';
+import { getStageIndexForOrder } from '@/lib/productionFlowHelper';
 import { DepartmentActionCommandCenter } from '@/components/workflow/DepartmentActionCommandCenter';
 import {
   calculateEmployeeCommissionForOrders,
@@ -258,6 +260,7 @@ const renderStageBadge = (stage: string, category?: string) => {
 };
 
 export default function ArmeyErpMainPage() {
+  const branding = useCompanyBranding();
   // Navigation & Role State
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [currentRole, setCurrentRole] = useState<UserRole>('owner');
@@ -1003,10 +1006,11 @@ export default function ArmeyErpMainPage() {
               const ovMap = JSON.parse(overridesRaw);
               let changed = false;
               cleanDbOrders.forEach((so) => {
-                const serverStageIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
                 const ovEntry = ovMap[so.id] || (so.spkNumber ? ovMap[so.spkNumber] : null);
+                const flowOrder = { productionFlow: ovEntry?.productionFlow || so.productionFlow };
+                const serverStageIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
                 if (ovEntry) {
-                  const ovStageIdx = ovEntry.productionStatus ? (RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1) : -1;
+                  const ovStageIdx = ovEntry.productionStatus ? getStageIndexForOrder(flowOrder, ovEntry.productionStatus) : -1;
 
                   // Bersihkan override jika pesanan sudah di-ACC konsumen tetapi override masih tertinggal di WAITING_APPROVAL
                   const isAcc = Boolean(so.isCustomerAcc || ovEntry.isCustomerAcc || so.spkApprovedAt || ovEntry.spkApprovedAt);
@@ -1068,8 +1072,9 @@ export default function ArmeyErpMainPage() {
             };
 
             if (prevOrder) {
-              const prevIdx = RELAY_STAGE_ORDER_MAP[prevOrder.productionStatus] ?? 0;
-              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const flowOrder = { productionFlow: prevOrder.productionFlow || so.productionFlow };
+              const prevIdx = getStageIndexForOrder(flowOrder, prevOrder.productionStatus);
+              const serverIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
               const isExplicitRevision = prevOrder.designStatus === 'REVISION' || prevOrder.spkApprovalStatus === 'REVISION_REQUESTED';
               const prevAdvanceTime = (prevOrder as any)._localAdvanceTime || 0;
 
@@ -1102,8 +1107,9 @@ export default function ArmeyErpMainPage() {
             // Cek juga apakah localStorage armey_orders_status_override memiliki tahapan yang lebih maju
             // HANYA jika baru saja disimpan (< 15 detik) untuk mencegah looping maju-mundur status
             if (ovEntry && ovEntry.productionStatus) {
-              const ovIdx = RELAY_STAGE_ORDER_MAP[ovEntry.productionStatus] ?? -1;
-              const serverIdx = RELAY_STAGE_ORDER_MAP[so.productionStatus] ?? 0;
+              const flowOrder = { productionFlow: ovEntry.productionFlow || so.productionFlow };
+              const ovIdx = getStageIndexForOrder(flowOrder, ovEntry.productionStatus);
+              const serverIdx = getStageIndexForOrder(flowOrder, so.productionStatus);
               const ovSavedAt = ovEntry._savedAt || 0;
               const isRecentOverride = ovSavedAt > 0 && (Date.now() - ovSavedAt < 15000);
               if (ovIdx > serverIdx && ovEntry.designStatus !== 'REVISION' && isRecentOverride) {
@@ -1873,7 +1879,7 @@ export default function ArmeyErpMainPage() {
     if (typeof window !== 'undefined') {
       const url = `${window.location.origin}/pesan`;
       const msg = encodeURIComponent(
-        `Halo Kak! Silakan isi rincian pesanan konveksi Anda secara mandiri melalui link portal PT ARMEY DIGITAMA NUSANTARA berikut:\n\n🔗 ${url}\n\nSetelah diisi, estimasi harga dan Surat Perintah Kerja (SPK) akan terbit otomatis secara akurat. Terima kasih! 🙏`
+        `Halo Kak! Silakan isi rincian pesanan konveksi Anda secara mandiri melalui link portal ${branding.legalName} berikut:\n\n🔗 ${url}\n\nSetelah diisi, estimasi harga dan Surat Perintah Kerja (SPK) akan terbit otomatis secara akurat. Terima kasih! 🙏`
       );
       window.open(`https://wa.me/?text=${msg}`, '_blank');
     }
@@ -2075,7 +2081,7 @@ export default function ArmeyErpMainPage() {
         additionalUpdates?.spkApprovalStatus === 'APPROVED';
       if (!isAcc) {
         alert(
-          `⛔ ESTAFET TERKUNCI:\n\nSPK ${targetOrder?.spkNumber || orderId} (${targetOrder?.customerName || 'Konsumen'}) BELUM disetujui (ACC) oleh konsumen via link tracking!\n\nSesuai SOP ketat PT ARMEY DIGITAMA NUSANTARA, pesanan TIDAK DAPAT diteruskan ke tahap berikutnya sebelum konsumen melakukan persetujuan resmi melalui nomor WhatsApp terdaftar di halaman tracking.`
+          `⛔ ESTAFET TERKUNCI:\n\nSPK ${targetOrder?.spkNumber || orderId} (${targetOrder?.customerName || 'Konsumen'}) BELUM disetujui (ACC) oleh konsumen via link tracking!\n\nSesuai SOP ketat ${branding.legalName}, pesanan TIDAK DAPAT diteruskan ke tahap berikutnya sebelum konsumen melakukan persetujuan resmi melalui nomor WhatsApp terdaftar di halaman tracking.`
         );
         return;
       }
@@ -3741,7 +3747,7 @@ export default function ArmeyErpMainPage() {
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
                     Anda saat ini aktif sebagai <b>{currentEmployee?.fullName || currentRole}</b> dari <b>Divisi {currentRole.toUpperCase()}</b>.
-                    Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional PT ARMEY DIGITAMA NUSANTARA.
+                    Modul ini bersifat rahasia/eksekutif dan telah disekat demi kepatuhan operasional {branding.legalName}.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -6255,7 +6261,7 @@ export default function ArmeyErpMainPage() {
                     {editingBoronganRecord ? 'Edit Setoran Pcs Borongan' : 'Catat Setoran Jahit & Meja Potong'}
                   </h3>
                   <p className="text-[11px] text-slate-300">
-                    Sistem upah piece-rate sabtuan ARMEY CUSTOM
+                    Sistem upah piece-rate sabtuan {branding.brandName}
                   </p>
                 </div>
               </div>
@@ -6712,28 +6718,35 @@ export default function ArmeyErpMainPage() {
       />
 
       {/* MOBILE BOTTOM NAVIGATION BAR (KHUSUS HP / SMARTPHONE) */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-lg select-none print:hidden">
+      <nav
+        className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1.5 pt-1.5 flex items-center justify-around gap-0.5 shadow-lg select-none print:hidden"
+        style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))' }}
+      >
         <button
           type="button"
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors cursor-pointer ${activeTab === 'dashboard' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-            }`}
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors cursor-pointer ${
+            activeTab === 'dashboard' ? 'text-indigo-600 bg-indigo-50/70 font-bold' : 'text-slate-500 hover:text-slate-900'
+          }`}
         >
-          <LayoutDashboard className="h-4 w-4" />
-          <span className="text-[10px]">Ringkasan</span>
+          <LayoutDashboard className="h-4 w-4 shrink-0" />
+          <span className="text-[10px] leading-tight truncate max-w-full">Beranda</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('relay')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition-colors relative cursor-pointer ${activeTab === 'relay' ? 'text-indigo-600 font-bold' : 'text-slate-500 hover:text-slate-900'
-            }`}
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors relative cursor-pointer ${
+            activeTab === 'relay' ? 'text-indigo-600 bg-indigo-50/70 font-bold' : 'text-slate-500 hover:text-slate-900'
+          }`}
         >
-          <GitMerge className="h-4 w-4" />
-          <span className="text-[10px]">Estafet</span>
-          {currentRolePendingTasks > 0 && (
-            <span className="absolute top-0 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-          )}
+          <div className="relative">
+            <GitMerge className="h-4 w-4 shrink-0" />
+            {currentRolePendingTasks > 0 && (
+              <span className="absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
+            )}
+          </div>
+          <span className="text-[10px] leading-tight truncate max-w-full">Estafet</span>
         </button>
 
         {/* SHOP-FLOOR QR SCANNER TOMBOL KHUSUS HP */}
@@ -6743,21 +6756,21 @@ export default function ArmeyErpMainPage() {
             setBarcodeTargetOrderId(undefined);
             setIsBarcodeModalOpen(true);
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer active:scale-95"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer active:scale-95"
           title="Scan QR SPK Shop-Floor (Kamera HP Operator)"
         >
-          <Scan className="h-4 w-4 text-indigo-600" />
-          <span className="text-[10px] font-bold text-indigo-700">Scan SPK</span>
+          <Scan className="h-4 w-4 text-indigo-600 shrink-0" />
+          <span className="text-[10px] leading-tight font-bold text-indigo-700 truncate max-w-full">Scan</span>
         </button>
 
         <button
           type="button"
           onClick={() => setIsAttendanceModalOpen(true)}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer active:scale-95"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer active:scale-95"
           title="Absen Vermuk (Verifikasi Muka & GPS Karyawan Seluruh Divisi)"
         >
-          <Camera className="h-4 w-4 text-emerald-600" />
-          <span className="text-[10px] font-bold text-emerald-700">Absen</span>
+          <Camera className="h-4 w-4 text-emerald-600 shrink-0" />
+          <span className="text-[10px] leading-tight font-bold text-emerald-700 truncate max-w-full">Absen</span>
         </button>
 
         {['owner', 'admin', 'purchasing', 'shipping'].includes(currentRole) && (
@@ -6766,10 +6779,10 @@ export default function ArmeyErpMainPage() {
             onClick={() => {
               if (unifiedOrders.length > 0) setSelectedShippingOrder(unifiedOrders[0]);
             }}
-            className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <Truck className="h-4 w-4" />
-            <span className="text-[10px]">Resi</span>
+            <Truck className="h-4 w-4 shrink-0" />
+            <span className="text-[10px] leading-tight truncate max-w-full">Resi</span>
           </button>
         )}
 
@@ -6780,10 +6793,10 @@ export default function ArmeyErpMainPage() {
             e.stopPropagation();
             setIsMobileSidebarOpen(true);
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
         >
-          <Menu className="h-4 w-4" />
-          <span className="text-[10px]">Menu</span>
+          <Menu className="h-4 w-4 shrink-0" />
+          <span className="text-[10px] leading-tight truncate max-w-full">Menu</span>
         </button>
       </nav>
     </div>

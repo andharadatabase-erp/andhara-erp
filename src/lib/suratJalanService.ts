@@ -28,10 +28,12 @@ export interface SuratJalanRecord {
   };
   ekspedisi: {
     namaKurir: string;
+    noHpKurir?: string;
     noPlatKendaraan: string;
     layananPengiriman?: string;
     noResi?: string;
   };
+  ongkosKirim?: string;
   items: SuratJalanItem[];
   catatan?: string;
   createdAt: string;
@@ -41,9 +43,9 @@ export interface SuratJalanRecord {
 const STORAGE_KEY = 'armey_surat_jalan_records';
 
 const DEFAULT_SENDER = {
-  nama: 'Bagian Logistik & Ekspedisi CV. Andhara',
-  perusahaan: 'CV ANDHARA GROUP',
-  alamat: 'Kantor Pusat & Workshop CV ANDHARA GROUP, Kabupaten Cirebon, Jawa Barat',
+  nama: 'Bagian Logistik & Ekspedisi CV. ANDHARA',
+  perusahaan: 'CV. ANDHARA',
+  alamat: 'Kantor Pusat & Workshop CV. ANDHARA, Kabupaten Cirebon, Jawa Barat',
   telepon: '0812-2000-0001',
 };
 

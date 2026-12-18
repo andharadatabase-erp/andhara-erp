@@ -47,9 +47,9 @@ export async function POST(
       return NextResponse.json({ success: false, message: 'Pesanan tidak ditemukan' }, { status: 404 });
     }
 
-    const payAmount = Number(amount) || 0;
-    if (payAmount <= 0) {
-      return NextResponse.json({ success: false, message: 'Nominal pembayaran harus lebih dari 0' }, { status: 400 });
+    const payAmount = Number(amount);
+    if (!Number.isFinite(payAmount) || payAmount < 0) {
+      return NextResponse.json({ success: false, message: 'Nominal pembayaran tidak valid' }, { status: 400 });
     }
 
     const currentDp = Number(order.dpAmount || 0);
@@ -61,8 +61,13 @@ export async function POST(
     const isFirstPayment = !hasRecordedPayments && (order.paymentStatus === 'UNPAID' || order.productionStatus === 'WAITING_DP');
 
     const isDpLanjutan = !isFirstPayment && (paymentType === 'DP_LANJUTAN' || (paymentType === 'DP' && hasRecordedPayments));
-    const isDpAwal = isFirstPayment || (paymentType === 'DP' && !isDpLanjutan);
     const isPelunasan = paymentType === 'PELUNASAN';
+    const isDpAwal = !isPelunasan && !isDpLanjutan && (isFirstPayment || paymentType === 'DP');
+    const isZeroDpBypass = isDpAwal && payAmount === 0;
+
+    if (!isZeroDpBypass && payAmount <= 0) {
+      return NextResponse.json({ success: false, message: 'Nominal pembayaran harus lebih dari 0' }, { status: 400 });
+    }
 
     const actualCurrentDp = isFirstPayment ? 0 : currentDp;
     const currentRemaining = Number(order.remainingAmount !== undefined ? order.remainingAmount : Math.max(0, totalPrice - actualCurrentDp));
@@ -97,8 +102,8 @@ export async function POST(
     } else if (isDpAwal) {
       newDpAmount = payAmount;
       newRemainingAmount = Math.max(0, totalPrice - newDpAmount);
-      updatedPaymentStatus = newRemainingAmount === 0 ? 'PAID' : 'DP_PAID';
-      paymentTitle = 'Uang Muka (DP Awal)';
+      updatedPaymentStatus = newRemainingAmount === 0 ? 'PAID' : (payAmount > 0 ? 'DP_PAID' : 'UNPAID');
+      paymentTitle = payAmount === 0 ? 'Tanpa DP (Rp 0)' : 'Uang Muka (DP Awal)';
       paymentCategory = 'Penerimaan Uang Muka (DP Order)';
     } else if (isPelunasan) {
       newRemainingAmount = Math.max(0, newRemainingAmount - payAmount);
@@ -205,7 +210,9 @@ export async function POST(
       const now = new Date();
       const formattedTimestamp = `${now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}, ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
       const isLunasAwal = newRemainingAmount <= 0;
-      orderUpdates.currentDepartmentNotice = isLunasAwal
+      orderUpdates.currentDepartmentNotice = isZeroDpBypass
+        ? `Disetujui Tanpa DP (Rp 0). Pesanan resmi diteruskan ke Tim Desain Grafis (pembayaran penuh saat pelunasan).`
+        : isLunasAwal
         ? `Pembayaran Lunas 100% sebesar Rp ${payAmount.toLocaleString('id-ID')} (${bankAccount}) terverifikasi. Pesanan resmi diteruskan ke Tim Desain Grafis.`
         : `DP sebesar Rp ${payAmount.toLocaleString('id-ID')} (${bankAccount}) terverifikasi. Pesanan resmi diteruskan ke Tim Desain Grafis.`;
 
@@ -230,31 +237,35 @@ export async function POST(
       } catch {}
     }
 
-    // 2. Buat Catatan Transaksi Kas Masuk di Modul Keuangan (Kas Pemasukan)
+    // 2. Buat Catatan Transaksi Kas Masuk di Modul Keuangan (hanya jika nominal > 0)
     const category = paymentCategory;
     const txId = `tx-${isDpLanjutan ? 'dp-lanjutan' : isDpAwal ? 'dp' : 'pelunasan'}-${order.id}-${Date.now()}`;
     const description = `${category}: ${order.spkNumber || order.id} - ${order.customerName} (${order.productType || 'Pesanan Custom'})${notes ? ` [Catatan: ${notes}]` : ''} - Dicatat oleh: ${operatorName || 'Admin'}`;
 
-    const financialTx = addTransaction({
-      id: txId,
-      date: txDate,
-      type: 'INCOME',
-      category,
-      amount: payAmount,
-      description,
-      bankAccount,
-      receiptUrl: proofUrl || undefined,
-      proofUrl: proofUrl || undefined,
-      attachmentUrl: proofUrl || undefined,
-      attachment_url: proofUrl || undefined,
-      orderId: order.id,
-      spkNumber: order.spkNumber,
-      createdAt: new Date().toISOString(),
-    });
+    const financialTx = payAmount > 0
+      ? addTransaction({
+          id: txId,
+          date: txDate,
+          type: 'INCOME',
+          category,
+          amount: payAmount,
+          description,
+          bankAccount,
+          receiptUrl: proofUrl || undefined,
+          proofUrl: proofUrl || undefined,
+          attachmentUrl: proofUrl || undefined,
+          attachment_url: proofUrl || undefined,
+          orderId: order.id,
+          spkNumber: order.spkNumber,
+          createdAt: new Date().toISOString(),
+        })
+      : null;
 
     return NextResponse.json({
       success: true,
-      message: `Pembayaran ${isDpLanjutan ? 'Tambahan DP (DP Ke-2)' : isDpAwal ? 'Uang Muka (DP Awal)' : 'Pelunasan'} sebesar Rp ${payAmount.toLocaleString('id-ID')} berhasil dicatat & masuk ke Buku Kas!`,
+      message: isZeroDpBypass
+        ? `Pesanan ${order.spkNumber || order.id} disetujui Tanpa DP (Rp 0) & langsung diteruskan ke Tim Desain Grafis!`
+        : `Pembayaran ${isDpLanjutan ? 'Tambahan DP (DP Ke-2)' : isDpAwal ? 'Uang Muka (DP Awal)' : 'Pelunasan'} sebesar Rp ${payAmount.toLocaleString('id-ID')} berhasil dicatat & masuk ke Buku Kas!`,
       data: {
         order: updatedOrder,
         transaction: financialTx,

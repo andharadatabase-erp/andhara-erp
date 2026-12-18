@@ -41,6 +41,28 @@ interface SuratJalanModalProps {
   allOrders?: MockOrder[];
 }
 
+const formatSuratJalanCompany = (rawName?: string): string => {
+  const val = (rawName || '').trim();
+  if (!val || /andhara/i.test(val)) return 'CV. ANDHARA';
+  return val;
+};
+
+const formatSuratJalanAddress = (rawAddress?: string): string => {
+  return (rawAddress || '').replace(/CV\.?\s*ANDHARA\s*GROUP/gi, 'CV. ANDHARA');
+};
+
+const formatShippingCostDisplay = (rawCost?: string): string => {
+  const val = (rawCost || '').trim();
+  if (!val || /^free$/i.test(val) || /^gratis$/i.test(val)) return 'Free';
+  const digitsOnly = val.replace(/[^0-9]/g, '');
+  if (digitsOnly && /^(rp\.?\s*)?[\d.,]+$/i.test(val)) {
+    const num = Number(digitsOnly);
+    if (!Number.isFinite(num) || num <= 0) return 'Free';
+    return `Rp ${num.toLocaleString('id-ID')}`;
+  }
+  return val;
+};
+
 export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
   isOpen,
   onClose,
@@ -53,6 +75,13 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
   const signers = useOfficialSigners();
   const [activeTab, setActiveTab] = useState<'preview' | 'edit' | 'history'>('preview');
 
+  const displayBrandName = formatSuratJalanCompany(branding.brandName);
+  const displaySenderAddress = `${formatSuratJalanAddress(branding.address)}${branding.city ? `, ${branding.city}` : ''}`;
+  const displayWhatsapp =
+    !branding.whatsapp || branding.whatsapp === '628122000001' || branding.whatsapp === '0812-2000-0001'
+      ? '0812-2468-198'
+      : branding.whatsapp;
+
   // Form State
   const [currentId, setCurrentId] = useState<string>('');
   const [suratJalanCode, setSuratJalanCode] = useState<string>('');
@@ -61,21 +90,23 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
   const [tanggalKirim, setTanggalKirim] = useState<string>('');
 
   // Identitas Pengirim & Penerima
-  const [senderName, setSenderName] = useState(branding.legalName);
-  const [senderDept, setSenderDept] = useState(`Gudang Ekspedisi & Logistik ${branding.brandName}`);
-  const [senderPhone, setSenderPhone] = useState(branding.whatsapp || branding.phone || '0831-7310-3143 / 0821-2563-3154');
-  const [senderAddress, setSenderAddress] = useState(`${branding.address}${branding.city ? `, ${branding.city}` : ''}`);
+  const [senderName, setSenderName] = useState(displayBrandName);
+  const [senderDept, setSenderDept] = useState(`Gudang Ekspedisi & Logistik ${displayBrandName}`);
+  const [senderPhone, setSenderPhone] = useState(displayWhatsapp);
+  const [senderAddress, setSenderAddress] = useState(displaySenderAddress);
 
   const [receiverName, setReceiverName] = useState('');
   const [receiverOrg, setReceiverOrg] = useState('');
   const [receiverPhone, setReceiverPhone] = useState('');
   const [receiverAddress, setReceiverAddress] = useState('');
 
-  // Ekspedisi / Kurir
+  // Ekspedisi / Kurir & Ongkos Kirim
   const [driverName, setDriverName] = useState('Kurir Ekspedisi / Logistik');
-  const [vehiclePlate, setVehiclePlate] = useState(`Armada Logistik ${branding.brandName}`);
+  const [driverPhone, setDriverPhone] = useState('');
+  const [vehiclePlate, setVehiclePlate] = useState(`Armada Logistik ${displayBrandName}`);
   const [expeditionCourier, setExpeditionCourier] = useState('');
   const [trackingNumber, setTrackingNumber] = useState('');
+  const [shippingCost, setShippingCost] = useState('Free');
 
   // Daftar Barang
   const [items, setItems] = useState<SuratJalanItem[]>([]);
@@ -99,16 +130,17 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
     setSpkReference(targetOrder.spkNumber || targetOrder.id);
     setTanggalKirim(todayStr);
 
-    setSenderName(branding.legalName);
-    setSenderDept(modeType === 'MATERIAL_TO_WORKSHOP' ? 'Divisi Purchasing & Logistik Bahan' : `Gudang Ekspedisi & Logistik ${branding.brandName}`);
-    setSenderPhone(branding.whatsapp || branding.phone || '0831-7310-3143 / 0821-2563-3154');
-    setSenderAddress(`${branding.address}${branding.city ? `, ${branding.city}` : ''}`);
+    setSenderName(displayBrandName);
+    setSenderDept(modeType === 'MATERIAL_TO_WORKSHOP' ? 'Divisi Purchasing & Logistik Bahan' : `Gudang Ekspedisi & Logistik ${displayBrandName}`);
+    setSenderPhone(displayWhatsapp);
+    setSenderAddress(displaySenderAddress);
 
     if (modeType === 'MATERIAL_TO_WORKSHOP') {
       setReceiverName('Kepala Produksi / Meja Potong & Jahit');
-      setReceiverOrg(`Workshop Konveksi Sentra Produksi ${branding.brandName}`);
+      setReceiverOrg(`Workshop Konveksi Sentra Produksi ${displayBrandName}`);
       setReceiverPhone(branding.whatsapp || branding.phone || '0821-2563-3154');
-      setReceiverAddress(`Sentra Produksi Workshop Konveksi ${branding.brandName}, ${branding.city || 'Bandung'}`);
+      setReceiverAddress(`Sentra Produksi Workshop Konveksi ${displayBrandName}, ${branding.city || 'Bandung'}`);
+      setShippingCost('Free');
 
       // Siapkan item bahan
       const matItems: SuratJalanItem[] = orderItems.map((it, idx) => ({
@@ -135,6 +167,13 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
       setReceiverAddress(targetOrder.destinationAddress || targetOrder.customerAddress || 'Alamat Penerima sesuai SPK');
       setExpeditionCourier(targetOrder.courier || targetOrder.shippingCourier || 'J&T Cargo');
       setTrackingNumber(targetOrder.trackingNumber || targetOrder.shippingTrackingNumber || '');
+      if (targetOrder.shippingPaymentMethod === 'FREE_SHIPPING') {
+        setShippingCost('Free');
+      } else if ((targetOrder.shippingCost || 0) > 0) {
+        setShippingCost(`Rp ${Number(targetOrder.shippingCost).toLocaleString('id-ID')}`);
+      } else {
+        setShippingCost('Free');
+      }
 
       // Siapkan item produk jadi
       const prodItems: SuratJalanItem[] = orderItems.map((it, idx) => {
@@ -152,7 +191,8 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
     }
 
     setDriverName('Kurir Ekspedisi / Logistik');
-    setVehiclePlate(`Armada Logistik ${branding.brandName}`);
+    setDriverPhone('');
+    setVehiclePlate(`Armada Logistik ${displayBrandName}`);
     setNotes('Kondisi barang/bahan baik, tersegel utuh, dan sesuai spesifikasi pemesanan.');
   };
 
@@ -166,19 +206,21 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
     setSpkReference('');
     setTanggalKirim(todayStr);
 
-    setSenderName(branding.legalName);
-    setSenderDept(`Gudang Ekspedisi & Logistik ${branding.brandName}`);
-    setSenderPhone(branding.whatsapp || branding.phone || '0831-7310-3143 / 0821-2563-3154');
-    setSenderAddress(`${branding.address}${branding.city ? `, ${branding.city}` : ''}`);
+    setSenderName(displayBrandName);
+    setSenderDept(`Gudang Ekspedisi & Logistik ${displayBrandName}`);
+    setSenderPhone(displayWhatsapp);
+    setSenderAddress(displaySenderAddress);
 
     setReceiverName('');
     setReceiverOrg('');
     setReceiverPhone('');
     setReceiverAddress('');
     setDriverName('Kurir Ekspedisi / Driver');
+    setDriverPhone('');
     setVehiclePlate('Mobil / Motor Logistik');
     setExpeditionCourier('');
     setTrackingNumber('');
+    setShippingCost('Free');
 
     setItems([
       { id: `it-${Date.now()}-1`, no: 1, namaBarang: 'Kemeja PDH Custom', qty: 24, satuan: 'Pcs', keterangan: 'Ukuran M:10, L:14' },
@@ -219,10 +261,10 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
     setSpkReference(rec.spkNumber || '');
     setTanggalKirim(rec.tanggalKirim || new Date().toISOString().split('T')[0]);
 
-    setSenderName(rec.pengirim?.nama || branding.legalName);
-    setSenderDept(rec.pengirim?.perusahaan || `Gudang Ekspedisi & Logistik ${branding.brandName}`);
+    setSenderName(formatSuratJalanCompany(rec.pengirim?.nama || displayBrandName));
+    setSenderDept(formatSuratJalanAddress(rec.pengirim?.perusahaan) || `Gudang Ekspedisi & Logistik ${displayBrandName}`);
     setSenderPhone(rec.pengirim?.telepon || branding.whatsapp || branding.phone || '-');
-    setSenderAddress(rec.pengirim?.alamat || [branding.address, branding.city, branding.province].filter(Boolean).join(', '));
+    setSenderAddress(formatSuratJalanAddress(rec.pengirim?.alamat) || displaySenderAddress);
 
     setReceiverName(rec.penerima?.nama || '');
     setReceiverOrg(rec.penerima?.perusahaan || '');
@@ -230,9 +272,11 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
     setReceiverAddress(rec.penerima?.alamat || '');
 
     setDriverName(rec.ekspedisi?.namaKurir || '');
+    setDriverPhone(rec.ekspedisi?.noHpKurir || '');
     setVehiclePlate(rec.ekspedisi?.noPlatKendaraan || '');
     setExpeditionCourier(rec.ekspedisi?.layananPengiriman || '');
     setTrackingNumber(rec.ekspedisi?.noResi || '');
+    setShippingCost(rec.ongkosKirim || 'Free');
 
     setItems(rec.items || []);
     setNotes(rec.catatan || '');
@@ -303,10 +347,12 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
       },
       ekspedisi: {
         namaKurir: driverName,
+        noHpKurir: driverPhone,
         noPlatKendaraan: vehiclePlate,
         layananPengiriman: expeditionCourier,
         noResi: trackingNumber,
       },
+      ongkosKirim: shippingCost.trim() || 'Free',
       items,
       catatan: notes,
       createdAt: new Date().toISOString(),
@@ -567,36 +613,46 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Kolom Pengirim */}
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
                   <Building2 className="h-4 w-4 text-indigo-600" />
                   Identitas Pengirim (Dispatched By)
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Nama Instansi/Perusahaan</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Nama Instansi / Perusahaan</label>
                     <input
                       type="text"
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Bagian / Divisi</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Bagian / Divisi</label>
                     <input
                       type="text"
                       value={senderDept}
                       onChange={(e) => setSenderDept(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                     />
                   </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Alamat Gudang / Pengirim</label>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">No. HP Petugas Pengirim</label>
+                    <input
+                      type="text"
+                      value={senderPhone}
+                      onChange={(e) => setSenderPhone(e.target.value)}
+                      placeholder="08xx-xxxx-xxxx"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Alamat Gudang / Pengirim</label>
                     <input
                       type="text"
                       value={senderAddress}
                       onChange={(e) => setSenderAddress(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -604,103 +660,136 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
 
               {/* Kolom Penerima */}
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
                   <User className="h-4 w-4 text-teal-600" />
-                  Identitas Penerima (Delivered To) *
+                  Identitas Penerima / Konsumen *
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Nama Penerima *</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima / Konsumen *</label>
                     <input
                       type="text"
                       required
                       value={receiverName}
                       onChange={(e) => setReceiverName(e.target.value)}
                       placeholder="Nama Lengkap Penerima"
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-teal-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Perusahaan / Instansi</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Bagian / Instansi Penerima</label>
                     <input
                       type="text"
                       value={receiverOrg}
                       onChange={(e) => setReceiverOrg(e.target.value)}
-                      placeholder="Nama Instansi/Komunitas"
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                      placeholder="Contoh: Bag. Keuangan / Konsumen"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">No. Telepon / WhatsApp</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp Konsumen</label>
                     <input
                       type="text"
                       value={receiverPhone}
                       onChange={(e) => setReceiverPhone(e.target.value)}
                       placeholder="0812-xxxx-xxxx"
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Alamat Tujuan Pengiriman *</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Alamat Tujuan Pengiriman *</label>
                     <input
                       type="text"
                       required
                       value={receiverAddress}
                       onChange={(e) => setReceiverAddress(e.target.value)}
                       placeholder="Alamat Lengkap Kota/Kab"
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Ekspedisi & Driver */}
+            {/* Ekspedisi, Kurir & Ongkos Kirim */}
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
+              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
                 <Truck className="h-4 w-4 text-indigo-600" />
-                Data Sopir, Armada & Ekspedisi
+                Data Kurir, Armada, Ekspedisi &amp; Ongkos Kirim
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Nama Kurir / Driver</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Nama Kurir / Driver</label>
                   <input
                     type="text"
                     value={driverName}
                     onChange={(e) => setDriverName(e.target.value)}
                     placeholder="Nama Pengemudi / Ekspedisi"
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">No. Plat / Armada</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">No. HP Kurir / Driver</label>
+                  <input
+                    type="text"
+                    value={driverPhone}
+                    onChange={(e) => setDriverPhone(e.target.value)}
+                    placeholder="08xx-xxxx-xxxx"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">No. Plat / Armada</label>
                   <input
                     type="text"
                     value={vehiclePlate}
                     onChange={(e) => setVehiclePlate(e.target.value)}
                     placeholder="Contoh: D 1234 ABC"
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">Ekspedisi / Jasa Pengiriman</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Ekspedisi / Jasa Pengiriman</label>
                   <input
                     type="text"
                     value={expeditionCourier}
                     onChange={(e) => setExpeditionCourier(e.target.value)}
-                    placeholder="J&T Cargo / Lalamove / Ambil di Kantor CV. Andhara"
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    placeholder="J&T Cargo / Lalamove / Ambil di Kantor CV. ANDHARA"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">No. Resi Pengiriman</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">No. Resi Pengiriman</label>
                   <input
                     type="text"
                     value={trackingNumber}
                     onChange={(e) => setTrackingNumber(e.target.value)}
                     placeholder="Nomor Resi / AWB"
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Ongkos Kirim (Free / Nominal Rp)</label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={shippingCost}
+                      onChange={(e) => setShippingCost(e.target.value)}
+                      placeholder="Free atau Rp 50.000"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShippingCost('Free')}
+                      className={`px-2.5 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
+                        formatShippingCostDisplay(shippingCost) === 'Free'
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
+                      }`}
+                    >
+                      Free
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -709,40 +798,40 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                     <Package className="h-4 w-4 text-emerald-600" />
                     Daftar Rincian Barang yang Dikirim ({items.length} Baris)
                   </h3>
-                  <p className="text-[11px] text-slate-500">
-                    Bisa tambah barang baru, ubah kuantiti, atau hapus baris sesuai isi muatan fisik
+                  <p className="text-xs text-slate-600">
+                    Bisa tambah barang baru, ubah qty, atau hapus baris sesuai isi muatan fisik
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-4 w-4" />
                   <span>Tambah Baris Barang</span>
                 </button>
               </div>
 
               <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-100 text-slate-700 uppercase font-bold text-[10px] border-b border-slate-200">
+                <table className="w-full text-sm text-left">
+                  <thead className="bg-slate-100 text-slate-800 uppercase font-bold text-xs border-b border-slate-200">
                     <tr>
-                      <th className="p-2.5 text-center w-12">No</th>
-                      <th className="p-2.5">Nama & Deskripsi Barang *</th>
-                      <th className="p-2.5 text-center w-28">Kuantiti *</th>
-                      <th className="p-2.5 text-center w-28">Satuan</th>
-                      <th className="p-2.5">Catatan / Keterangan Ukuran</th>
-                      <th className="p-2.5 text-center w-14">Aksi</th>
+                      <th className="p-3 text-center w-12">No</th>
+                      <th className="p-3">Nama &amp; Deskripsi Barang *</th>
+                      <th className="p-3 text-center w-28">Qty *</th>
+                      <th className="p-3 text-center w-28">Satuan</th>
+                      <th className="p-3">Catatan / Keterangan Ukuran</th>
+                      <th className="p-3 text-center w-14">Aksi</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {items.map((it, idx) => (
                       <tr key={it.id || idx} className="hover:bg-slate-50/70">
-                        <td className="p-2.5 text-center font-bold text-slate-500">{idx + 1}</td>
+                        <td className="p-2.5 text-center font-bold text-slate-700">{idx + 1}</td>
                         <td className="p-2">
                           <input
                             type="text"
@@ -750,7 +839,7 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                             value={it.namaBarang}
                             onChange={(e) => handleItemChange(idx, 'namaBarang', e.target.value)}
                             placeholder="Contoh: Kaos Cotton Combed 24s Hitam"
-                            className="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-900 font-semibold focus:border-indigo-600 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 font-semibold focus:border-indigo-600 focus:outline-none"
                           />
                         </td>
                         <td className="p-2">
@@ -760,14 +849,14 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                             required
                             value={it.qty || ''}
                             onChange={(e) => handleItemChange(idx, 'qty', parseInt(e.target.value, 10) || 0)}
-                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs text-center font-bold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-center font-bold text-slate-900 focus:border-indigo-600 focus:outline-none"
                           />
                         </td>
                         <td className="p-2">
                           <select
                             value={it.satuan || 'Pcs'}
                             onChange={(e) => handleItemChange(idx, 'satuan', e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs text-center font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-center font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"
                           >
                             <option value="Pcs">Pcs</option>
                             <option value="Yard">Yard</option>
@@ -794,7 +883,7 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                             value={it.keterangan || ''}
                             onChange={(e) => handleItemChange(idx, 'keterangan', e.target.value)}
                             placeholder="Rincian S, M, L, XL atau packing..."
-                            className="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-700 focus:border-indigo-600 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                           />
                         </td>
                         <td className="p-2 text-center">
@@ -802,7 +891,7 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                             type="button"
                             onClick={() => handleRemoveItem(idx)}
                             disabled={items.length <= 1}
-                            className="p-1 rounded-lg text-rose-500 hover:bg-rose-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                             title="Hapus baris barang ini"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -811,16 +900,21 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-slate-50 font-bold border-t border-slate-200 text-xs">
+                  <tfoot className="bg-slate-50 font-bold border-t border-slate-200 text-sm">
                     <tr>
-                      <td colSpan={2} className="p-2.5 text-right font-black uppercase text-slate-700">
-                        Total Kuantiti Muatan:
+                      <td colSpan={2} className="p-3 text-right font-black uppercase text-slate-800">
+                        Total Qty:
                       </td>
-                      <td className="p-2.5 text-center font-black text-indigo-700">
+                      <td className="p-3 text-center font-black text-indigo-700 text-base">
                         {totalQuantity}
                       </td>
-                      <td colSpan={3} className="p-2.5 text-slate-500 text-[11px] font-normal">
-                        Kondisi barang dicek sebelum keberangkatan
+                      <td colSpan={3} className="p-3 text-slate-800 text-xs sm:text-sm font-semibold">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span>Kondisi barang dicek sebelum keberangkatan</span>
+                          <span className="inline-flex items-center gap-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-slate-900 font-bold">
+                            Ongkos Kirim: <span className="text-indigo-700">{formatShippingCostDisplay(shippingCost)}</span>
+                          </span>
+                        </div>
                       </td>
                     </tr>
                   </tfoot>
@@ -914,121 +1008,130 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
               />
 
               {/* Kop Surat Resmi Dinamis */}
-              <div className="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:flex-row print:items-center">
-                <div className="flex items-center gap-3.5">
-                  <OfficialKopSuratLogo size="md" />
+              <div className="border-b-2 border-slate-900 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:flex-row print:items-center">
+                <div className="flex items-center gap-4">
+                  <OfficialKopSuratLogo size="xl" className="!p-1.5" />
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 leading-none">
-                      {branding.brandName}
+                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-950 leading-none">
+                      {displayBrandName}
                     </h1>
-                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-1">
-                      {branding.legalName}
-                    </p>
-                    <p className="text-[9px] text-slate-500 mt-0.5">
-                      {branding.address}{branding.city ? `, ${branding.city}` : ''} • WhatsApp: {branding.whatsapp || branding.phone} • Web: {branding.website}
+                    <p className="text-xs sm:text-sm font-semibold text-slate-900 mt-1.5 leading-snug">
+                      {displaySenderAddress} &bull; WhatsApp: {displayWhatsapp} &bull; Web: www.andharagroup.com
                     </p>
                   </div>
                 </div>
 
-                <div className="text-right">
-                  <div className="inline-block bg-slate-900 text-white font-mono font-black text-sm px-3 py-1 rounded-lg">
+                <div className="text-right shrink-0">
+                  <div className="inline-block bg-slate-900 text-white font-mono font-black text-base px-4 py-1.5 rounded-lg">
                     SURAT JALAN
                   </div>
-                  <p className="text-[10px] font-mono font-bold text-slate-600 mt-1">
+                  <p className="text-xs sm:text-sm font-mono font-bold text-slate-900 mt-1.5">
                     NO: {suratJalanCode}
                   </p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-800">
                     Tanggal: {formattedPrintDate}
                   </p>
                 </div>
               </div>
 
               {/* Informasi Pengirim & Penerima */}
-              <div className="grid grid-cols-2 gap-5 my-5 text-xs">
+              <div className="grid grid-cols-2 gap-5 my-5 text-sm">
                 {/* Kolom Kiri: PENGIRIM */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
-                  <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 block">
+                <div className="rounded-xl border border-slate-300 bg-slate-50/80 p-4 space-y-1.5">
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-800 block">
                     PENGIRIM (DISPATCHED BY):
                   </span>
-                  <p className="font-black text-slate-950 text-sm">
-                    {senderName}
+                  <p className="font-black text-slate-950 text-base">
+                    {formatSuratJalanCompany(senderName)}
                   </p>
-                  <p className="text-slate-700 text-[11px] font-medium">
-                    {senderDept}
+                  <p className="text-slate-900 text-xs sm:text-sm font-semibold">
+                    {formatSuratJalanAddress(senderDept)}
                   </p>
-                  <p className="text-slate-600 text-[11px]">
-                    Armada / Kurir: <b className="text-slate-900">{driverName}</b> {vehiclePlate ? `(${vehiclePlate})` : ''}
+                  <p className="text-slate-800 text-xs sm:text-sm font-medium">
+                    No. HP Pengirim: <b className="text-slate-950">{senderPhone || '-'}</b>
+                  </p>
+                  <p className="text-slate-800 text-xs sm:text-sm font-medium">
+                    Armada / Kurir: <b className="text-slate-950">{driverName || '-'}</b> {vehiclePlate ? `(${vehiclePlate})` : ''}
+                  </p>
+                  <p className="text-slate-800 text-xs sm:text-sm font-medium">
+                    No. HP Kurir: <b className="text-slate-950">{driverPhone || '-'}</b>
                   </p>
                   {spkReference && (
-                    <p className="text-slate-600 text-[11px]">
-                      Rujukan SPK: <b className="text-indigo-700 font-mono font-bold">{spkReference}</b>
+                    <p className="text-slate-800 text-xs sm:text-sm">
+                      Rujukan SPK: <b className="text-indigo-800 font-mono font-bold">{spkReference}</b>
                     </p>
                   )}
                 </div>
 
                 {/* Kolom Kanan: PENERIMA */}
-                <div className="rounded-xl border border-slate-200 bg-indigo-50/40 p-3.5 space-y-1">
-                  <span className="text-[9px] font-black uppercase tracking-wider text-indigo-700 block">
-                    PENERIMA (DELIVERED TO):
+                <div className="rounded-xl border border-slate-300 bg-indigo-50/50 p-4 space-y-1.5">
+                  <span className="text-xs font-black uppercase tracking-wider text-indigo-800 block">
+                    PENERIMA / KONSUMEN (DELIVERED TO):
                   </span>
-                  <p className="font-black text-indigo-950 text-sm">
-                    {receiverName} {receiverOrg ? `(${receiverOrg})` : ''}
+                  <p className="font-black text-indigo-950 text-base">
+                    {receiverName || '-'} {receiverOrg ? `(${receiverOrg})` : ''}
                   </p>
-                  <p className="text-slate-700 font-medium text-[11px]">
-                    Telp / WhatsApp: {receiverPhone || '-'}
+                  <p className="text-slate-900 font-semibold text-xs sm:text-sm">
+                    Telp / WhatsApp: <b className="text-slate-950">{receiverPhone || '-'}</b>
                   </p>
-                  <p className="text-slate-600 text-[11px] leading-tight">
+                  <p className="text-slate-900 text-xs sm:text-sm leading-snug font-medium">
                     Alamat Tujuan: {receiverAddress || '-'}
                   </p>
                   {(expeditionCourier || trackingNumber) && (
-                    <p className="text-slate-600 text-[11px]">
-                      Ekspedisi: <b className="text-slate-900">{expeditionCourier || 'Kurir Ekspedisi'}</b> {trackingNumber ? `• Resi: ${trackingNumber}` : ''}
+                    <p className="text-slate-800 text-xs sm:text-sm font-medium">
+                      Ekspedisi: <b className="text-slate-950">{expeditionCourier || 'Kurir Ekspedisi'}</b> {trackingNumber ? `• Resi: ${trackingNumber}` : ''}
                     </p>
                   )}
+                  <p className="text-slate-900 text-xs sm:text-sm font-semibold">
+                    Ongkos Kirim: <b className="text-indigo-900">{formatShippingCostDisplay(shippingCost)}</b>
+                  </p>
                 </div>
               </div>
 
               {/* TABEL DAFTAR BARANG YANG DIKIRIM */}
               <div className="border border-slate-900 rounded-xl overflow-hidden mb-5">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-slate-900 text-white font-bold text-[10px] uppercase">
+                <table className="w-full text-sm text-left border-collapse">
+                  <thead className="bg-slate-900 text-white font-bold text-xs uppercase">
                     <tr>
-                      <th className="p-2.5 text-center w-10">No</th>
-                      <th className="p-2.5">Nama Barang & Spesifikasi Produk</th>
-                      <th className="p-2.5 text-center w-24">Jumlah</th>
-                      <th className="p-2.5 text-center w-20">Satuan</th>
-                      <th className="p-2.5 text-center">Catatan / Rincian Ukuran</th>
+                      <th className="p-3 text-center w-12">No</th>
+                      <th className="p-3">Nama Barang &amp; Spesifikasi Produk</th>
+                      <th className="p-3 text-center w-24">Qty</th>
+                      <th className="p-3 text-center w-24">Satuan</th>
+                      <th className="p-3 text-center">Catatan / Rincian Ukuran</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200">
                     {items.map((it, idx) => (
                       <tr key={it.id || idx}>
-                        <td className="p-2.5 text-center font-bold text-slate-500">{idx + 1}</td>
-                        <td className="p-2.5 font-bold text-slate-900">
+                        <td className="p-3 text-center font-bold text-slate-800">{idx + 1}</td>
+                        <td className="p-3 font-bold text-slate-950 text-sm">
                           {it.namaBarang}
                         </td>
-                        <td className="p-2.5 text-center font-black text-indigo-950">
+                        <td className="p-3 text-center font-black text-indigo-950 text-base">
                           {it.qty}
                         </td>
-                        <td className="p-2.5 text-center font-medium text-slate-700">
+                        <td className="p-3 text-center font-semibold text-slate-900">
                           {it.satuan || 'Pcs'}
                         </td>
-                        <td className="p-2.5 text-center text-[11px] text-slate-600 font-medium">
+                        <td className="p-3 text-center text-xs sm:text-sm text-slate-800 font-medium">
                           {it.keterangan || '-'}
                         </td>
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-slate-50 font-bold border-t border-slate-900 text-xs">
+                  <tfoot className="bg-slate-100 font-bold border-t-2 border-slate-900 text-sm">
                     <tr>
-                      <td colSpan={2} className="p-2.5 text-right font-black uppercase text-slate-800">
-                        Total Kuantiti Muatan:
+                      <td colSpan={2} className="p-3 text-right font-black uppercase text-slate-950">
+                        Total Qty:
                       </td>
-                      <td className="p-2.5 text-center font-black text-indigo-700">
+                      <td className="p-3 text-center font-black text-indigo-900 text-base">
                         {totalQuantity}
                       </td>
-                      <td colSpan={2} className="p-2.5 text-slate-500 text-[10px] font-normal text-right">
-                        Barang diperiksa lengkap & kondisi prima
+                      <td className="p-3 text-right font-black uppercase text-slate-950 border-l border-slate-300">
+                        Ongkos Kirim:
+                      </td>
+                      <td className="p-3 text-center font-black text-indigo-900 text-base">
+                        {formatShippingCostDisplay(shippingCost)}
                       </td>
                     </tr>
                   </tfoot>
@@ -1036,50 +1139,48 @@ export const SuratJalanModal: React.FC<SuratJalanModalProps> = ({
               </div>
 
               {/* Catatan Tambahan */}
-              <div className="rounded-xl border border-dashed border-slate-300 p-3 text-xs mb-8">
-                <span className="font-bold text-slate-700 block mb-0.5">Catatan Khusus Pengiriman:</span>
-                <p className="text-[11px] text-slate-600 italic">
+              <div className="rounded-xl border border-dashed border-slate-400 p-3.5 text-sm mb-8">
+                <span className="font-bold text-slate-950 block mb-1">Catatan Khusus Pengiriman:</span>
+                <p className="text-xs sm:text-sm text-slate-800 italic font-medium">
                   {notes || 'Barang diterima dalam kondisi baik, tersegel utuh, dan sesuai pesanan.'}
                 </p>
               </div>
 
               {/* Kolom 3 Tanda Tangan Resmi (Logistik, Kurir/Sopir, Penerima) */}
-              <div className="grid grid-cols-3 gap-4 text-center text-xs pt-4 border-t border-slate-200">
+              <div className="grid grid-cols-3 gap-4 text-center text-sm pt-5 border-t border-slate-300">
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 uppercase">Petugas Pengirim / Logistik</p>
+                  <p className="text-xs sm:text-sm font-bold text-slate-900 uppercase">Petugas Pengirim / Logistik</p>
                   <div className="h-20 flex items-end justify-center">
-                    <span className="border-b border-slate-400 w-44 font-bold text-slate-900 pb-1">
-                      ( {senderName.includes(branding.brandName) || senderName.includes('ARMEY') ? signers.PURCHASING_SHIPPING.name : senderName} )
+                    <span className="border-b border-slate-600 w-48 font-bold text-slate-950 pb-1 text-sm">
+                      ( {senderName.includes('ANDHARA') || senderName.includes('ARMEY') ? signers.PURCHASING_SHIPPING.name : senderName} )
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-1 font-medium">{signers.PURCHASING_SHIPPING.position}</p>
-                  <p className="text-[9px] text-slate-400">Tanggal: {formattedPrintDate}</p>
+                  <p className="text-xs font-bold text-slate-900 mt-1.5">No. HP: {senderPhone || '-'}</p>
+                  <p className="text-xs text-slate-800 mt-0.5 font-semibold">{signers.PURCHASING_SHIPPING.position}</p>
+                  <p className="text-xs text-slate-700 font-medium">Tanggal: {formattedPrintDate}</p>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 uppercase">Kurir / Sopir Pengantar</p>
+                  <p className="text-xs sm:text-sm font-bold text-slate-900 uppercase">Kurir / Sopir Pengantar</p>
                   <div className="h-20 flex items-end justify-center">
-                    <span className="border-b border-slate-400 w-36 font-bold text-slate-900 pb-1">
+                    <span className="border-b border-slate-600 w-44 font-bold text-slate-950 pb-1 text-sm">
                       ( {driverName || 'Driver / Kurir'} )
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">{vehiclePlate || '-'}</p>
+                  <p className="text-xs font-bold text-slate-900 mt-1.5">No. HP: {driverPhone || '-'}</p>
+                  <p className="text-xs text-slate-800 mt-0.5 font-medium">{vehiclePlate || '-'}</p>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 uppercase">Penerima Barang / Konsumen</p>
+                  <p className="text-xs sm:text-sm font-bold text-slate-900 uppercase">Penerima Barang / Konsumen</p>
                   <div className="h-20 flex items-end justify-center">
-                    <span className="border-b border-slate-400 w-36 font-bold text-slate-900 pb-1">
+                    <span className="border-b border-slate-600 w-44 font-bold text-slate-950 pb-1 text-sm">
                       ( {receiverName || 'Nama Penerima'} )
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">Tanda Tangan & Nama Terang</p>
+                  <p className="text-xs font-bold text-slate-900 mt-1.5">No. HP: {receiverPhone || '-'}</p>
+                  <p className="text-xs text-slate-800 mt-0.5 font-semibold">{receiverOrg || 'Bag. Penerima / Konsumen'}</p>
                 </div>
-              </div>
-
-              {/* Footer Surat Jalan */}
-              <div className="text-center text-[9px] text-slate-400 pt-8 border-t border-slate-100 mt-6">
-                Lembar Asli: Putih (Penerima) &bull; Lembar Copy: Merah (Logistik Pengirim) &bull; Lembar Arsip: Kuning (Keuangan)
               </div>
             </div>
           </div>

@@ -10,6 +10,7 @@ export const COURIER_OPTIONS: CourierOption[] = [
   'Lalamove',
   'GoSend',
   'Travel',
+  'Dikirim oleh Andhara',
   'Ambil di Kantor CV. Andhara'
 ];
 
@@ -83,6 +84,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'Lalamove': { ratePerKg: 0, flatRate: 35000, etd: 'Same Day (Instan Motor/Mobil)' },
       'GoSend': { ratePerKg: 0, flatRate: 25000, etd: 'Instan 2 Jam' },
       'Travel': { ratePerKg: 0, flatRate: 30000, etd: 'Pool to Pool' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -96,6 +98,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'J&T Cargo': { ratePerKg: 3000, minKg: 10, etd: '2-3 Hari', notes: 'Kargo partai besar' },
       'Lalamove': { ratePerKg: 0, flatRate: 150000, etd: 'Same Day Antar Kota' },
       'Travel': { ratePerKg: 0, flatRate: 50000, etd: '1 Hari (Pool Travel)' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -108,6 +111,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 11000, etd: '1-2 Hari' },
       'J&T Cargo': { ratePerKg: 3000, minKg: 10, etd: '2-3 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 45000, etd: '1 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -120,6 +124,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 16000, etd: '2-3 Hari' },
       'J&T Cargo': { ratePerKg: 4000, minKg: 10, etd: '3-4 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 85000, etd: 'Pool to Pool 1 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -132,6 +137,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'SiCepat': { ratePerKg: 19000, etd: '2-3 Hari' },
       'J&T Cargo': { ratePerKg: 4500, minKg: 10, etd: '3-5 Hari' },
       'Travel': { ratePerKg: 0, flatRate: 110000, etd: 'Pool Travel' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -143,6 +149,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 27000, etd: '3-4 Hari' },
       'SiCepat': { ratePerKg: 26000, etd: '3-4 Hari' },
       'J&T Cargo': { ratePerKg: 6000, minKg: 10, etd: '4-6 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -154,6 +161,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 25000, etd: '3-4 Hari' },
       'SiCepat': { ratePerKg: 24000, etd: '3-4 Hari' },
       'J&T Cargo': { ratePerKg: 5500, minKg: 10, etd: '4-6 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -165,6 +173,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 36000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 35000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 7500, minKg: 10, etd: '5-7 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -176,6 +185,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 40000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 38000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 8500, minKg: 10, etd: '5-8 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -187,6 +197,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 44000, etd: '3-5 Hari' },
       'SiCepat': { ratePerKg: 42000, etd: '3-5 Hari' },
       'J&T Cargo': { ratePerKg: 9500, minKg: 10, etd: '6-9 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -198,6 +209,7 @@ export const INDONESIA_SHIPPING_REGIONS: RegionShippingRate[] = [
       'JNE': { ratePerKg: 72000, etd: '5-7 Hari' },
       'SiCepat': { ratePerKg: 70000, etd: '5-7 Hari' },
       'J&T Cargo': { ratePerKg: 16000, minKg: 10, etd: '8-14 Hari' },
+      'Dikirim oleh Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Diantar Armada Internal CV. Andhara (Gratis Ongkir)' },
       'Ambil di Kantor CV. Andhara': { ratePerKg: 0, flatRate: 0, etd: 'Ambil Sendiri di Kantor CV. Andhara' },
     }
   },
@@ -214,6 +226,15 @@ export function calculateShippingCost(
   etd: string;
   notes?: string;
 } {
+  if (courier === 'Dikirim oleh Andhara') {
+    return {
+      totalCost: 0,
+      ratePerKg: 0,
+      chargeableKg: 0,
+      etd: 'Diantar Armada Internal CV. Andhara',
+      notes: 'Gratis biaya pengiriman (Rp 0)'
+    };
+  }
   if (courier === 'Ambil di Kantor CV. Andhara' || courier === 'Ambil ke Kantor') {
     return {
       totalCost: 0,

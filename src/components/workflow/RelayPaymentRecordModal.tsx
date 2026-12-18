@@ -93,8 +93,8 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
       setAmount(rec);
     } else {
       setPaymentType('DP');
-      // Rekomendasi DP Awal: 50% total tagihan
-      const recDp = Math.round(totalPrice * 0.5);
+      // Jika pesanan sudah diset Tanpa DP (dpAmount === 0), hormati Rp 0; jika tidak, rekomendasikan 50%
+      const recDp = order.dpAmount !== undefined && Number(order.dpAmount) === 0 ? 0 : Math.round(totalPrice * 0.5);
       setAmount(recDp);
     }
     setErrorMessage('');
@@ -165,10 +165,12 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
     }
   };
 
+  const isZeroDpMode = paymentType === 'DP' && amount === 0;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (amount <= 0) {
-      setErrorMessage('Nominal pembayaran harus lebih dari Rp 0');
+    if (amount < 0 || (!isZeroDpMode && amount <= 0)) {
+      setErrorMessage(paymentType === 'DP' ? 'Nominal DP tidak boleh kurang dari Rp 0' : 'Nominal pembayaran harus lebih dari Rp 0');
       return;
     }
 
@@ -197,7 +199,7 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
       setIsUploadingProof(false);
     }
 
-    if (advanceRelayOnSuccess && (!finalProofUrl || finalProofUrl.startsWith('blob:'))) {
+    if (advanceRelayOnSuccess && !isZeroDpMode && (!finalProofUrl || finalProofUrl.startsWith('blob:'))) {
       setErrorMessage('⚠️ SYARAT WAJIB ESTAFET: Anda wajib mengunggah foto bukti pembayaran transfer / struk sebelum pesanan dapat diteruskan ke Tim Desain Grafis!');
       return;
     }
@@ -247,13 +249,14 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
       const isDpAwal = paymentType === 'DP' || isFirstPayment;
       const isDpLanjutan = paymentType === 'DP_LANJUTAN' && !isDpAwal;
       const calculatedDp = isDpLanjutan ? actualCurrentDp + amount : (isDpAwal ? amount : actualCurrentDp);
-      const isLunas = paymentType === 'PELUNASAN' || calculatedDp >= totalPrice;
+      const calculatedRemaining = paymentType === 'PELUNASAN' ? Math.max(0, remaining - amount) : Math.max(0, totalPrice - calculatedDp);
+      const isLunas = (paymentType === 'PELUNASAN' && calculatedRemaining <= 0) || (totalPrice > 0 && calculatedDp >= totalPrice);
 
       const updatedOrder = json.data?.order || {
         ...order,
         dpAmount: calculatedDp,
-        remainingAmount: paymentType === 'PELUNASAN' ? Math.max(0, remaining - amount) : Math.max(0, totalPrice - calculatedDp),
-        paymentStatus: isLunas ? 'PAID' : 'DP_PAID',
+        remainingAmount: calculatedRemaining,
+        paymentStatus: isLunas ? 'PAID' : (calculatedDp > 0 ? 'DP_PAID' : 'UNPAID'),
         paymentProofUrl: finalProofUrl || order.paymentProofUrl,
       };
 
@@ -313,7 +316,9 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
         : (isAutoAdvanceDp ? nextStageLabel : '');
 
       if (shouldAdvance && onAdvanceRelay) {
-        const defaultNotice = isLunas
+        const defaultNotice = isZeroDpMode
+          ? `Disetujui Tanpa DP (Rp 0). Pesanan resmi diteruskan ke ${effectiveNextStageLabel}.`
+          : isLunas
           ? `Pembayaran Pelunasan 100% sebesar ${formatRupiah(amount)} (${method}) telah terverifikasi. Pesanan resmi diteruskan ke ${effectiveNextStageLabel}.`
           : `${isDpLanjutan ? 'Tambahan DP' : 'DP'} sebesar ${formatRupiah(amount)} (${method}) telah terverifikasi. Pesanan resmi diteruskan ke ${effectiveNextStageLabel}.`;
 
@@ -323,9 +328,9 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
           notes.trim() || defaultNotice,
           updatedPhotos,
           {
-            paymentStatus: isLunas ? 'PAID' : 'DP_PAID',
+            paymentStatus: isLunas ? 'PAID' : (calculatedDp > 0 ? 'DP_PAID' : 'UNPAID'),
             dpAmount: calculatedDp,
-            remainingAmount: paymentType === 'PELUNASAN' ? Math.max(0, remaining - amount) : Math.max(0, totalPrice - calculatedDp),
+            remainingAmount: calculatedRemaining,
             paymentProofUrl: finalProofUrl || order.paymentProofUrl,
             progressPhotos: updatedPhotos,
             productionPhotos: updatedPhotos,
@@ -344,7 +349,9 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
       }
 
       const typeLabel = isDpLanjutan ? 'Tambahan DP (DP Ke-2)' : (isDpAwal ? 'Uang Muka (DP Awal)' : 'Pelunasan');
-      alert(shouldAdvance
+      alert(isZeroDpMode
+        ? `BERHASIL!\n\nPesanan ${order.spkNumber} diproses Tanpa DP (Rp 0) dan langsung diteruskan ke ${effectiveNextStageLabel || 'Desain Grafis'}!`
+        : shouldAdvance
         ? `BERHASIL!\n\nPembayaran ${typeLabel} sebesar ${formatRupiah(amount)} telah dicatat di Buku Kas Keuangan & Pesanan ${order.spkNumber} langsung resmi diteruskan ke ${effectiveNextStageLabel}!`
         : `Berhasil! Pembayaran ${typeLabel} sebesar ${formatRupiah(amount)} telah dicatat dan otomatis masuk ke Buku Kas Keuangan!`
       );
@@ -516,32 +523,48 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
                 <span className="absolute left-3 top-2.5 text-xs font-mono font-bold text-slate-400">Rp</span>
                 <input
                   type="number"
-                  min="1000"
+                  min={paymentType === 'DP' ? 0 : 1000}
                   required
-                  value={amount || ''}
-                  onChange={(e) => setAmount(Number(e.target.value) || 0)}
-                  placeholder="500000"
+                  value={paymentType === 'DP' && amount === 0 ? '0' : (amount || '')}
+                  onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
+                  placeholder="0 (Tanpa DP) atau nominal DP"
                   className="w-full rounded-xl border border-slate-300 pl-10 pr-3 py-2 text-sm font-mono font-bold text-slate-900 focus:border-emerald-600 focus:outline-none"
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
-                <span>Terbilang: <b>{formatRupiah(amount)}</b></span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (paymentType === 'DP_LANJUTAN') {
-                      setAmount(remaining > 0 ? Math.round(remaining * 0.5) : 0);
-                    } else if (paymentType === 'DP') {
-                      setAmount(Math.round(totalPrice * 0.5));
-                    } else {
-                      setAmount(remaining);
-                    }
-                  }}
-                  className="text-emerald-700 hover:underline font-semibold cursor-pointer"
-                >
-                  Gunakan Rekomendasi
-                </button>
+              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 mt-1 flex-wrap">
+                <span>Terbilang: <b>{amount === 0 && paymentType === 'DP' ? 'Rp 0 (Tanpa DP)' : formatRupiah(amount)}</b></span>
+                <div className="flex items-center gap-3">
+                  {paymentType === 'DP' && (
+                    <button
+                      type="button"
+                      onClick={() => setAmount(0)}
+                      className="text-indigo-700 hover:underline font-bold cursor-pointer"
+                    >
+                      0 DP (Tanpa DP)
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (paymentType === 'DP_LANJUTAN') {
+                        setAmount(remaining > 0 ? Math.round(remaining * 0.5) : 0);
+                      } else if (paymentType === 'DP') {
+                        setAmount(Math.round(totalPrice * 0.5));
+                      } else {
+                        setAmount(remaining);
+                      }
+                    }}
+                    className="text-emerald-700 hover:underline font-semibold cursor-pointer"
+                  >
+                    Gunakan Rekomendasi
+                  </button>
+                </div>
               </div>
+              {isZeroDpMode && (
+                <div className="mt-2 rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-[11px] font-semibold text-indigo-800">
+                  Mode Tanpa DP (Rp 0): Pesanan dapat langsung diteruskan ke Tim Desain tanpa unggah bukti transfer DP. Tagihan 100% masuk sisa pelunasan.
+                </div>
+              )}
             </div>
 
             {/* Kalkulasi Dampak Finansial Realtime */}
@@ -661,7 +684,7 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
               </label>
               <div className="flex items-center gap-3">
                 <label className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed p-2.5 text-xs font-semibold cursor-pointer transition-all ${
-                  advanceRelayOnSuccess && (!proofUrl && !previewUrl)
+                  advanceRelayOnSuccess && !isZeroDpMode && (!proofUrl && !previewUrl)
                     ? 'border-rose-400 bg-rose-50/50 hover:bg-rose-50 text-rose-700'
                     : 'border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/50 text-slate-600'
                 }`}>
@@ -670,7 +693,15 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
                   ) : (
                     <Upload className="h-4 w-4 text-emerald-600" />
                   )}
-                  <span>{isUploadingProof ? 'Mengunggah bukti ke server...' : ((proofUrl || previewUrl) ? 'Ganti Bukti Pembayaran' : 'Pilih / Foto Bukti Transfer (Wajib)')}</span>
+                  <span>
+                    {isUploadingProof
+                      ? 'Mengunggah bukti ke server...'
+                      : (proofUrl || previewUrl)
+                      ? 'Ganti Bukti Pembayaran'
+                      : isZeroDpMode
+                      ? 'Pilih Foto Bukti (Opsional - Mode Tanpa DP)'
+                      : 'Pilih / Foto Bukti Transfer (Wajib)'}
+                  </span>
                   <input
                     type="file"
                     accept="image/*,.pdf"
@@ -764,7 +795,7 @@ export const RelayPaymentRecordModal: React.FC<RelayPaymentRecordModalProps> = (
             </button>
             <button
               type="submit"
-              disabled={isSubmitting || isUploadingProof || amount <= 0 || (advanceRelayOnSuccess && (!proofUrl && !previewUrl))}
+              disabled={isSubmitting || isUploadingProof || amount < 0 || (!isZeroDpMode && amount <= 0) || (advanceRelayOnSuccess && !isZeroDpMode && (!proofUrl && !previewUrl))}
               className={`rounded-xl px-5 py-2.5 text-xs font-extrabold text-white shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 transition-all ${
                 advanceRelayOnSuccess 
                   ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 hover:from-emerald-700 hover:to-indigo-800 shadow-emerald-600/30'

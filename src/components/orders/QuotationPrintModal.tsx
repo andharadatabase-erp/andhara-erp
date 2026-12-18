@@ -341,8 +341,14 @@ export const QuotationPrintModal: React.FC<QuotationPrintModalProps> = ({
                 <span className="font-black text-base text-slate-950 font-mono">{formatRupiah(order.totalPrice)}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-dashed border-slate-200 text-emerald-700">
-                <span className="font-semibold">Uang Muka (DP 50%):</span>
-                <span className="font-black text-sm">{formatRupiah(order.dpAmount)}</span>
+                <span className="font-semibold">
+                  {Number(order.dpAmount || 0) === 0
+                    ? 'Uang Muka (Tanpa DP):'
+                    : order.totalPrice > 0
+                    ? `Uang Muka (DP ${Math.round((Number(order.dpAmount || 0) / order.totalPrice) * 100)}%):`
+                    : 'Uang Muka (DP):'}
+                </span>
+                <span className="font-black text-sm">{formatRupiah(order.dpAmount || 0)}</span>
               </div>
               <div className="flex justify-between py-1 text-slate-800">
                 <span className="font-semibold">Sisa Pelunasan:</span>
@@ -354,9 +360,19 @@ export const QuotationPrintModal: React.FC<QuotationPrintModalProps> = ({
                     ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                     : order.paymentStatus === 'DP_PAID'
                     ? 'bg-blue-100 text-blue-800 border border-blue-300'
+                    : Number(order.dpAmount || 0) === 0 && order.productionStatus !== 'WAITING_DP'
+                    ? 'bg-indigo-100 text-indigo-800 border border-indigo-300'
                     : 'bg-amber-100 text-amber-800 border border-amber-300'
                 }`}>
-                  {order.paymentStatus === 'PAID' ? '✓ STATUS: LUNAS 100%' : order.paymentStatus === 'DP_PAID' ? '✓ STATUS: DP 50% TELAH TERVERIFIKASI' : 'STATUS: MENUNGGU PEMBAYARAN DP 50%'}
+                  {order.paymentStatus === 'PAID'
+                    ? '✓ STATUS: LUNAS 100%'
+                    : order.paymentStatus === 'DP_PAID'
+                    ? '✓ STATUS: DP TELAH TERVERIFIKASI'
+                    : Number(order.dpAmount || 0) === 0 && order.productionStatus !== 'WAITING_DP'
+                    ? '✓ STATUS: TANPA DP (0 DP — BAYAR SAAT PELUNASAN)'
+                    : Number(order.dpAmount || 0) === 0
+                    ? 'STATUS: TANPA DP (SIAP DIPROSES KE DESAIN)'
+                    : 'STATUS: MENUNGGU PEMBAYARAN DP'}
                 </span>
               </div>
             </div>

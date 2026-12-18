@@ -632,7 +632,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
   // Success State for Immediate PDF Download
   const [savedOrder, setSavedOrder] = useState<MockOrder | null>(null);
 
-  // Matrix Size State (Standar XS s/d 7XL & Opsi Sendiri)
+  // Matrix Size State (Standar XS s/d 8XL & Opsi Sendiri)
   const [sizeQuantities, setSizeQuantities] = useState<Record<string, number>>({
     XS: 0,
     S: 0,
@@ -645,13 +645,15 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
     '5XL': 0,
     '6XL': 0,
     '7XL': 0,
+    '8XL': 0,
   });
 
+  const [equalizeBigSize, setEqualizeBigSize] = useState<boolean>(false);
   const [customSizes, setCustomSizes] = useState<string[]>([]);
   const [newCustomSizeInput, setNewCustomSizeInput] = useState('');
   const [showAddCustomSize, setShowAddCustomSize] = useState(false);
 
-  const defaultSizes = useMemo(() => ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL', '7XL'], []);
+  const defaultSizes = useMemo(() => ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL', '7XL', '8XL'], []);
   const availableSizes = useMemo(() => {
     return [...defaultSizes, ...customSizes.filter((cs) => !defaultSizes.includes(cs))];
   }, [defaultSizes, customSizes]);
@@ -767,6 +769,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       basePricePerPcs,
       sizes: sizesArray,
       sleeveType,
+      equalizeBigSize,
     });
   }, [
     businessCategory,
@@ -779,6 +782,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
     availableSizes,
     sizeQuantities,
     sleeveType,
+    equalizeBigSize,
   ]);
 
   // Automated HPP Calculation Engine Terintegrasi
@@ -925,6 +929,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       '5XL': 0,
       '6XL': 0,
       '7XL': 0,
+      '8XL': 0,
     };
     customSizes.forEach((cs) => {
       counts[cs] = 0;
@@ -942,6 +947,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       else if (u === '5XL' || u === 'XXXXXL') u = '5XL';
       else if (u === '6XL' || u === 'XXXXXXL') u = '6XL';
       else if (u === '7XL' || u === 'XXXXXXXL') u = '7XL';
+      else if (u === '8XL' || u === 'XXXXXXXXL') u = '8XL';
 
       if (counts[u] !== undefined) {
         counts[u]++;
@@ -999,7 +1005,14 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
     const discountAmount = voucherDiscount + (manualDiscountAmount || 0);
     const productPriceAfterDiscount = Math.max(0, rawTotal - discountAmount);
 
-    const isFreeShipping = shippingPaymentMethod === 'FREE_SHIPPING' || appliedVoucher?.type === 'FREE_SHIPPING';
+    const isInternalFreeShipping =
+      shippingCourier === 'Dikirim oleh Andhara' ||
+      shippingCourier === 'Ambil di Kantor CV. Andhara' ||
+      shippingCourier === 'Ambil ke Kantor';
+    const isFreeShipping =
+      shippingPaymentMethod === 'FREE_SHIPPING' ||
+      appliedVoucher?.type === 'FREE_SHIPPING' ||
+      isInternalFreeShipping;
 
     const effectiveShippingCost = isFreeShipping
       ? 0
@@ -1022,7 +1035,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       remainingAmount,
       shippingCost: isFreeShipping ? 0 : shippingCalculation.totalCost,
     };
-  }, [calculationResult.totalOrderPrice, queuedItems, appliedVoucher, shippingPaymentMethod, shippingCalculation.totalCost, dpPercent, customDpAmount, manualDiscountAmount]);
+  }, [calculationResult.totalOrderPrice, queuedItems, appliedVoucher, shippingCourier, shippingPaymentMethod, shippingCalculation.totalCost, dpPercent, customDpAmount, manualDiscountAmount]);
 
   // Handler: Tambahkan produk saat ini ke antrean multi-item invoice
   const handleAddCurrentProductToQueue = () => {
@@ -1067,6 +1080,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       buttonType: businessCategory === 'PERCETAKAN' ? 'Tanpa Kancing' : finalButton,
       accessories: businessCategory === 'PERCETAKAN' ? undefined : (accessories.length > 0 ? accessories : undefined),
       sizes: sizesFormatted,
+      equalizeBigSize,
       totalQty: calculationResult.totalQty,
       basePricePerPcs,
       moqSurchargePerPcs: calculationResult.moqSurchargePerPcs,
@@ -1102,7 +1116,8 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
     }
 
     // Reset untuk produk berikutnya agar item baru tidak tercampur dengan mockup/logo item sebelumnya
-    setSizeQuantities({ XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0 });
+    setSizeQuantities({ XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0, '8XL': 0 });
+    setEqualizeBigSize(false);
     setMemberRoster([]);
     setDesignPreviewName('');
     setMockupUrl('');
@@ -1143,7 +1158,8 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
     setDesignPlacements(it.designPlacements ? JSON.parse(JSON.stringify(it.designPlacements)) : JSON.parse(JSON.stringify(INITIAL_DESIGN_PLACEMENTS)));
     setAccessories(it.accessories || []);
     setMemberRoster(it.memberRoster && it.memberRoster.length > 0 ? sortMemberRoster([...it.memberRoster]) : []);
-    const szMap: Record<string, number> = { XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0 };
+    setEqualizeBigSize(Boolean(it.equalizeBigSize));
+    const szMap: Record<string, number> = { XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0, '8XL': 0 };
     (it.sizes || []).forEach((s) => {
       szMap[s.size] = s.qty;
       if (!defaultSizes.includes(s.size) && !customSizes.includes(s.size)) {
@@ -1370,7 +1386,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
       destinationRegion,
       destinationAddress: destinationAddress.trim() || undefined,
       estimatedWeightKg: estimatedWeight.weightKg,
-      shippingCost: shippingPaymentMethod === 'FREE_SHIPPING' ? 0 : shippingCalculation.totalCost,
+      shippingCost: pricingWithDiscount.shippingCost,
       designPlacements: allItems[0]?.designPlacements || designPlacements,
       memberRoster: aggregatedRoster.length > 0 ? aggregatedRoster : undefined,
       items: allItems,
@@ -1896,7 +1912,8 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                       type="button"
                       onClick={() => {
                         setEditingItemIndex(null);
-                        setSizeQuantities({ XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0 });
+                        setSizeQuantities({ XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0, '8XL': 0 });
+                        setEqualizeBigSize(false);
                         setMemberRoster([]);
                         setDesignPreviewName('');
                         setMockupUrl('');
@@ -3228,7 +3245,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                     <span>Lihat Size Chart Standar</span>
                   </button>
                   <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">
-                    (XS s/d 7XL & Custom)
+                    (XS s/d 8XL &amp; Custom)
                   </span>
                 </div>
                 
@@ -3294,16 +3311,67 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-2">
+              {/* Toggle ON/OFF: Harga Khusus Big Size (Disamakan dengan Harga Normal) */}
+              <div className={`mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-all ${
+                equalizeBigSize
+                  ? 'border-purple-300 bg-purple-50/40'
+                  : 'border-slate-200 bg-slate-50/60'
+              }`}>
+                <div className="space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-slate-900">
+                      Harga Khusus Big Size (Disamakan)
+                    </span>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      equalizeBigSize
+                        ? 'bg-purple-700 text-white'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}>
+                      {equalizeBigSize ? 'ON • Rp 0 Extra' : 'OFF • Tambahan Size'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600">
+                    {equalizeBigSize
+                      ? 'Aktif: Harga ukuran XXL s/d 8XL disamakan dengan ukuran normal (tanpa biaya tambahan).'
+                      : 'Nonaktif: Ukuran XXL s/d 8XL dikenakan tambahan biaya ukuran besar (+5rb s/d +35rb).'}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={equalizeBigSize}
+                  onClick={() => setEqualizeBigSize((prev) => !prev)}
+                  className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    equalizeBigSize ? 'bg-purple-700' : 'bg-slate-300'
+                  }`}
+                  title={equalizeBigSize ? 'Matikan penyamaan harga Big Size' : 'Aktifkan harga sama untuk semua ukuran termasuk Big Size'}
+                >
+                  <span
+                    className={`pointer-events-none flex h-6 w-6 transform items-center justify-center rounded-full bg-white text-[9px] font-black shadow-sm transition duration-200 ${
+                      equalizeBigSize ? 'translate-x-7 text-purple-700' : 'translate-x-0 text-slate-600'
+                    }`}
+                  >
+                    {equalizeBigSize ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2">
                 {availableSizes.map((size) => {
-                  const surcharge = getJumboSizeSurcharge(size);
-                  const isJumbo = surcharge > 0;
+                  const baseSurcharge = getJumboSizeSurcharge(size);
+                  const isJumbo = baseSurcharge > 0;
+                  const effectiveSurcharge = equalizeBigSize ? 0 : baseSurcharge;
                   const isCustom = !defaultSizes.includes(size);
                   return (
                     <div
                       key={size}
                       className={`relative rounded-xl border p-2 text-center transition-all ${
-                        isJumbo ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'
+                        isJumbo
+                          ? equalizeBigSize
+                            ? 'bg-white border-purple-300'
+                            : 'bg-amber-50/70 border-amber-200'
+                          : 'bg-slate-50 border-slate-200'
                       }`}
                     >
                       {isCustom && (
@@ -3324,8 +3392,12 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                         </button>
                       )}
                       <span className="block text-xs font-bold text-slate-800">{size}</span>
-                      <span className="block text-[10px] text-slate-500 mb-1">
-                        {isJumbo ? `+${(surcharge / 1000)}rb` : 'Normal'}
+                      <span className={`block text-[10px] mb-1 ${
+                        isJumbo && equalizeBigSize
+                          ? 'font-bold text-purple-700'
+                          : 'text-slate-500'
+                      }`}>
+                        {isJumbo ? (equalizeBigSize ? 'Rp 0' : `+${(effectiveSurcharge / 1000)}rb`) : 'Normal'}
                       </span>
                       <input
                         type="number"
@@ -3608,7 +3680,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                   Metode Pengiriman & Estimasi Ongkos Kirim Seluruh Indonesia
                 </h3>
                 <span className="text-[11px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
-                  8 Pilihan Ekspedisi
+                  {COURIER_OPTIONS.length} Pilihan Ekspedisi
                 </span>
               </div>
 
@@ -3743,7 +3815,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                     ))}
                   </select>
                   <p className="text-[10px] text-slate-400 mt-1">
-                    Tersedia ekspedisi reguler, kargo hemat partai besar, instant kurir, travel, dan ambil mandiri.
+                    Tersedia ekspedisi reguler, kargo hemat partai besar, instant kurir, travel, dikirim oleh Andhara (gratis), dan ambil di kantor.
                   </p>
                 </div>
 
@@ -3803,7 +3875,11 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                   <div>
                     <span className="text-slate-600">Tarif Ekspedisi ({shippingCourier}): </span>
                     <b className="text-slate-900 font-mono">
-                      {shippingCalculation.ratePerKg > 0 ? `${formatRupiah(shippingCalculation.ratePerKg)} / kg` : 'Tarif Khusus'}
+                      {shippingCourier === 'Dikirim oleh Andhara' || shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor'
+                        ? 'Gratis (Rp 0)'
+                        : shippingCalculation.ratePerKg > 0
+                        ? `${formatRupiah(shippingCalculation.ratePerKg)} / kg`
+                        : 'Tarif Khusus'}
                     </b>
                     {shippingCalculation.chargeableKg > 0 && (
                       <span className="text-[11px] text-slate-500"> (Dihitung {shippingCalculation.chargeableKg} kg)</span>
@@ -3813,16 +3889,20 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-slate-600">Total Ongkir:</span>
                     <span className="text-base font-black text-purple-950 font-mono">
-                      {shippingPaymentMethod === 'FREE_SHIPPING' ? 'Rp 0' : formatRupiah(shippingCalculation.totalCost)}
+                      {pricingWithDiscount.shippingCost === 0 ? 'Rp 0' : formatRupiah(shippingCalculation.totalCost)}
                     </span>
                     <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
-                      shippingPaymentMethod === 'FREE_SHIPPING'
+                      shippingCourier === 'Dikirim oleh Andhara' || shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor' || shippingPaymentMethod === 'FREE_SHIPPING'
                         ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                         : shippingPaymentMethod === 'COD' 
                           ? 'bg-amber-100 text-amber-900 border border-amber-200' 
                           : 'bg-purple-50 text-purple-900 border border-purple-200'
                     }`}>
-                      {shippingPaymentMethod === 'FREE_SHIPPING' 
+                      {shippingCourier === 'Dikirim oleh Andhara'
+                        ? 'GRATIS (DIKIRIM ANDHARA)'
+                        : shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor'
+                        ? 'GRATIS (AMBIL DI KANTOR)'
+                        : shippingPaymentMethod === 'FREE_SHIPPING' 
                         ? 'GRATIS ONGKIR (PROMO)' 
                         : shippingPaymentMethod === 'COD' 
                           ? 'COD / Bayar di Tempat' 
@@ -4035,20 +4115,26 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 </div>
                 <div className="text-right">
                   <span className="font-mono font-black text-slate-900 text-xs">
-                    {shippingPaymentMethod === 'FREE_SHIPPING'
+                    {shippingCourier === 'Dikirim oleh Andhara' || shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor'
+                      ? 'Rp 0 (Gratis)'
+                      : shippingPaymentMethod === 'FREE_SHIPPING'
                       ? 'Rp 0 (Subsidi Promo)'
                       : shippingPaymentMethod === 'NON_COD' 
                         ? `+${formatRupiah(pricingWithDiscount.shippingCost)}` 
                         : `${formatRupiah(pricingWithDiscount.shippingCost)}`}
                   </span>
                   <span className={`block text-[9px] font-bold ${
-                    shippingPaymentMethod === 'FREE_SHIPPING'
+                    shippingCourier === 'Dikirim oleh Andhara' || shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor' || shippingPaymentMethod === 'FREE_SHIPPING'
                       ? 'text-emerald-700'
                       : shippingPaymentMethod === 'COD' 
                         ? 'text-amber-700' 
                         : 'text-slate-600'
                   }`}>
-                    {shippingPaymentMethod === 'FREE_SHIPPING'
+                    {shippingCourier === 'Dikirim oleh Andhara'
+                      ? 'GRATIS - DIKIRIM OLEH ANDHARA'
+                      : shippingCourier === 'Ambil di Kantor CV. Andhara' || shippingCourier === 'Ambil ke Kantor'
+                      ? 'GRATIS - AMBIL DI KANTOR'
+                      : shippingPaymentMethod === 'FREE_SHIPPING'
                       ? 'GRATIS ONGKIR PROMO'
                       : shippingPaymentMethod === 'COD' 
                         ? 'COD (Bayar ke Kurir Saat Tiba)' 
@@ -4075,32 +4161,33 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 flex-wrap">
                       <span className="text-[11px] font-semibold text-slate-500">Pilihan DP:</span>
-                      {[20, 30, 40, 50, 100].map((pct) => (
+                      {[0, 20, 30, 40, 50, 100].map((pct) => (
                         <button
                           key={pct}
                           type="button"
                           onClick={() => {
                             setDpPercent(pct);
-                            setCustomDpAmount(null);
+                            setCustomDpAmount(pct === 0 ? 0 : null);
                           }}
                           className={`px-2 py-0.5 text-[11px] font-bold rounded-lg border transition-all cursor-pointer ${
-                            customDpAmount === null && dpPercent === pct
+                            ((pct === 0 && pricingWithDiscount.recommendedDpAmount === 0) || (customDpAmount === null && dpPercent === pct))
                               ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                               : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                           }`}
                         >
-                          {pct === 100 ? '100% (Lunas)' : `${pct}%`}
+                          {pct === 0 ? '0% (Tanpa DP)' : pct === 100 ? '100% (Lunas)' : `${pct}%`}
                         </button>
                       ))}
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-[11px] text-slate-500">
-                        Nominal DP ({customDpAmount !== null ? 'Kustom' : `${dpPercent}%`}):
+                        Nominal DP ({pricingWithDiscount.recommendedDpAmount === 0 ? 'Tanpa DP' : customDpAmount !== null ? 'Kustom' : `${dpPercent}%`}):
                       </span>
                       <input
                         type="number"
+                        min={0}
                         value={pricingWithDiscount.recommendedDpAmount}
                         onChange={(e) => {
                           const val = parseInt(e.target.value, 10);

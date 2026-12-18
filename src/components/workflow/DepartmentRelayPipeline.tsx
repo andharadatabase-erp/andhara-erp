@@ -3241,10 +3241,10 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                                   nextStageLabel: currentStation.nextDeptName,
                                 })}
                                 className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
-                                title="Catat pembayaran DP 50% & upload bukti transfer untuk langsung meneruskan ke Tim Desain"
+                                title="Catat pembayaran DP (atau Tanpa DP / Rp 0) untuk langsung meneruskan ke Tim Desain"
                               >
                                 <CreditCard className="h-4 w-4 text-emerald-200" />
-                                <span>Input DP 50% & Teruskan ke Desain</span>
+                                <span>Input DP / Tanpa DP &amp; Teruskan ke Desain</span>
                                 <ArrowRight className="h-4 w-4" />
                               </button>
                             </div>

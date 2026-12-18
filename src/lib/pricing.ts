@@ -59,8 +59,9 @@ export function calculateOrderPrice(params: {
   basePricePerPcs: number;
   sizes: SizeBreakdown[];
   sleeveType: 'SHORT' | 'LONG';
+  equalizeBigSize?: boolean;
 }): PricingCalculationResult {
-  const { basePricePerPcs, sizes, sleeveType } = params;
+  const { basePricePerPcs, sizes, sleeveType, equalizeBigSize = false } = params;
 
   // 1. Hitung Total Quantity dari size breakdown
   const totalQty = sizes.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
@@ -76,11 +77,11 @@ export function calculateOrderPrice(params: {
   const sleeveSurchargePerPcs = sleeveType === 'LONG' ? 10000 : 0;
   const totalSleeveSurcharge = sleeveSurchargePerPcs * totalQty;
 
-  // 4. Evaluasi Kenaikan Size Jumbo (XXL, 3XL, dst)
+  // 4. Evaluasi Kenaikan Size Jumbo (XXL, 3XL, dst) - Rp 0 jika opsi Harga Khusus Big Size (Disamakan) aktif
   let totalSizeSurcharge = 0;
   const sizeSurcharges = sizes.map((item) => {
     const qty = Number(item.qty) || 0;
-    const unitSurcharge = getJumboSizeSurcharge(item.size);
+    const unitSurcharge = equalizeBigSize ? 0 : getJumboSizeSurcharge(item.size);
     const subtotal = unitSurcharge * qty;
     totalSizeSurcharge += subtotal;
     return {

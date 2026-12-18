@@ -132,6 +132,7 @@ export type CourierOption =
   | 'Lalamove'
   | 'GoSend'
   | 'Travel'
+  | 'Dikirim oleh Andhara'
   | 'Ambil di Kantor CV. Andhara'
   | 'Ambil ke Kantor';
 

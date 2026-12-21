@@ -3411,19 +3411,6 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                   );
                 })}
               </div>
-
-              {/* Alert Aturan Minimum Order (< 20 pcs) */}
-              {calculationResult.isMoqApplies && (
-                <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800">
-                  <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold">Ketentuan Order &lt; 20 Pcs Aktif:</span>
-                    <p className="mt-0.5 text-[11px] text-amber-700">
-                      Jumlah pesanan saat ini adalah <b>{calculationResult.totalQty} pcs</b> (di bawah batas minimum 20 pcs). Sesuai aturan {branding.brandName}, dikenakan penambahan <b>+Rp 15.000 / pcs</b>.
-                    </p>
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
@@ -4067,7 +4054,7 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 <Sparkles className="h-4 w-4 text-purple-600" />
                 Rincian Perhitungan Biaya Otomatis
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="rounded-lg bg-white p-2.5 border border-slate-200">
                   <span className="text-[11px] text-slate-500 block">Harga Dasar</span>
                   <span className="font-bold text-slate-800">{formatRupiah(basePricePerPcs * calculationResult.totalQty)}</span>
@@ -4079,10 +4066,6 @@ export const OrderFormModal: React.FC<OrderFormModalProps> = ({
                 <div className="rounded-lg bg-white p-2.5 border border-slate-200">
                   <span className="text-[11px] text-slate-500 block">Tambahan Size Jumbo</span>
                   <span className="font-bold text-amber-600">{formatRupiah(calculationResult.totalSizeSurcharge)}</span>
-                </div>
-                <div className="rounded-lg bg-white p-2.5 border border-slate-200">
-                  <span className="text-[11px] text-slate-500 block">Surcharge &lt; 20 pcs</span>
-                  <span className="font-bold text-rose-600">{formatRupiah(calculationResult.totalMoqSurcharge)}</span>
                 </div>
               </div>
 

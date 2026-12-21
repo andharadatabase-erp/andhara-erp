@@ -154,7 +154,16 @@ export const WorkshopTimelineView: React.FC<WorkshopTimelineViewProps> = ({
     if (resolveProductionFlow(order) !== 'CUTTING_TO_SEWING') {
       return WORKSHOP_10_STAGES;
     }
-    return WORKSHOP_10_STAGES.filter((s) => s.key !== 'APPLICATION');
+    const swapped = [...WORKSHOP_10_STAGES];
+    const appIdx = swapped.findIndex((s) => s.key === 'APPLICATION');
+    const sewIdx = swapped.findIndex((s) => s.key === 'SEWING');
+    if (appIdx !== -1 && sewIdx !== -1 && appIdx < sewIdx) {
+      const appStage = swapped[appIdx];
+      const sewStage = swapped[sewIdx];
+      swapped[appIdx] = sewStage;
+      swapped[sewIdx] = appStage;
+    }
+    return swapped;
   }, [order?.productionFlow]);
 
   const currentStageIndex = useMemo(() => {

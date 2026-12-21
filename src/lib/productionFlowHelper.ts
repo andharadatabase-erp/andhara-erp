@@ -16,14 +16,14 @@ export const PRODUCTION_FLOW_OPTIONS: ProductionFlowOptionMeta[] = [
     label: 'Potong → Sablon / Bordir → Jahit',
     shortLabel: 'Potong → Sablon/Bordir → Jahit',
     description: 'Potongan kain disablon/dibordir terlebih dahulu sebelum dirakit oleh penjahit.',
-    sequenceText: 'Cutting → Sablon/Bordir → Jahit → QC',
+    sequenceText: 'Cutting → Sablon/Bordir → Jahit → QC & Packing',
   },
   {
     value: 'CUTTING_TO_SEWING',
-    label: 'Potong → Langsung Jahit → QC & Packing',
-    shortLabel: 'Potong → Jahit → QC',
-    description: 'Potongan kain langsung dirakit/dijahit lalu diteruskan ke QC & Packing (tanpa tahap sablon/bordir).',
-    sequenceText: 'Cutting → Jahit → QC & Packing',
+    label: 'Potong → Jahit → Sablon / Bordir → QC & Packing',
+    shortLabel: 'Potong → Jahit → Sablon → Packing',
+    description: 'Potongan kain langsung dirakit/dijahit terlebih dahulu, kemudian disablon/dibordir, lalu diteruskan ke QC & Packing.',
+    sequenceText: 'Cutting → Jahit → Sablon/Bordir → QC & Packing',
   },
 ];
 
@@ -73,6 +73,7 @@ export function getStageOrderForOrder(order?: { productionFlow?: ProductionFlowT
       'WAITING_PURCHASING',
       'CUTTING',
       'SEWING',
+      'APPLICATION',
       'QC_PACKING',
       'WAITING_FINAL_PAYMENT',
       'WAITING_SHIPPING',
@@ -154,6 +155,14 @@ export function getNextProductionStageInfo(
   }
 
   if (currentStage === 'SEWING') {
+    if (flow === 'CUTTING_TO_SEWING') {
+      return {
+        nextKey: 'APPLICATION',
+        nextDeptName: 'Produksi (Sablon/Bordir)',
+        actionLabel: 'Pakaian Selesai Dijahit → Oper ke Sablon / Bordir',
+        nextNotice: 'Pakaian selesai dijahit (Alur Cutting → Jahit → Sablon/Bordir → Packing). Tugas masuk ke Bagian Sablon/Bordir sesuai titik desain pada SPK.',
+      };
+    }
     return {
       nextKey: 'QC_PACKING',
       nextDeptName: 'Produksi (QC & Finishing)',

@@ -288,14 +288,35 @@ export const RELAY_STATIONS: RelayStationConfig[] = [
 ];
 
 /**
+ * Mengembalikan urutan stasiun estafet dinamis sesuai productionFlow order.
+ * Jika CUTTING_TO_SEWING: 04 Meja Potong → 05 Operator Jahit → 06 Sablon/Bordir → 07 QC & Finishing.
+ */
+export function getRelayStationsForOrder(order?: MockOrder | null): RelayStationConfig[] {
+  if (resolveProductionFlow(order) !== 'CUTTING_TO_SEWING') {
+    return RELAY_STATIONS;
+  }
+  const swapped = [...RELAY_STATIONS];
+  const appIdx = swapped.findIndex((s) => s.key === 'APPLICATION');
+  const sewIdx = swapped.findIndex((s) => s.key === 'SEWING');
+  if (appIdx !== -1 && sewIdx !== -1 && appIdx < sewIdx) {
+    const appStation = swapped[appIdx];
+    const sewStation = swapped[sewIdx];
+    swapped[appIdx] = { ...sewStation, stepNumber: appStation.stepNumber };
+    swapped[sewIdx] = { ...appStation, stepNumber: sewStation.stepNumber };
+  }
+  return swapped;
+}
+
+/**
  * Resolver Stasiun: Memetakan status workflow ke Stasiun Meja Kerja Pabrik
  * Stage WAITING_APPROVAL (Menunggu ACC Konsumen) secara fisik & sistem adalah bagian dari Stasiun 02 (Desain Grafis & ACC)
  */
 export function getStationForStage(stage: WorkflowStage | string, order?: MockOrder | null): RelayStationConfig {
+  const stations = getRelayStationsForOrder(order);
   const base =
     stage === 'WAITING_APPROVAL'
-      ? RELAY_STATIONS.find((s) => s.key === 'WAITING_DESIGN') || RELAY_STATIONS[1]
-      : RELAY_STATIONS.find((s) => s.key === stage) || RELAY_STATIONS[0];
+      ? stations.find((s) => s.key === 'WAITING_DESIGN') || stations[1]
+      : stations.find((s) => s.key === stage) || stations[0];
 
   if (order && (base.key === 'CUTTING' || base.key === 'SEWING' || base.key === 'APPLICATION')) {
     const dyn = getNextProductionStageInfo(order, base.key);
@@ -315,11 +336,11 @@ export function getStationForStage(stage: WorkflowStage | string, order?: MockOr
 /**
  * Resolver Index Stasiun untuk Milestone Progress Bar
  */
-export function getStationIndex(stage: WorkflowStage | string): number {
+export function getStationIndex(stage: WorkflowStage | string, order?: MockOrder | null): number {
   if (stage === 'WAITING_APPROVAL') {
     return 1; // Indeks 1 = Stasiun 02 Desain Grafis
   }
-  return RELAY_STATIONS.findIndex((s) => s.key === stage);
+  return getRelayStationsForOrder(order).findIndex((s) => s.key === stage);
 }
 
 export const RELAY_STAGE_ORDER_MAP: Record<string, number> = {
@@ -2480,36 +2501,39 @@ export const DepartmentRelayPipeline: React.FC<DepartmentRelayPipelineProps> = (
                           );
                         })
                       ) : (
-                        RELAY_STATIONS.map((st, idx) => {
-                          const currentIndex = getStationIndex(order.productionStatus);
-                          const isCurrent = idx === currentIndex;
-                          const isPassed = idx < currentIndex;
+                        (() => {
+                          const orderRelayStations = getRelayStationsForOrder(order);
+                          const currentIndex = getStationIndex(order.productionStatus, order);
+                          return orderRelayStations.map((st, idx) => {
+                            const isCurrent = idx === currentIndex;
+                            const isPassed = idx < currentIndex;
 
-                          return (
-                            <React.Fragment key={st.key}>
-                              <div
-                                className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
-                                  isCurrent
-                                    ? 'bg-indigo-600 text-white font-bold shadow-xs ring-1 ring-indigo-400/30'
-                                    : isPassed
-                                    ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80'
-                                    : 'bg-white text-slate-400 border border-slate-200/60 font-medium'
-                                }`}
-                                title={st.deptName}
-                              >
-                                {isPassed ? (
-                                  <Check className="h-2.5 w-2.5 text-emerald-600 stroke-[2.5]" />
-                                ) : (
-                                  <span className="font-mono text-[9px] opacity-75">{st.stepNumber}</span>
+                            return (
+                              <React.Fragment key={st.key}>
+                                <div
+                                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
+                                    isCurrent
+                                      ? 'bg-indigo-600 text-white font-bold shadow-xs ring-1 ring-indigo-400/30'
+                                      : isPassed
+                                      ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80'
+                                      : 'bg-white text-slate-400 border border-slate-200/60 font-medium'
+                                  }`}
+                                  title={st.deptName}
+                                >
+                                  {isPassed ? (
+                                    <Check className="h-2.5 w-2.5 text-emerald-600 stroke-[2.5]" />
+                                  ) : (
+                                    <span className="font-mono text-[9px] opacity-75">{st.stepNumber}</span>
+                                  )}
+                                  <span className="truncate max-w-[85px]">{st.shortName}</span>
+                                </div>
+                                {idx < orderRelayStations.length - 1 && (
+                                  <ChevronRight className={`h-2.5 w-2.5 shrink-0 ${idx < currentIndex ? 'text-emerald-500' : 'text-slate-300'}`} />
                                 )}
-                                <span className="truncate max-w-[85px]">{st.shortName}</span>
-                              </div>
-                              {idx < RELAY_STATIONS.length - 1 && (
-                                <ChevronRight className={`h-2.5 w-2.5 shrink-0 ${idx < currentIndex ? 'text-emerald-500' : 'text-slate-300'}`} />
-                              )}
-                            </React.Fragment>
-                          );
-                        })
+                              </React.Fragment>
+                            );
+                          });
+                        })()
                       )}
                     </div>
                   </div>

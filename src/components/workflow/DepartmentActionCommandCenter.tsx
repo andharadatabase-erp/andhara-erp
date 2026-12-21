@@ -911,13 +911,13 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
                               'SEWING',
                               'Meja Potong (Cutting)',
                               'Operator Jahit (Sewing)',
-                              'Potongan kain selesai (Alur Potong → Jahit). Tugas langsung masuk ke Operator Jahit.'
+                              'Potongan kain selesai (Alur Cutting → Jahit → Sablon/Bordir → Packing). Tugas masuk ke Operator Jahit terlebih dahulu.'
                             )
                           }
                           className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 px-3.5 py-2 text-xs font-black text-white shadow-md shadow-cyan-500/20 active:scale-95 transition-all"
                         >
                           <CheckCircle2 className="h-4 w-4" />
-                          <span>Potong Selesai → Langsung ke Jahit</span>
+                          <span>Potong Selesai → Oper ke Jahit (Lalu Sablon)</span>
                           <ArrowRight className="h-4 w-4 ml-0.5" />
                         </button>
                       </div>
@@ -949,24 +949,33 @@ export const DepartmentActionCommandCenter: React.FC<DepartmentActionCommandCent
                     })()}
 
                     {/* 6. AKSI TAHAP SEWING (PRODUKSI) */}
-                    {status === 'SEWING' && (
-                      <button
-                        onClick={() => 
-                          handlePassBaton(
-                            order,
-                            'QC_PACKING',
-                            'Operator Jahit (Sewing)',
-                            'Finishing & QC',
-                            'Tugas QC: Periksa kerapian jahitan, buang sisa benang & bungkus polybag.'
-                          )
-                        }
-                        className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-cyan-600/20 active:scale-95 transition-all"
-                      >
-                        <CheckCircle2 className="h-4 w-4" />
-                        <span>Jahit Selesai → Serahkan ke QC & Packing</span>
-                        <ArrowRight className="h-4 w-4 ml-1" />
-                      </button>
-                    )}
+                    {status === 'SEWING' && (() => {
+                      const nextInfo = getNextProductionStageInfo(order, 'SEWING');
+                      const targetStage = nextInfo?.nextKey || 'QC_PACKING';
+                      const targetLabel = targetStage === 'APPLICATION' ? 'Sablon & Bordir' : 'Finishing & QC';
+                      return (
+                        <button
+                          onClick={() => 
+                            handlePassBaton(
+                              order,
+                              targetStage,
+                              'Operator Jahit (Sewing)',
+                              targetLabel,
+                              nextInfo?.nextNotice || 'Tugas QC: Periksa kerapian jahitan, buang sisa benang & bungkus polybag.'
+                            )
+                          }
+                          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-cyan-600/20 active:scale-95 transition-all"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                          <span>
+                            {targetStage === 'APPLICATION'
+                              ? 'Jahit Selesai → Oper ke Sablon / Bordir'
+                              : 'Jahit Selesai → Serahkan ke QC & Packing'}
+                          </span>
+                          <ArrowRight className="h-4 w-4 ml-1" />
+                        </button>
+                      );
+                    })()}
 
                     {/* 7. AKSI TAHAP QC_PACKING (PRODUKSI) */}
                     {status === 'QC_PACKING' && (

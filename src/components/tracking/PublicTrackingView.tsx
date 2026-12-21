@@ -887,7 +887,7 @@ export const PublicTrackingView: React.FC<PublicTrackingViewProps> = ({
       { key: 'WAITING_DESIGN', label: 'Proses Desain Mockup', desc: 'Pembuatan pola visual grafis oleh tim desainer', icon: Sparkles },
       { key: 'WAITING_PURCHASING', label: 'Pengadaan Bahan Baku', desc: 'Belanja kain premium, benang & aksesoris', icon: PackageCheck },
       { key: 'CUTTING', label: 'Pemotongan Bahan (Cutting)', desc: 'Penumpukan & pemotongan kain presisi pola', icon: Scissors },
-      ...(isCuttingToSewing ? [sewStage] : [appStage, sewStage]),
+      ...(isCuttingToSewing ? [sewStage, appStage] : [appStage, sewStage]),
       { key: 'QC_PACKING', label: 'Quality Control & Packing', desc: 'Pembersihan sisa benang, steam uap & polybag', icon: PackageCheck },
       { key: 'WAITING_FINAL_PAYMENT', label: 'Pelunasan Akhir (50%)', desc: 'Foto hasil jadi dikirimkan & pembayaran sisa', icon: Clock },
       { key: 'WAITING_SHIPPING', label: 'Pengiriman & Resi', desc: 'Penyerahan paket ke armada ekspedisi/kargo', icon: Truck },

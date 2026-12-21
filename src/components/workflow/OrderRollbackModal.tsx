@@ -9,6 +9,7 @@ import {
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';
 import { getProductionCategory } from '@/lib/productCategory';
+import { resolveProductionFlow } from '@/lib/productionFlowHelper';
 
 interface OrderRollbackModalProps {
   isOpen: boolean;
@@ -44,13 +45,25 @@ export const OrderRollbackModal: React.FC<OrderRollbackModalProps> = ({
 }) => {
   const isPercetakan = getProductionCategory(order) === 'PERCETAKAN';
 
-  // Saring stasiun sesuai kategori produksi
+  // Saring & urutkan stasiun sesuai kategori produksi dan productionFlow
   const relevantSequence = useMemo(() => {
     if (isPercetakan) {
       return ALL_STAGES_SEQUENCE.filter((s) => !['WAITING_PURCHASING', 'CUTTING', 'SEWING', 'QC_PACKING'].includes(s.key));
     }
+    if (resolveProductionFlow(order) === 'CUTTING_TO_SEWING') {
+      const swapped = [...ALL_STAGES_SEQUENCE];
+      const appIdx = swapped.findIndex((s) => s.key === 'APPLICATION');
+      const sewIdx = swapped.findIndex((s) => s.key === 'SEWING');
+      if (appIdx !== -1 && sewIdx !== -1 && appIdx < sewIdx) {
+        const appStage = swapped[appIdx];
+        const sewStage = swapped[sewIdx];
+        swapped[appIdx] = { ...sewStage, stepNumber: appStage.stepNumber };
+        swapped[sewIdx] = { ...appStage, stepNumber: sewStage.stepNumber };
+      }
+      return swapped;
+    }
     return ALL_STAGES_SEQUENCE;
-  }, [isPercetakan]);
+  }, [isPercetakan, order]);
 
   // Cari posisi tahap saat ini
   const currentStageIndex = useMemo(() => {

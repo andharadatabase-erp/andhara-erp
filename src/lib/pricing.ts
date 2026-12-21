@@ -66,11 +66,10 @@ export function calculateOrderPrice(params: {
   // 1. Hitung Total Quantity dari size breakdown
   const totalQty = sizes.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
 
-  // 2. Evaluasi Aturan Minimum Order (MOQ)
-  // Min 20 pcs. Jika < 20 pcs, penambahan Rp 15.000 per pcs
-  const isMoqApplies = totalQty > 0 && totalQty < 20;
-  const moqSurchargePerPcs = isMoqApplies ? 15000 : 0;
-  const totalMoqSurcharge = moqSurchargePerPcs * totalQty;
+  // 2. Aturan surcharge order < 20 pcs dinonaktifkan (Rp 0)
+  const isMoqApplies = false;
+  const moqSurchargePerPcs = 0;
+  const totalMoqSurcharge = 0;
 
   // 3. Evaluasi Aturan Lengan Panjang
   // Penambahan Rp 10.000 per pcs

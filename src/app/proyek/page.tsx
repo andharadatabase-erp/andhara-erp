@@ -45,9 +45,9 @@ function getStageProgress(stage: WorkflowStage, productionFlow?: ProductionFlowT
     case 'CUTTING':
       return { percent: 55, label: 'Pemotongan Bahan (Cutting)', color: 'from-teal-500 to-emerald-500' };
     case 'APPLICATION':
-      return { percent: 68, label: 'Sablon & Bordir Komputer', color: 'from-indigo-500 to-pink-500' };
+      return { percent: isCuttingToSewing ? 80 : 68, label: 'Sablon & Bordir Komputer', color: 'from-indigo-500 to-pink-500' };
     case 'SEWING':
-      return { percent: isCuttingToSewing ? 75 : 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
+      return { percent: isCuttingToSewing ? 68 : 80, label: 'Penjahitan (Sewing)', color: 'from-blue-600 to-indigo-600' };
     case 'QC_PACKING':
       return { percent: 90, label: 'QC, Steam & Packing', color: 'from-amber-600 to-emerald-600' };
     case 'WAITING_FINAL_PAYMENT':

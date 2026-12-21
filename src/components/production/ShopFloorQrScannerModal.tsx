@@ -16,6 +16,7 @@ import {
 import jsQR from 'jsqr';
 import { MockOrder } from '@/lib/mockData';
 import { WorkflowStage } from '@/lib/types';
+import { getStageOrderForOrder } from '@/lib/productionFlowHelper';
 
 // Tahapan estafet terurut untuk shop-floor produksi (sesuai spesifikasi WorkflowStage ARMEY ERP)
 const STAGE_SEQUENCE: { stage: WorkflowStage; label: string; division: string; color: string }[] = [
@@ -242,10 +243,12 @@ export const ShopFloorQrScannerModal: React.FC<ShopFloorQrScannerModalProps> = (
     return found || STAGE_SEQUENCE[0];
   };
 
-  const getNextStageInfo = (currentStatus: string) => {
-    const currentIdx = STAGE_SEQUENCE.findIndex((s) => s.stage === currentStatus);
-    if (currentIdx >= 0 && currentIdx < STAGE_SEQUENCE.length - 1) {
-      return STAGE_SEQUENCE[currentIdx + 1];
+  const getNextStageInfo = (currentStatus: string, targetOrder?: MockOrder | null) => {
+    const dynamicOrder = getStageOrderForOrder(targetOrder || scannedOrder);
+    const currentIdx = dynamicOrder.findIndex((st) => st === currentStatus);
+    if (currentIdx >= 0 && currentIdx < dynamicOrder.length - 1) {
+      const nextStageKey = dynamicOrder[currentIdx + 1];
+      return STAGE_SEQUENCE.find((s) => s.stage === nextStageKey) || null;
     }
     return null;
   };
@@ -253,7 +256,7 @@ export const ShopFloorQrScannerModal: React.FC<ShopFloorQrScannerModalProps> = (
   // Eksekusi estafet cepat ke tahap selanjutnya
   const handleFastAdvance = async () => {
     if (!scannedOrder) return;
-    const next = getNextStageInfo(scannedOrder.productionStatus);
+    const next = getNextStageInfo(scannedOrder.productionStatus, scannedOrder);
     if (!next) return;
 
     setIsAdvancing(true);

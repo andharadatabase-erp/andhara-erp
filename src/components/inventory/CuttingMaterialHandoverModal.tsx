@@ -504,7 +504,7 @@ export const CuttingMaterialHandoverModal: React.FC<CuttingMaterialHandoverModal
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-black text-slate-900">
-                        {opt.value === 'CUTTING_TO_SEWING' ? 'Langsung ke Operator Jahit' : 'Ke Sablon / Bordir'}
+                        {opt.value === 'CUTTING_TO_SEWING' ? 'Ke Jahit → Sablon → Packing' : 'Ke Sablon → Jahit → Packing'}
                       </span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
